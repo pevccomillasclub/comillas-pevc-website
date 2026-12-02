@@ -33,7 +33,7 @@ CHECK = "--check" in sys.argv
 # Google Search Console ownership check ("HTML tag" method). Paste only the content
 # value of the tag Google gives you, e.g. 'AbC123...'. Leave empty to omit the tag.
 # Not needed if the property is verified via DNS (Domain property).
-GSC_VERIFICATION = ""
+GSC_VERIFICATION = "oKUuUKO0DH4FAHe-8sJFSZnWGYOCClfM0xWOyoXJWb0"
 
 # view id -> (path, title, description). Home is index.html itself.
 ROUTES = {
