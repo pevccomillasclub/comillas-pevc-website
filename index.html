@@ -3,9 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comillas PE&VC Club — Private Equity & Venture Capital</title>
-  <meta name="description" content="The official student-led Private Equity and Venture Capital Club at Universidad Pontificia Comillas (ICAI & ICADE)." />
+  <!-- SEO:START -->
+  <title>Comillas PE&amp;VC Club — Private Equity &amp; Venture Capital</title>
+  <meta name="description" content="The official student-led Private Equity and Venture Capital Club at Universidad Pontificia Comillas (ICAI &amp; ICADE)." />
+  <link rel="canonical" href="https://comillaspevcclub.es/" />
   
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Comillas PE&amp;VC Club" />
+  <meta property="og:title" content="Comillas PE&amp;VC Club — Private Equity &amp; Venture Capital" />
+  <meta property="og:description" content="The official student-led Private Equity and Venture Capital Club at Universidad Pontificia Comillas (ICAI &amp; ICADE)." />
+  <meta property="og:url" content="https://comillaspevcclub.es/" />
+  <meta property="og:image" content="https://comillaspevcclub.es/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>window.PEVC_TITLES={"home": "Comillas PE&VC Club — Private Equity & Venture Capital", "deal-analyst": "Deal Analyst Program — Comillas PE&VC Club", "resources": "Resources & Curriculum — Comillas PE&VC Club", "pm101": "Private Markets 101 — Comillas PE&VC Club", "analyst-insights": "Analyst Insights & Deal Briefs — Comillas PE&VC Club", "industry-reports": "Industry & Sector Reports — Comillas PE&VC Club", "specialized-reports": "Specialized External Reports — Comillas PE&VC Club", "analyst-portal": "Deal Analyst Portal — Comillas PE&VC Club", "contact": "Contact — Comillas PE&VC Club", "legal": "Legal Notice, Privacy & Disclaimers — Comillas PE&VC Club"};</script>
+  <!-- SEO:END -->
+  <meta name="theme-color" content="#380538" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Comillas PE&VC Club",
+    "alternateName": "Comillas Private Equity & Venture Capital Club",
+    "url": "https://comillaspevcclub.es/",
+    "logo": "https://comillaspevcclub.es/assets/club-logo-192.png",
+    "email": "comillaspevcclub@comillas.edu",
+    "foundingDate": "2024",
+    "parentOrganization": { "@type": "CollegeOrUniversity", "name": "Universidad Pontificia Comillas" },
+    "sameAs": [
+      "https://www.linkedin.com/company/comillas-pe-vc-club/",
+      "https://www.instagram.com/comillaspevcclub"
+    ]
+  }
+  </script>
+
   <!-- Base URL for deep-link routing & static assets -->
   <base href="/" />
 
@@ -24,56 +56,22 @@
   </script>
   
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/club-logo.png" />
-  <link rel="apple-touch-icon" href="assets/club-logo.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/club-logo-192.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
-  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <!-- Google Fonts: Playfair Display + Cormorant Garamond (numerals) + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['Playfair Display', 'Georgia', 'serif'],
-            numeral: ['Cormorant Garamond', 'Bodoni Moda', 'serif'],
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            club: {
-              purple: '#380538',
-              purpleHighlight: '#6C146C',
-              purpleDeep: '#260226',
-              purpleLight: '#520E52',
-              purpleSubtle: '#F8F3F8',
-              purpleBorder: '#E8DCE8',
-              dark: '#111827',
-              muted: '#64748B',
-              surface: '#FCFAFC',
-              border: '#E2E8F0',
-            }
-          },
-          animation: {
-            'marquee': 'marquee 32s linear infinite',
-          },
-          keyframes: {
-            'marquee': {
-              '0%': { transform: 'translateX(0%)' },
-              '100%': { transform: 'translateX(-50%)' },
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Compiled Tailwind CSS (built by scripts/build.py from tailwind.config.js) -->
+  <link rel="stylesheet" href="assets/site.css" />
+
+  <!-- Lucide icons: local subset (built by scripts/build.py) -->
+  <script src="assets/icons.js"></script>
+
+  <link rel="preload" as="image" href="assets/icade_architectural_trace.webp" type="image/webp" />
 
   <style>
     html, body {
@@ -144,6 +142,26 @@
     .view-container.active {
       display: block;
     }
+
+    /* Keyboard users: visible focus ring (many buttons use focus:outline-none) */
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid #6C146C !important;
+      outline-offset: 2px;
+    }
+
+    /* Short screens (landscape phones, small laptops): fixed 100vh screens would clip
+       content because of overflow:hidden, so let sections grow and drop mandatory snap. */
+    @media (max-height: 640px) {
+      #scroll-container { scroll-snap-type: none; }
+      .snap-screen { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
+    }
+
+    /* Respect the OS "reduce motion" setting */
+    @media (prefers-reduced-motion: reduce) {
+      html, #scroll-container { scroll-behavior: auto !important; }
+      .animate-marquee, .animate-bounce { animation: none !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body class="bg-white text-slate-900 selection:bg-club-purple selection:text-white">
@@ -154,31 +172,31 @@
     <div class="w-full px-6 sm:px-10 md:px-12 py-3 sm:py-3.5 flex items-center justify-between">
       
       <!-- Brand Logo & Name (Far Left) -->
-      <button onclick="switchView('home'); scrollToHomeScreen(0);" class="flex items-center space-x-3 group text-left focus:outline-none">
-        <img src="assets/club-logo.png" alt="Comillas PE&VC Club Emblem" class="w-8 sm:w-9 h-8 sm:h-9 object-contain group-hover:opacity-85 transition-opacity shrink-0" />
+      <a href="/" data-view="home" class="flex items-center space-x-3 group text-left focus:outline-none">
+        <img src="assets/club-logo-96.png" width="36" height="36" alt="Comillas PE&VC Club" class="w-8 sm:w-9 h-8 sm:h-9 object-contain group-hover:opacity-85 transition-opacity shrink-0" />
         <span class="font-serif text-sm sm:text-lg font-bold tracking-tight text-club-purple group-hover:text-club-purpleHighlight transition-colors truncate">
           Comillas PE&VC Club
         </span>
-      </button>
+      </a>
 
       <!-- Right Section: Desktop Nav + CTA + Mobile Hamburger -->
       <div class="flex items-center space-x-3 sm:space-x-6">
-        <nav class="hidden md:flex items-center space-x-7">
-          <button onclick="switchView('home')" id="nav-link-home" class="nav-item text-xs font-semibold tracking-wider text-club-purple hover:text-club-purpleHighlight transition-colors py-1">
+        <nav class="hidden lg:flex items-center space-x-7">
+          <a href="/" data-view="home" id="nav-link-home" class="nav-item text-xs font-semibold tracking-wider text-club-purple hover:text-club-purpleHighlight transition-colors py-1">
             HOME
-          </button>
-          <button onclick="switchView('deal-analyst')" id="nav-link-deal-analyst" class="nav-item text-xs font-semibold tracking-wider text-slate-600 hover:text-club-purple transition-colors py-1">
+          </a>
+          <a href="/deal-analyst/" data-view="deal-analyst" id="nav-link-deal-analyst" class="nav-item text-xs font-semibold tracking-wider text-slate-600 hover:text-club-purple transition-colors py-1">
             DEAL ANALYST PROGRAM
-          </button>
-          <button onclick="switchView('resources')" id="nav-link-resources" class="nav-item text-xs font-semibold tracking-wider text-slate-600 hover:text-club-purple transition-colors py-1">
+          </a>
+          <a href="/resources/" data-view="resources" id="nav-link-resources" class="nav-item text-xs font-semibold tracking-wider text-slate-600 hover:text-club-purple transition-colors py-1">
             RESOURCES
-          </button>
-          <button onclick="switchView('analyst-portal')" id="nav-link-analyst-portal" class="nav-item text-xs font-semibold tracking-wider text-slate-600 hover:text-club-purple transition-colors py-1">
+          </a>
+          <a href="/analyst-portal/" data-view="analyst-portal" id="nav-link-analyst-portal" class="nav-item text-xs font-semibold tracking-wider text-slate-600 hover:text-club-purple transition-colors py-1">
             ANALYST PORTAL
-          </button>
-          <button onclick="switchView('contact')" id="nav-link-contact" class="nav-item text-xs font-semibold tracking-wider text-slate-600 hover:text-club-purple transition-colors py-1">
+          </a>
+          <a href="/contact/" data-view="contact" id="nav-link-contact" class="nav-item text-xs font-semibold tracking-wider text-slate-600 hover:text-club-purple transition-colors py-1">
             CONTACT
-          </button>
+          </a>
         </nav>
 
         <a href="https://chat.whatsapp.com/HLazwxHRJiKKeSJCA5w662?s=cl&p=i&ilr=0" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all shadow-sm shrink-0">
@@ -187,7 +205,7 @@
         </a>
 
         <!-- Mobile Hamburger Toggle Button (md:hidden) -->
-        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-slate-700 hover:text-club-purple hover:bg-slate-100 transition-colors focus:outline-none flex items-center justify-center" aria-label="Toggle navigation menu">
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-slate-700 hover:text-club-purple hover:bg-slate-100 transition-colors focus:outline-none flex items-center justify-center" aria-label="Toggle navigation menu">
           <svg id="icon-menu-open" class="w-6 h-6 block text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
           <svg id="icon-menu-close" class="w-6 h-6 hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
@@ -196,28 +214,28 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-drawer" class="hidden md:hidden border-t border-slate-200/80 bg-white/98 backdrop-blur-xl px-6 py-5 space-y-3 shadow-xl transition-all duration-200">
+    <div id="mobile-drawer" class="hidden lg:hidden border-t border-slate-200/80 bg-white/98 backdrop-blur-xl px-6 py-5 space-y-3 shadow-xl transition-all duration-200">
       <div class="flex flex-col space-y-1.5">
-        <button onclick="switchView('home')" class="text-left py-2.5 px-3.5 rounded-xl text-xs font-bold tracking-wider text-club-purple hover:bg-club-purpleSubtle/50 transition-colors flex items-center justify-between">
+        <a href="/" data-view="home" class="text-left py-2.5 px-3.5 rounded-xl text-xs font-bold tracking-wider text-club-purple hover:bg-club-purpleSubtle/50 transition-colors flex items-center justify-between">
           <span>HOME</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-        </button>
-        <button onclick="switchView('deal-analyst')" class="text-left py-2.5 px-3.5 rounded-xl text-xs font-bold tracking-wider text-slate-700 hover:text-club-purple hover:bg-slate-50 transition-colors flex items-center justify-between">
+        </a>
+        <a href="/deal-analyst/" data-view="deal-analyst" class="text-left py-2.5 px-3.5 rounded-xl text-xs font-bold tracking-wider text-slate-700 hover:text-club-purple hover:bg-slate-50 transition-colors flex items-center justify-between">
           <span>DEAL ANALYST PROGRAM</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-        </button>
-        <button onclick="switchView('resources')" class="text-left py-2.5 px-3.5 rounded-xl text-xs font-bold tracking-wider text-slate-700 hover:text-club-purple hover:bg-slate-50 transition-colors flex items-center justify-between">
+        </a>
+        <a href="/resources/" data-view="resources" class="text-left py-2.5 px-3.5 rounded-xl text-xs font-bold tracking-wider text-slate-700 hover:text-club-purple hover:bg-slate-50 transition-colors flex items-center justify-between">
           <span>RESOURCES</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-        </button>
-        <button onclick="switchView('analyst-portal')" class="text-left py-2.5 px-3.5 rounded-xl text-xs font-bold tracking-wider text-slate-700 hover:text-club-purple hover:bg-slate-50 transition-colors flex items-center justify-between">
+        </a>
+        <a href="/analyst-portal/" data-view="analyst-portal" class="text-left py-2.5 px-3.5 rounded-xl text-xs font-bold tracking-wider text-slate-700 hover:text-club-purple hover:bg-slate-50 transition-colors flex items-center justify-between">
           <span>ANALYST PORTAL</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-        </button>
-        <button onclick="switchView('contact')" class="text-left py-2.5 px-3.5 rounded-xl text-xs font-bold tracking-wider text-slate-700 hover:text-club-purple hover:bg-slate-50 transition-colors flex items-center justify-between">
+        </a>
+        <a href="/contact/" data-view="contact" class="text-left py-2.5 px-3.5 rounded-xl text-xs font-bold tracking-wider text-slate-700 hover:text-club-purple hover:bg-slate-50 transition-colors flex items-center justify-between">
           <span>CONTACT</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-        </button>
+        </a>
       </div>
       <div class="pt-3 border-t border-slate-100">
         <a href="https://chat.whatsapp.com/HLazwxHRJiKKeSJCA5w662?s=cl&p=i&ilr=0" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all flex items-center justify-center gap-2 shadow-sm">
@@ -235,16 +253,16 @@
     
     <!-- SIDE FLOATING SNAP DOTS (HOME PAGE ONLY) -->
     <div class="fixed right-8 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col space-y-4">
-      <button onclick="scrollToHomeScreen(0)" class="snap-dot group relative flex items-center justify-end" data-index="0">
+      <button type="button" aria-label="Go to section: Hero" onclick="scrollToHomeScreen(0)" class="snap-dot group relative flex items-center justify-end" data-index="0">
         <span class="dot-tooltip absolute right-6 px-2.5 py-1 rounded-md text-[11px] font-medium bg-white border border-slate-200 text-slate-800 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Hero</span>
         <div class="w-2 h-2 rounded-full border border-club-purple bg-club-purple transition-all duration-300 dot-active"></div>
       </button>
-      <button onclick="scrollToHomeScreen(1)" class="snap-dot group relative flex items-center justify-end" data-index="1">
-        <span class="dot-tooltip absolute right-6 px-2.5 py-1 rounded-md text-[11px] font-medium bg-white border border-slate-200 text-slate-800 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Track Record</span>
+      <button type="button" aria-label="Go to section: What we do" onclick="scrollToHomeScreen(1)" class="snap-dot group relative flex items-center justify-end" data-index="1">
+        <span class="dot-tooltip absolute right-6 px-2.5 py-1 rounded-md text-[11px] font-medium bg-white border border-slate-200 text-slate-800 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">What We Do</span>
         <div class="w-2 h-2 rounded-full border border-slate-300 bg-transparent transition-all duration-300"></div>
       </button>
-      <button onclick="scrollToHomeScreen(2)" class="snap-dot group relative flex items-center justify-end" data-index="2">
-        <span class="dot-tooltip absolute right-6 px-2.5 py-1 rounded-md text-[11px] font-medium bg-white border border-slate-200 text-slate-800 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Pillars</span>
+      <button type="button" aria-label="Go to section: Impact" onclick="scrollToHomeScreen(2)" class="snap-dot group relative flex items-center justify-end" data-index="2">
+        <span class="dot-tooltip absolute right-6 px-2.5 py-1 rounded-md text-[11px] font-medium bg-white border border-slate-200 text-slate-800 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Track Record</span>
         <div class="w-2 h-2 rounded-full border border-slate-300 bg-transparent transition-all duration-300"></div>
       </button>
     </div>
@@ -257,7 +275,7 @@
         
         <!-- Subtle Translucent Architectural Building Trace Watermark -->
         <div class="absolute right-0 top-0 bottom-0 w-full md:w-3/5 pointer-events-none flex items-center justify-end z-0 opacity-50 select-none overflow-hidden">
-          <img src="assets/icade_architectural_trace.png" alt="ICADE Architectural Line Trace" class="h-full max-h-[85vh] w-auto object-contain object-right-bottom" />
+          <img src="assets/icade_architectural_trace.webp" width="960" height="540" fetchpriority="high" alt="" class="h-full max-h-[85vh] w-auto object-contain object-right-bottom" />
         </div>
 
         <div></div>
@@ -307,7 +325,7 @@
               <h3 class="font-serif font-medium sm:font-normal text-xs sm:text-2xl text-club-dark mb-1 sm:mb-4 leading-tight sm:leading-snug">
                 Industry Events & Office Visits
               </h3>
-              <p class="text-[10px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed font-normal">
+              <p class="text-[11px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed font-normal">
                 Direct access and keynote discussions with senior investment leaders from top PE and VC firms, combined with closed-door corporate headquarters sessions.
               </p>
             </div>
@@ -321,23 +339,23 @@
                   02
                 </div>
                 <!-- Mobile Top-Right Action Arrow Button -->
-                <button onclick="switchView('deal-analyst')" class="sm:hidden w-7 h-7 rounded-lg bg-club-purple hover:bg-club-purpleDeep text-white flex items-center justify-center shadow-sm shrink-0" aria-label="Explore our Deal Analyst Program">
+                <a href="/deal-analyst/" data-view="deal-analyst" class="sm:hidden w-7 h-7 rounded-lg bg-club-purple hover:bg-club-purpleDeep text-white flex items-center justify-center shadow-sm shrink-0" aria-label="Explore our Deal Analyst Program">
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </button>
+                </a>
               </div>
               <h3 class="font-serif font-medium sm:font-normal text-xs sm:text-2xl text-club-dark mb-1 sm:mb-4 leading-tight sm:leading-snug">
                 Hands-on Deal Experience
               </h3>
-              <p class="text-[10px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed font-normal">
+              <p class="text-[11px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed font-normal">
                 The Deal Analyst Program: small cohorts conducting end-to-end buyout and venture transaction analysis, financial modeling, and investment committee defense.
               </p>
             </div>
             <!-- Desktop Bottom Button -->
             <div class="hidden sm:block mt-6 pt-4 border-t border-slate-100">
-              <button onclick="switchView('deal-analyst')" class="w-full py-2.5 px-3.5 rounded-xl text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all flex items-center justify-center gap-1.5 shadow-sm" aria-label="Explore our Deal Analyst Program">
+              <a href="/deal-analyst/" data-view="deal-analyst" class="w-full py-2.5 px-3.5 rounded-xl text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all flex items-center justify-center gap-1.5 shadow-sm" aria-label="Explore our Deal Analyst Program">
                 <span>Explore our Deal Analyst Program</span>
                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </button>
+              </a>
             </div>
           </div>
 
@@ -349,23 +367,23 @@
                   03
                 </div>
                 <!-- Mobile Top-Right Action Arrow Button -->
-                <button onclick="switchView('resources')" class="sm:hidden w-7 h-7 rounded-lg bg-club-purple hover:bg-club-purpleDeep text-white flex items-center justify-center shadow-sm shrink-0" aria-label="Explore our Resources and Courses">
+                <a href="/resources/" data-view="resources" class="sm:hidden w-7 h-7 rounded-lg bg-club-purple hover:bg-club-purpleDeep text-white flex items-center justify-center shadow-sm shrink-0" aria-label="Explore our Resources and Courses">
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </button>
+                </a>
               </div>
               <h3 class="font-serif font-medium sm:font-normal text-xs sm:text-2xl text-club-dark mb-1 sm:mb-4 leading-tight sm:leading-snug">
                 Public Financial Education
               </h3>
-              <p class="text-[10px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed font-normal">
+              <p class="text-[11px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed font-normal">
                 Open courses including <em>Private Markets 101</em> (10 sessions, 180+ slides) and <em>VC 201: The Deal Room</em>, technical study guides, and free learning resources.
               </p>
             </div>
             <!-- Desktop Bottom Button -->
             <div class="hidden sm:block mt-6 pt-4 border-t border-slate-100">
-              <button onclick="switchView('resources')" class="w-full py-2.5 px-3.5 rounded-xl text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all flex items-center justify-center gap-1.5 shadow-sm" aria-label="Explore our Resources and Courses">
+              <a href="/resources/" data-view="resources" class="w-full py-2.5 px-3.5 rounded-xl text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all flex items-center justify-center gap-1.5 shadow-sm" aria-label="Explore our Resources and Courses">
                 <span>Explore our Resources and Courses</span>
                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </button>
+              </a>
             </div>
           </div>
 
@@ -377,23 +395,23 @@
                   04
                 </div>
                 <!-- Mobile Top-Right Action Arrow Button -->
-                <button onclick="switchView('contact')" class="sm:hidden w-7 h-7 rounded-lg bg-club-purple hover:bg-club-purpleDeep text-white flex items-center justify-center shadow-sm shrink-0" aria-label="Contact us for Opportunities">
+                <a href="/contact/" data-view="contact" class="sm:hidden w-7 h-7 rounded-lg bg-club-purple hover:bg-club-purpleDeep text-white flex items-center justify-center shadow-sm shrink-0" aria-label="Contact us for Opportunities">
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </button>
+                </a>
               </div>
               <h3 class="font-serif font-medium sm:font-normal text-xs sm:text-2xl text-club-dark mb-1 sm:mb-4 leading-tight sm:leading-snug">
                 Networking & Career Access
               </h3>
-              <p class="text-[10px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed font-normal">
+              <p class="text-[11px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed font-normal">
                 Connecting ambitious students across engineering and business with motivated peers, alumni in high finance, and recruitment pipelines via partner platforms.
               </p>
             </div>
             <!-- Desktop Bottom Button -->
             <div class="hidden sm:block mt-6 pt-4 border-t border-slate-100">
-              <button onclick="switchView('contact')" class="w-full py-2.5 px-3.5 rounded-xl text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all flex items-center justify-center gap-1.5 shadow-sm" aria-label="Contact us for Opportunities">
+              <a href="/contact/" data-view="contact" class="w-full py-2.5 px-3.5 rounded-xl text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all flex items-center justify-center gap-1.5 shadow-sm" aria-label="Contact us for Opportunities">
                 <span>Contact us for Opportunities</span>
                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </button>
+              </a>
             </div>
           </div>
 
@@ -488,7 +506,7 @@
           <footer class="border-t border-slate-100 pt-3 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-2">
             <div>© 2026 Comillas PE&VC Club · Universidad Pontificia Comillas.</div>
             <div class="flex items-center space-x-4 text-slate-500 font-medium">
-              <button onclick="switchView('legal')" class="hover:text-club-purple transition-colors text-slate-500 hover:underline underline-offset-2">Legal Notice & Disclaimers</button>
+              <a href="/legal/" data-view="legal" class="hover:text-club-purple transition-colors text-slate-500 hover:underline underline-offset-2">Legal Notice & Disclaimers</a>
               <span>·</span>
               <a href="https://www.linkedin.com/company/comillas-pe-vc-club/" target="_blank" rel="noopener noreferrer" class="hover:text-club-purple transition-colors">LinkedIn</a>
               <a href="https://www.instagram.com/comillaspevcclub" target="_blank" rel="noopener noreferrer" class="hover:text-club-purple transition-colors">Instagram</a>
@@ -509,7 +527,7 @@
   <div id="view-deal-analyst" class="view-container bg-white text-club-dark min-h-screen">
     
     <!-- STICKY PINNED SCROLL STAGE (400vh Height) -->
-    <div id="da-pinned-wrapper" class="relative h-[400vh] w-full">
+    <div id="da-pinned-wrapper" class="relative h-[300vh] md:h-[400vh] w-full">
       <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-start px-6 sm:px-12 md:px-20 max-w-7xl mx-auto pointer-events-none">
         
         <!-- STAGE 1: HERO TITLE (Aligned Left, Starts Large, Shrinks and floats to Top) -->
@@ -713,7 +731,7 @@
           <span class="font-numeral text-3xl text-club-purpleHighlight font-light block">03</span>
           <h4 class="font-serif font-semibold text-base text-club-dark">Complete the Report</h4>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Follow the provided template below. No need to maintain aesthetics, just follow the structure. Include a short motivation note: Why do you want to join the club? <span class="italic font-medium text-slate-700">(Don't use AI for this one!)</span>
+            Follow the structure of the <a href="assets/Deal%20Analyst%20Template.pptx" download class="underline font-semibold text-club-purple hover:text-club-purpleDeep">Deal Analyst Template (.pptx)</a>. No need to maintain aesthetics, just follow the structure. Include a short motivation note: Why do you want to join the club? <span class="italic font-medium text-slate-700">(Don't use AI for this one!)</span>
           </p>
         </div>
 
@@ -721,7 +739,7 @@
           <span class="font-numeral text-3xl text-club-purpleHighlight font-light block">04</span>
           <h4 class="font-serif font-semibold text-base text-club-dark">Submit Application</h4>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Upload your report via the form during active intake windows. Applications for Q1 2026/27 are now closed. <button onclick="switchView('contact')" class="underline hover:text-club-purple font-semibold text-club-purple transition-colors">Reach out</button> if you have any questions.
+            Upload your report via the form during active intake windows. Applications for Q1 2026/27 are now closed. <a href="/contact/" data-view="contact" class="underline hover:text-club-purple font-semibold text-club-purple transition-colors">Reach out</a> if you have any questions.
           </p>
         </div>
 
@@ -754,7 +772,7 @@
     <footer class="py-8 px-6 sm:px-12 md:px-20 max-w-7xl mx-auto border-t border-slate-100 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-3 text-left">
       <div>© 2026 Comillas PE&VC Club · Universidad Pontificia Comillas.</div>
       <div class="flex items-center space-x-4 text-slate-500 font-medium">
-        <button onclick="switchView('legal')" class="hover:text-club-purple transition-colors text-slate-500 hover:underline underline-offset-2">Legal Notice & Disclaimers</button>
+        <a href="/legal/" data-view="legal" class="hover:text-club-purple transition-colors text-slate-500 hover:underline underline-offset-2">Legal Notice & Disclaimers</a>
         <span>·</span>
         <a href="https://www.linkedin.com/company/comillas-pe-vc-club/" target="_blank" rel="noopener noreferrer" class="hover:text-club-purple transition-colors">LinkedIn</a>
         <a href="https://www.instagram.com/comillaspevcclub" target="_blank" rel="noopener noreferrer" class="hover:text-club-purple transition-colors">Instagram</a>
@@ -799,10 +817,10 @@
               </p>
             </div>
             <div class="pt-6 mt-6 border-t border-slate-200/60 flex items-center justify-end">
-              <button onclick="switchView('pm101')" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-club-purple text-white hover:bg-club-purpleDeep transition-colors shadow-sm flex items-center gap-2">
+              <a href="/resources/private_markets_101/" data-view="pm101" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-club-purple text-white hover:bg-club-purpleDeep transition-colors shadow-sm flex items-center gap-2">
                 <span>Explore Course & Sessions</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </button>
+              </a>
             </div>
           </div>
 
@@ -819,7 +837,7 @@
             <div class="pt-6 mt-6 border-t border-slate-200/60 flex items-center justify-end">
               <span class="px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-500 bg-slate-100 border border-slate-200 cursor-not-allowed select-none flex items-center gap-1.5">
                 <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i>
-                <span>Coming Fall 2026</span>
+                <span>Coming Soon</span>
               </span>
             </div>
           </div>
@@ -850,10 +868,10 @@
               </p>
             </div>
             <div class="pt-5 border-t border-slate-100 flex items-center justify-end">
-              <button onclick="switchView('analyst-insights')" class="px-4 py-2 rounded-xl text-xs font-bold bg-club-purple text-white hover:bg-club-purpleDeep transition-colors shadow-sm flex items-center gap-1.5">
+              <a href="/resources/analyst_insights/" data-view="analyst-insights" class="px-4 py-2 rounded-xl text-xs font-bold bg-club-purple text-white hover:bg-club-purpleDeep transition-colors shadow-sm flex items-center gap-1.5">
                 <span>Explore Reports</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </button>
+              </a>
             </div>
           </div>
 
@@ -871,10 +889,10 @@
               </p>
             </div>
             <div class="pt-5 border-t border-slate-100 flex items-center justify-end">
-              <button onclick="switchView('industry-reports')" class="px-4 py-2 rounded-xl text-xs font-bold bg-club-purple text-white hover:bg-club-purpleDeep transition-colors shadow-sm flex items-center gap-1.5">
+              <a href="/resources/industry_reports/" data-view="industry-reports" class="px-4 py-2 rounded-xl text-xs font-bold bg-club-purple text-white hover:bg-club-purpleDeep transition-colors shadow-sm flex items-center gap-1.5">
                 <span>Explore Reports</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </button>
+              </a>
             </div>
           </div>
 
@@ -892,10 +910,10 @@
               </p>
             </div>
             <div class="pt-5 border-t border-slate-100 flex items-center justify-end">
-              <button onclick="switchView('specialized-reports')" class="px-4 py-2 rounded-xl text-xs font-bold bg-club-purple text-white hover:bg-club-purpleDeep transition-colors shadow-sm flex items-center gap-1.5">
+              <a href="/resources/specialized_reports/" data-view="specialized-reports" class="px-4 py-2 rounded-xl text-xs font-bold bg-club-purple text-white hover:bg-club-purpleDeep transition-colors shadow-sm flex items-center gap-1.5">
                 <span>Explore Whitepapers</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </button>
+              </a>
             </div>
           </div>
 
@@ -960,7 +978,7 @@
       <footer class="py-8 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-3 text-left">
         <div>© 2026 Comillas PE&VC Club · Universidad Pontificia Comillas.</div>
         <div class="flex items-center space-x-4 text-slate-500 font-medium">
-          <button onclick="switchView('legal')" class="hover:text-club-purple transition-colors text-slate-500 hover:underline underline-offset-2">Legal Notice & Disclaimers</button>
+          <a href="/legal/" data-view="legal" class="hover:text-club-purple transition-colors text-slate-500 hover:underline underline-offset-2">Legal Notice & Disclaimers</a>
           <span>·</span>
           <a href="https://www.linkedin.com/company/comillas-pe-vc-club/" target="_blank" rel="noopener noreferrer" class="hover:text-club-purple transition-colors">LinkedIn</a>
           <a href="https://www.instagram.com/comillaspevcclub" target="_blank" rel="noopener noreferrer" class="hover:text-club-purple transition-colors">Instagram</a>
@@ -979,10 +997,10 @@
       
       <!-- Back Navigation -->
       <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-        <button onclick="switchView('resources')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+        <a href="/resources/" data-view="resources" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span>Back to Resources Hub</span>
-        </button>
+        </a>
         
       </div>
 
@@ -1225,10 +1243,10 @@
       
       <!-- Back Navigation -->
       <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-        <button onclick="switchView('resources')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+        <a href="/resources/" data-view="resources" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span>Back to Resources Hub</span>
-        </button>
+        </a>
         
       </div>
 
@@ -1311,10 +1329,10 @@
       
       <!-- Back Navigation -->
       <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-        <button onclick="switchView('resources')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+        <a href="/resources/" data-view="resources" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span>Back to Resources Hub</span>
-        </button>
+        </a>
         
       </div>
 
@@ -1484,10 +1502,10 @@
       
       <!-- Back Navigation -->
       <div class="flex items-center pb-4 border-b border-slate-100">
-        <button onclick="switchView('resources')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+        <a href="/resources/" data-view="resources" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span>Back to Resources Hub</span>
-        </button>
+        </a>
       </div>
 
       <!-- Header -->
@@ -1968,7 +1986,7 @@
       <footer class="py-8 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-3 text-left">
         <div>© 2026 Comillas PE&VC Club · Universidad Pontificia Comillas.</div>
         <div class="flex items-center space-x-4 text-slate-500 font-medium">
-          <button onclick="switchView('legal')" class="hover:text-club-purple transition-colors text-slate-500 hover:underline underline-offset-2">Legal Notice & Disclaimers</button>
+          <a href="/legal/" data-view="legal" class="hover:text-club-purple transition-colors text-slate-500 hover:underline underline-offset-2">Legal Notice & Disclaimers</a>
           <span>·</span>
           <a href="https://www.linkedin.com/company/comillas-pe-vc-club/" target="_blank" rel="noopener noreferrer" class="hover:text-club-purple transition-colors">LinkedIn</a>
           <a href="https://www.instagram.com/comillaspevcclub" target="_blank" rel="noopener noreferrer" class="hover:text-club-purple transition-colors">Instagram</a>
@@ -1988,10 +2006,10 @@
       
       <!-- Back Navigation -->
       <div class="flex items-center pb-4 border-b border-slate-100">
-        <button onclick="switchView('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+        <a href="/" data-view="home" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span>Back to Home</span>
-        </button>
+        </a>
       </div>
 
       <!-- Header -->
@@ -2023,7 +2041,15 @@
           </p>
         </div>
 
-        <!-- Section 3: Financial Disclaimer -->
+        <!-- Section 3: Privacy & Analytics -->
+        <div class="space-y-3 p-7 rounded-2xl bg-slate-50/70 border border-slate-200/80">
+          <h2 class="font-serif text-xl text-club-dark font-medium">Privacy &amp; Analytics</h2>
+          <p class="text-slate-600 leading-relaxed font-normal">
+            This website does not use cookies and does not ask for personal data. To understand how the site is used, it records anonymous usage events: pages and sections viewed, approximate time on site, scroll depth, files downloaded, device type, screen size, the referring website and the browser's time zone. Events are linked only to a random identifier that is deleted when the browser tab is closed, and are stored in a private spreadsheet managed by the Club Board. No IP address, name or contact details are collected through the website. For any question or request about your data, write to <a href="mailto:comillaspevcclub@comillas.edu" class="underline hover:text-club-purple">comillaspevcclub@comillas.edu</a>.
+          </p>
+        </div>
+
+        <!-- Section 4: Financial Disclaimer -->
         <div class="space-y-3 p-7 rounded-2xl bg-slate-50/70 border border-slate-200/80">
           <h2 class="font-serif text-xl text-club-dark font-medium">Financial Disclaimer</h2>
           <p class="text-slate-600 leading-relaxed font-normal">
@@ -2056,7 +2082,7 @@
       <!-- SIMPLE MINIMALIST GATEKEEPER LOCK SCREEN -->
       <div id="portal-lock-screen" class="max-w-md mx-auto py-14 px-8 rounded-2xl bg-white border border-slate-200 text-center space-y-7 shadow-sm">
         <div class="flex flex-col items-center space-y-4">
-          <img src="assets/club-logo.png" alt="Comillas PE&VC Club" class="w-14 h-14 object-contain" />
+          <img src="assets/club-logo-96.png" width="56" height="56" loading="lazy" alt="Comillas PE&VC Club" class="w-14 h-14 object-contain" />
           <div class="space-y-1.5">
             <h2 class="font-serif text-3xl sm:text-4xl text-club-dark font-normal tracking-tight">Deal Analyst Portal</h2>
             <p class="text-xs text-slate-500 font-normal">Access internal investment sprints</p>
@@ -2076,6 +2102,26 @@
             Access Portal
           </button>
         </form>
+
+        <div class="pt-2 border-t border-slate-100">
+          <button type="button" onclick="toggleBoardLogin()" class="text-[11px] font-semibold text-slate-500 hover:text-club-purple transition-colors">
+            Board member? Sign in
+          </button>
+          <form id="board-login-form" onsubmit="handleBoardLogin(event)" class="hidden mt-4 space-y-3 text-left">
+            <div>
+              <label for="board-email" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-widest mb-1.5">Email</label>
+              <input type="email" id="board-email" autocomplete="username" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-club-purple bg-white" />
+            </div>
+            <div>
+              <label for="board-password" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-widest mb-1.5">Password</label>
+              <input type="password" id="board-password" autocomplete="current-password" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-club-purple bg-white" />
+            </div>
+            <p id="board-login-error" class="hidden text-xs text-rose-600 font-medium text-center">Invalid email or password.</p>
+            <button id="board-login-submit" type="submit" class="w-full py-2.5 px-4 rounded-full text-xs font-semibold border border-club-purple text-club-purple hover:bg-club-purple hover:text-white transition-all">
+              Sign in as Board
+            </button>
+          </form>
+        </div>
       </div>
 
       <!-- MAIN PORTAL DASHBOARD (Shown when unlocked) -->
@@ -2134,7 +2180,7 @@
       </div>
 
       <!-- MODAL 1: HOW DOES THIS WORK (Blurred Backdrop Overlay - 4 Column Steps) -->
-      <div id="how-it-works-modal" onclick="if(event.target === this) closeHowItWorksModal()" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+      <div id="how-it-works-modal" role="dialog" aria-modal="true" aria-label="How Deal Sprints Work" onclick="if(event.target === this) closeHowItWorksModal()" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-5xl w-full p-8 sm:p-10 space-y-8 border border-slate-200 text-left my-8 shadow-2xl relative">
           
           <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
@@ -2142,7 +2188,7 @@
               <span class="text-[10px] font-bold text-club-purple uppercase tracking-widest block">Process Overview</span>
               <h3 class="font-serif text-2xl sm:text-3xl text-club-dark font-normal">How Deal Sprints Work</h3>
             </div>
-            <button onclick="closeHowItWorksModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+            <button type="button" aria-label="Close" onclick="closeHowItWorksModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
               <i data-lucide="x" class="w-5 h-5"></i>
             </button>
           </div>
@@ -2206,7 +2252,7 @@
       </div>
 
       <!-- MODAL 2: LEARN MORE (Deal Detail Blurred Backdrop Overlay) -->
-      <div id="deal-detail-modal" onclick="if(event.target === this) closeDealDetailModal()" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+      <div id="deal-detail-modal" role="dialog" aria-modal="true" aria-label="Project details" onclick="if(event.target === this) closeDealDetailModal()" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-8 sm:p-10 space-y-7 border border-slate-200 text-left my-8 shadow-2xl relative">
           
           <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
@@ -2214,7 +2260,7 @@
               <span class="text-[10px] font-bold text-club-purple uppercase tracking-widest block">Project Deep-Dive</span>
               <h3 id="detail-deal-title" class="font-serif text-2xl sm:text-3xl text-club-dark font-normal">Project Title</h3>
             </div>
-            <button onclick="closeDealDetailModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+            <button type="button" aria-label="Close" onclick="closeDealDetailModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
               <i data-lucide="x" class="w-5 h-5"></i>
             </button>
           </div>
@@ -2275,7 +2321,7 @@
       </div>
 
       <!-- BOARD MODAL: CREATE / EDIT DEAL SPRINT (Blurred Backdrop Overlay) -->
-      <div id="board-deal-modal" onclick="if(event.target === this) closeCreateDealModal()" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+      <div id="board-deal-modal" role="dialog" aria-modal="true" aria-label="Edit deal sprint" onclick="if(event.target === this) closeCreateDealModal()" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-lg w-full p-8 space-y-6 border border-slate-200 text-left my-8 shadow-2xl relative">
           
           <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -2283,7 +2329,7 @@
               <span class="text-[10px] font-bold text-club-purple uppercase tracking-wider">Board Admin</span>
               <h3 id="modal-deal-title" class="font-serif text-xl text-club-dark font-normal">New Deal Sprint</h3>
             </div>
-            <button onclick="closeCreateDealModal()" class="text-slate-400 hover:text-slate-700">
+            <button type="button" aria-label="Close" onclick="closeCreateDealModal()" class="text-slate-400 hover:text-slate-700">
               <i data-lucide="x" class="w-5 h-5"></i>
             </button>
           </div>
@@ -2374,15 +2420,15 @@
     // =========================================================================
     const PEVC_ROUTES = {
       'home': { canonical: '/', aliases: ['/home', '/index.html'] },
-      'deal-analyst': { canonical: '/deal-analyst', aliases: ['/deal_analyst', '/deal-analyst-program', '/program', '/apply'] },
-      'resources': { canonical: '/resources', aliases: ['/resources/'] },
-      'pm101': { canonical: '/resources/private_markets_101', aliases: ['/resources/pm101', '/resources/private-markets-101', '/private_markets_101', '/pm101'] },
-      'analyst-insights': { canonical: '/resources/analyst_insights', aliases: ['/resources/analyst-insights', '/analyst_insights', '/analyst-insights'] },
-      'industry-reports': { canonical: '/resources/industry_reports', aliases: ['/resources/industry-reports', '/industry_reports', '/industry-reports'] },
-      'specialized-reports': { canonical: '/resources/specialized_reports', aliases: ['/resources/specialized-reports', '/specialized_reports', '/specialized-reports'] },
-      'analyst-portal': { canonical: '/analyst-portal', aliases: ['/portal', '/analyst_portal'] },
-      'contact': { canonical: '/contact', aliases: ['/contact-us', '/contacto'] },
-      'legal': { canonical: '/legal', aliases: ['/legal-notice', '/disclaimer'] }
+      'deal-analyst': { canonical: '/deal-analyst/', aliases: ['/deal_analyst', '/deal-analyst-program', '/program', '/apply'] },
+      'resources': { canonical: '/resources/', aliases: ['/resources'] },
+      'pm101': { canonical: '/resources/private_markets_101/', aliases: ['/resources/pm101', '/resources/private-markets-101', '/private_markets_101', '/pm101'] },
+      'analyst-insights': { canonical: '/resources/analyst_insights/', aliases: ['/resources/analyst-insights', '/analyst_insights', '/analyst-insights'] },
+      'industry-reports': { canonical: '/resources/industry_reports/', aliases: ['/resources/industry-reports', '/industry_reports', '/industry-reports'] },
+      'specialized-reports': { canonical: '/resources/specialized_reports/', aliases: ['/resources/specialized-reports', '/specialized_reports', '/specialized-reports'] },
+      'analyst-portal': { canonical: '/analyst-portal/', aliases: ['/portal', '/analyst_portal'] },
+      'contact': { canonical: '/contact/', aliases: ['/contact-us', '/contacto'] },
+      'legal': { canonical: '/legal/', aliases: ['/legal-notice', '/disclaimer'] }
     };
 
     function viewToCanonicalPath(viewName) {
@@ -2404,7 +2450,8 @@
 
       // 1. Direct match on canonical path or aliases
       for (const [view, config] of Object.entries(PEVC_ROUTES)) {
-        if (config.canonical.toLowerCase() === clean) return view;
+        const canon = config.canonical.length > 1 ? config.canonical.replace(/\/$/, '') : config.canonical;
+        if (canon.toLowerCase() === clean) return view;
         if (config.aliases && config.aliases.some(a => a.toLowerCase() === clean)) {
           return view;
         }
@@ -2484,6 +2531,10 @@
         }
       }
 
+      if (window.PEVC_TITLES && window.PEVC_TITLES[viewName]) {
+        document.title = window.PEVC_TITLES[viewName];
+      }
+
       // Synchronize browser URL bar and History state
       if (updateHistory) {
         const canonicalPath = viewToCanonicalPath(viewName);
@@ -2541,6 +2592,15 @@
         }, 150);
       }
     }
+
+    // Internal links are real <a href> (crawlable, shareable, open-in-new-tab works);
+    // plain left-clicks are handled client-side without a page reload.
+    document.addEventListener('click', function(e) {
+      const link = e.target.closest('a[data-view]');
+      if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      switchView(link.getAttribute('data-view'));
+    });
 
     // Navigate directly to Deal Analyst Program Application & Forms section
     function goToDealAnalystApplication() {
@@ -2779,10 +2839,26 @@
     // =========================================================================
     // ANALYST PORTAL: PASSCODE AUTH & DEAL SPRINTS CATALOG ENGINE
     // =========================================================================
-    const PORTAL_PASSCODES = {
-      ANALYST: 'ANALYST2026',
-      BOARD: 'BOARD2026' // Also accepts BOARD26 or PEVCBOARD
-    };
+    // Analyst access is a soft gate only: the sprint catalog is not confidential.
+    // Codes are stored as SHA-256 hashes so they are not readable in the page source.
+    // Real protection is server-side: Supabase RLS only lets signed-in Board members write.
+    // To rotate a code: printf %s 'NEWCODE' | shasum -a 256  -> replace a hash below.
+    const ANALYST_CODE_HASHES = [
+      '4a8700abc9c4286364206d88a0cf63b95242e0af56cff3d0c0aa9cf8bf945082',
+      '465a7a18986ec3461a7ac66f60e0cf10902a0d09722de783dc374d502332a2b9',
+      '7b968330c09e413d4d52b6adb13a8890c05524c057e9a450336231be9f601df0'
+    ];
+
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
 
     // Initial Deal Sprints Catalog
     const DEFAULT_DEAL_SPRINTS = [
@@ -2865,35 +2941,45 @@
       }
     }
 
+    // Board session (Supabase Auth). Held in memory only: resets on reload.
+    let boardAccessToken = null;
+
+    async function boardSignIn(email, password) {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      if (!res.ok) throw new Error('Invalid credentials');
+      const data = await res.json();
+      boardAccessToken = data.access_token;
+    }
+
+    function boardHeaders(extra) {
+      return Object.assign({
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + boardAccessToken
+      }, extra || {});
+    }
+
     async function saveDealToCloud(deal) {
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/deal_sprints`, {
-          method: 'POST',
-          headers: {
-            'apikey': SUPABASE_KEY,
-            'Authorization': 'Bearer ' + SUPABASE_KEY,
-            'Content-Type': 'application/json',
-            'Prefer': 'resolution=merge-duplicates'
-          },
-          body: JSON.stringify(deal)
-        });
-      } catch (err) {
-        console.warn('Error saving deal to Supabase:', err);
-      }
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/deal_sprints`, {
+        method: 'POST',
+        headers: boardHeaders({
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates,return=minimal'
+        }),
+        body: JSON.stringify(deal)
+      });
+      if (!res.ok) throw new Error('Save failed (' + res.status + ')');
     }
 
     async function deleteDealFromCloud(dealId) {
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/deal_sprints?id=eq.${encodeURIComponent(dealId)}`, {
-          method: 'DELETE',
-          headers: {
-            'apikey': SUPABASE_KEY,
-            'Authorization': 'Bearer ' + SUPABASE_KEY
-          }
-        });
-      } catch (err) {
-        console.warn('Error deleting deal from Supabase:', err);
-      }
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/deal_sprints?id=eq.${encodeURIComponent(dealId)}`, {
+        method: 'DELETE',
+        headers: boardHeaders({ 'Prefer': 'return=minimal' })
+      });
+      if (!res.ok) throw new Error('Delete failed (' + res.status + ')');
     }
 
     // In-memory session state (resets on page reload)
@@ -2949,21 +3035,16 @@
       lucide.createIcons();
     }
 
-    function handlePortalLogin(e) {
+    async function handlePortalLogin(e) {
       e.preventDefault();
       const input = document.getElementById('portal-passcode');
       const errorMsg = document.getElementById('portal-login-error');
       if (!input) return;
 
-      const code = input.value.trim().toUpperCase();
-
-      if (code === PORTAL_PASSCODES.BOARD || code === 'BOARD26' || code === 'PEVCBOARD') {
+      const hash = await sha256Hex(input.value.trim().toUpperCase());
+      if (ANALYST_CODE_HASHES.includes(hash)) {
         if (errorMsg) errorMsg.classList.add('hidden');
-        currentPortalRole = 'BOARD';
-        initAnalystPortalView();
-        if (window.pevcTrackEvent) window.pevcTrackEvent('portal_access', 'Board Portal Unlocked');
-      } else if (code === PORTAL_PASSCODES.ANALYST || code === 'ANALYST26' || code === 'PEVC2026') {
-        if (errorMsg) errorMsg.classList.add('hidden');
+        input.classList.remove('border-rose-500');
         currentPortalRole = 'ANALYST';
         initAnalystPortalView();
         if (window.pevcTrackEvent) window.pevcTrackEvent('portal_access', 'Analyst Portal Unlocked');
@@ -2975,8 +3056,37 @@
       }
     }
 
+    function toggleBoardLogin() {
+      const form = document.getElementById('board-login-form');
+      if (!form) return;
+      form.classList.toggle('hidden');
+      if (!form.classList.contains('hidden')) document.getElementById('board-email')?.focus();
+    }
+
+    async function handleBoardLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('board-email').value.trim();
+      const password = document.getElementById('board-password').value;
+      const errorMsg = document.getElementById('board-login-error');
+      const btn = document.getElementById('board-login-submit');
+      if (btn) { btn.disabled = true; btn.textContent = 'Signing in…'; }
+      try {
+        await boardSignIn(email, password);
+        if (errorMsg) errorMsg.classList.add('hidden');
+        document.getElementById('board-password').value = '';
+        currentPortalRole = 'BOARD';
+        initAnalystPortalView();
+        if (window.pevcTrackEvent) window.pevcTrackEvent('portal_access', 'Board Portal Unlocked');
+      } catch (err) {
+        if (errorMsg) errorMsg.classList.remove('hidden');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Sign in as Board'; }
+      }
+    }
+
     function handlePortalLogout() {
       currentPortalRole = null;
+      boardAccessToken = null;
       initAnalystPortalView();
     }
 
@@ -3018,33 +3128,33 @@
             <div class="space-y-4">
               <!-- Large Minimalist Title -->
               <h3 class="font-serif text-2xl sm:text-3xl text-club-dark font-normal leading-snug tracking-tight">
-                ${deal.title}
+                ${escapeHtml(deal.title)}
               </h3>
 
               <!-- Clean Metadata Row -->
               <div class="flex items-center gap-3 text-xs text-slate-500 border-t border-slate-100 pt-3 flex-wrap">
-                <div>Lead: <span class="font-medium text-club-dark">${deal.lead}</span></div>
+                <div>Lead: <span class="font-medium text-club-dark">${escapeHtml(deal.lead)}</span></div>
                 <span>·</span>
-                <div>${deal.duration}</div>
+                <div>${escapeHtml(deal.duration)}</div>
               </div>
 
               <!-- Deal Description Excerpt -->
               <p class="text-xs sm:text-sm text-slate-600 font-normal leading-relaxed line-clamp-3">
-                ${deal.description}
+                ${escapeHtml(deal.description)}
               </p>
             </div>
 
             <!-- Card Bottom Bar: Learn More Modal Trigger + Board Actions -->
             <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-              <button onclick="openDealDetailModal('${deal.id}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-club-purple hover:text-club-purpleDeep bg-club-purpleSubtle hover:bg-purple-100/80 border border-club-purpleBorder/60 transition-all hover:scale-105 active:scale-95 cursor-pointer">
+              <button type="button" data-id="${escapeHtml(deal.id)}" onclick="openDealDetailModal(this.dataset.id)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-club-purple hover:text-club-purpleDeep bg-club-purpleSubtle hover:bg-purple-100/80 border border-club-purpleBorder/60 transition-all hover:scale-105 active:scale-95 cursor-pointer">
                 <span>Learn More</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
               </button>
 
               ${isBoard ? `
                 <div class="flex items-center gap-3">
-                  <button onclick="editDealSprint('${deal.id}')" class="text-xs text-slate-500 hover:text-club-purple font-medium transition-colors">Edit</button>
-                  <button onclick="deleteDealSprint('${deal.id}')" class="text-xs text-rose-500 hover:text-rose-700 font-medium transition-colors">Delete</button>
+                  <button type="button" data-id="${escapeHtml(deal.id)}" onclick="editDealSprint(this.dataset.id)" class="text-xs text-slate-500 hover:text-club-purple font-medium transition-colors">Edit</button>
+                  <button type="button" data-id="${escapeHtml(deal.id)}" onclick="deleteDealSprint(this.dataset.id)" class="text-xs text-rose-500 hover:text-rose-700 font-medium transition-colors">Delete</button>
                 </div>
               ` : ''}
             </div>
@@ -3134,7 +3244,7 @@
       }
     }
 
-    function handleSaveDealSprint(e) {
+    async function handleSaveDealSprint(e) {
       e.preventDefault();
       const id = document.getElementById('deal-form-id').value || ('sprint-' + Date.now());
       const title = document.getElementById('deal-input-title').value.trim();
@@ -3154,8 +3264,13 @@
       }
       deals.sort((a, b) => (a.title || '').localeCompare(b.title || '', undefined, { sensitivity: 'base' }));
 
+      try {
+        await saveDealToCloud(newDeal);
+      } catch (err) {
+        alert('Could not save the sprint to the cloud (' + err.message + '). Nothing was changed for other users. Sign in again as Board and retry.');
+        return;
+      }
       saveStoredDeals(deals);
-      saveDealToCloud(newDeal);
       closeCreateDealModal();
       renderDealsGrid(getPortalRole());
     }
@@ -3181,17 +3296,19 @@
       lucide.createIcons();
     }
 
-    function deleteDealSprint(dealId) {
+    async function deleteDealSprint(dealId) {
       if (!confirm('Are you sure you want to delete this sprint from the catalog?')) return;
+      try {
+        await deleteDealFromCloud(dealId);
+      } catch (err) {
+        alert('Could not delete the sprint (' + err.message + '). Sign in again as Board and retry.');
+        return;
+      }
       let deals = getStoredDeals();
       deals = deals.filter(d => d.id !== dealId);
       saveStoredDeals(deals);
-      deleteDealFromCloud(dealId);
       renderDealsGrid(getPortalRole());
     }
-
-    // Initialize cloud sync immediately on load
-    fetchDealsFromCloud();
 
     // Initialize deep-link client-side route immediately on load
     resolveRouteFromUrl(false);
@@ -3250,8 +3367,7 @@
         }
       }
 
-      let userLocation = sessionStorage.getItem('pevc_user_location') || getFallbackLocation();
-      sessionStorage.setItem('pevc_user_location', userLocation);
+      const userLocation = getFallbackLocation();
 
       window.pevcMaxScrollDepth = 0;
       window._pevcImgCache = window._pevcImgCache || [];
@@ -3264,6 +3380,7 @@
           const maxScroll = extraData.scrollDepth !== undefined ? extraData.scrollDepth : (window.pevcMaxScrollDepth || 0);
 
           const params = new URLSearchParams({
+            eventId: Date.now().toString(36) + Math.random().toString(36).substring(2, 7),
             sessionId: sessionId,
             eventType: eventType,
             details: details || '',
@@ -3273,25 +3390,23 @@
             device: device,
             screen: screenResolution,
             referrer: referrer,
-            location: userLocation || sessionStorage.getItem('pevc_user_location') || getFallbackLocation()
+            location: userLocation
           });
 
           const fullUrl = `${ANALYTICS_WEBHOOK_URL}?${params.toString()}`;
 
-          // Channel 1: Modern fetch with no-cors and keepalive (survives tab close and unloads)
+          // Exactly ONE request per event. (Before Dec 2026 every event went out through
+          // fetch + Image + sendBeacon at once: 3 requests per event, i.e. duplicate rows.)
+          // eventId lets the sheet de-duplicate any retries.
+          // fetch keepalive survives tab close on all current browsers incl. iOS Safari;
+          // the Image ping is only a fallback for browsers without fetch.
           if (window.fetch) {
             fetch(fullUrl, { method: 'GET', mode: 'no-cors', keepalive: true }).catch(function() {});
-          }
-
-          // Channel 2: Persistent Image element (prevents garbage collection in mobile Safari/Chrome)
-          const img = new Image();
-          img.src = fullUrl;
-          window._pevcImgCache.push(img);
-          if (window._pevcImgCache.length > 25) window._pevcImgCache.shift();
-
-          // Channel 3: sendBeacon if available
-          if (navigator.sendBeacon) {
-            try { navigator.sendBeacon(fullUrl); } catch(e) {}
+          } else {
+            const img = new Image();
+            img.src = fullUrl;
+            window._pevcImgCache.push(img);
+            if (window._pevcImgCache.length > 25) window._pevcImgCache.shift();
           }
         } catch (e) {
           // Silent fallback
@@ -3304,25 +3419,8 @@
       // 2. Initial Page View (Fires IMMEDIATELY without delay)
       sendEvent('page_view', 'Initial Visit');
 
-      // Resolve rich geolocation in background for subsequent events
-      if (!sessionStorage.getItem('pevc_geo_resolved')) {
-        fetch('https://ipwho.is/')
-          .then(r => r.json())
-          .then(data => {
-            if (data && data.success) {
-              const flag = data.flag && data.flag.emoji ? data.flag.emoji + ' ' : '';
-              const city = data.city ? data.city + ', ' : '';
-              const country = data.country || data.country_code || '';
-              const locStr = `${flag}${city}${country}`.trim();
-              if (locStr) {
-                userLocation = locStr;
-                sessionStorage.setItem('pevc_user_location', locStr);
-                sessionStorage.setItem('pevc_geo_resolved', '1');
-              }
-            }
-          })
-          .catch(function() {});
-      }
+      // Location = browser time zone only (e.g. "Europe/Madrid"). The previous IP lookup
+      // sent every visitor's IP to a third party (ipwho.is) without consent (GDPR).
 
       // 3. Scroll Depth Tracking (25%, 50%, 75%, 90%)
       const scrollMilestones = { 25: false, 50: false, 75: false, 90: false };

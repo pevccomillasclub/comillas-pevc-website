@@ -1,35 +1,48 @@
 # Comillas PE&VC Club — Official Website
 
-Official website and knowledge platform for the **Comillas Private Equity & Venture Capital Club** at Universidad Pontificia Comillas (ICAI · ICADE), Madrid.
+Official website and knowledge platform for the **Comillas Private Equity & Venture Capital Club** at Universidad Pontificia Comillas (ICAI · ICADE), Madrid. Live at https://comillaspevcclub.es (GitHub Pages, `main` branch, root folder).
 
 ---
 
 ## Architecture & Views
 
-- **Home:** Hero, Who We Are & What We Do, Key Impact Metrics, and Industry Partners.
-- **Deal Analyst Program:** Scrollytelling overview, methodology, syllabus verticals, and application process.
-- **Resources Hub:**
-  - **Academic Courses:** Private Markets 101 & Venture Capital 201
-  - **Analyst Insights & Deal Briefs:** Cohort transaction memos
-  - **Industry & Sector Reports:** Institutional reports from Bain, McKinsey, BCG, PwC, CB Insights
-  - **Specialized External Reports:** 16 technical primers and playbooks
-  - **Proprietary Tools:** CAIA Study App & Debt Structure Simulator
-- **Contact:** Email, LinkedIn, Instagram, and official WhatsApp Community.
-- **Legal Notice & Disclaimers:** Independence, Educational Use, and Financial Disclaimers.
+One page (`index.html`) with client-side views: Home, Deal Analyst Program, Resources (Private Markets 101, Analyst Insights, Industry Reports, Specialized Reports, tools), Analyst Portal, Contact, Legal.
 
----
+- `index.html`: **the only file you edit** for site content.
+- `scripts/build.py`: generates everything else (see below).
+- `tools/`: standalone builds of Purple Institute and the Debt Structure Simulator.
+- `resources/**.pdf`: course and report files.
+- `supabase/`: database security policies for the Analyst Portal.
 
-## Deployment & Local Run
+## Editing workflow (important)
 
-### Local Preview
-You can run a local HTTP server with Python:
+After **every** change to `index.html`, run:
+
+```bash
+python3 scripts/build.py
+```
+
+and commit the generated files together with `index.html`. The build:
+
+1. compiles Tailwind into `assets/site.css` (config in `tailwind.config.js`; needs Node/npx),
+2. writes `assets/icons.js` with only the Lucide icons used,
+3. generates one real page per view (`deal-analyst/index.html`, `contact/index.html`, ...) with its own title, description and social preview, so every URL answers HTTP 200 and is indexable,
+4. writes `sitemap.xml`.
+
+New icon: add `<i data-lucide="name">` and rebuild. New Tailwind class: just rebuild.
+A GitHub Action (`.github/workflows/build-check.yml`) fails if someone pushes `index.html` without rebuilding.
+
+`404.html` still redirects old/alias URLs (`/apply`, `/contacto`, ...) into the router.
+
+## Analyst Portal
+
+- Analysts: access code checked against SHA-256 hashes in `index.html` (`ANALYST_CODE_HASHES`). This is a soft gate; the catalog is not confidential. Rotate: `printf %s 'NEWCODE' | shasum -a 256`.
+- Board: signs in with a Supabase Auth email + password. Only emails in the `board_members` table can create, edit or delete sprints. This is enforced by the database (`supabase/001_lock_deal_sprints.sql`), not by the page.
+
+## Local preview
+
 ```bash
 python3 -m http.server 4000
 ```
-Then open `http://localhost:4000` in your browser.
 
-### Hosting on GitHub Pages
-1. Push this repository to GitHub.
-2. Go to **Settings > Pages**.
-3. Under **Branch**, select `main` (or `master`) and folder `/ (root)`.
-4. Click **Save**. The website will be live at `https://<your-username>.github.io/<repo-name>/`.
+Open http://localhost:4000. Route pages work as folders (`/contact/`).

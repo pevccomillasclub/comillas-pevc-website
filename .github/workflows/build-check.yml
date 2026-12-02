@@ -1,0 +1,12 @@
+name: Generated files in sync
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify route pages, CSS and icons were rebuilt after editing index.html
+        run: python3 scripts/build.py --check

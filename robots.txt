@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /analyst-portal/
+
+Sitemap: https://comillaspevcclub.es/sitemap.xml
