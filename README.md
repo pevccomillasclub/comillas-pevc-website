@@ -36,9 +36,9 @@ A GitHub Action (`.github/workflows/build-check.yml`) fails if someone pushes `i
 
 ## Analyst Portal
 
-- Analysts: access code checked against SHA-256 hashes in `index.html` (`ANALYST_CODE_HASHES`). This is a soft gate; the catalog is not confidential. Rotate: `printf %s 'NEWCODE' | shasum -a 256`.
+- Current (temporary, until Comillas SSO with the STIC in Jan 2027): Analysts and Board enter with access codes, checked against SHA-256 hashes in `index.html` (`ANALYST_CODE_HASHES`, `BOARD_CODE_HASHES`). Soft gate only: Board edits use the public key, so the database does not enforce who writes. Do not run `supabase/001_lock_deal_sprints.sql` until SSO is live. Rotate a code: `printf %s 'NEWCODE' | shasum -a 256`.
 - Comillas SSO (in progress): "Sign in with your Comillas account" via Supabase Auth's Azure provider, restricted to the Comillas tenant. Built but off (`COMILLAS_SSO_ENABLED = false`); preview at `/analyst-portal/?sso=1`. Setup steps: `supabase/COMILLAS_SSO_SETUP.md`.
-- Board: signs in with a Supabase Auth email + password (until SSO is on; then Board = Comillas account listed in `board_members`). Only emails in the `board_members` table can create, edit or delete sprints. This is enforced by the database (`supabase/001_lock_deal_sprints.sql`), not by the page.
+- With SSO on: Board = Comillas account listed in `board_members`, enforced by the database. Only emails in the `board_members` table can create, edit or delete sprints. This is enforced by the database (`supabase/001_lock_deal_sprints.sql`), not by the page.
 
 ## Local preview
 

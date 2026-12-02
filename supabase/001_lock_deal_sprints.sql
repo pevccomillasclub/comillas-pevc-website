@@ -1,4 +1,9 @@
 -- Lock down the Deal Sprints catalog.
+--
+-- !! DO NOT RUN while the Board edits with an access code (current setup, Dec 2026).
+-- !! Run it only together with Comillas SSO (see COMILLAS_SSO_SETUP.md); otherwise
+-- !! the Board can no longer create, edit or delete sprints.
+--
 -- Run once in Supabase > SQL Editor, AFTER the new website version is live
 -- (the old site wrote with the public key and will stop being able to edit).
 --

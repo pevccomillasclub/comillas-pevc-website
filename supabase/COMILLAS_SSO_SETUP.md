@@ -1,5 +1,9 @@
 # Login con cuenta de Comillas: puesta en marcha
 
+> **Estado (2 dic 2026):** bloqueado en el paso 1. El directorio de Microsoft de Comillas no deja a los alumnos registrar aplicaciones (entra.microsoft.com devuelve "You do not have access", error 401). En enero de 2027 se pedirá al STIC que registre la app o que dé acceso. Mientras tanto, el portal funciona con códigos (Analyst y Board).
+>
+> Lo que hay que pedir al STIC: una app registrada en el tenant de Comillas con redirect URI `https://hsjdzcidjbnzjeyroesl.supabase.co/auth/v1/callback`, los claims opcionales `email` y `xms_edov`, y su Application (client) ID más un client secret. Con eso se hacen los pasos 2 a 4, unos 10 minutos.
+
 El código ya está en la web, pero desactivado (`COMILLAS_SSO_ENABLED = false` en `index.html`). Para que funcione hacen falta tres pasos en paneles web que solo puede hacer una persona: Microsoft, Supabase y una prueba. Son unos 20 minutos.
 
 **Cómo funciona:** el botón "Sign in with your Comillas account" manda al usuario a Supabase. Supabase lo envía a Microsoft (tenant de Comillas `bcd2701c-aa9b-4d12-ba20-f3e3b83070c1`), y Microsoft redirige a `adfs.upcomillas.es`, la misma página de login que Moodle. Al volver, la web recibe un token con el correo del usuario:

@@ -2118,25 +2118,6 @@
           </button>
         </form>
 
-        <div id="board-password-block" class="pt-2 border-t border-slate-100">
-          <button type="button" onclick="toggleBoardLogin()" class="text-[11px] font-semibold text-slate-500 hover:text-club-purple transition-colors">
-            Board member? Sign in
-          </button>
-          <form id="board-login-form" onsubmit="handleBoardLogin(event)" class="hidden mt-4 space-y-3 text-left">
-            <div>
-              <label for="board-email" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-widest mb-1.5">Email</label>
-              <input type="email" id="board-email" autocomplete="username" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-club-purple bg-white" />
-            </div>
-            <div>
-              <label for="board-password" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-widest mb-1.5">Password</label>
-              <input type="password" id="board-password" autocomplete="current-password" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-club-purple bg-white" />
-            </div>
-            <p id="board-login-error" class="hidden text-xs text-rose-600 font-medium text-center">Invalid email or password.</p>
-            <button id="board-login-submit" type="submit" class="w-full py-2.5 px-4 rounded-full text-xs font-semibold border border-club-purple text-club-purple hover:bg-club-purple hover:text-white transition-all">
-              Sign in as Board
-            </button>
-          </form>
-        </div>
         </div>
       </div>
 
@@ -2856,10 +2837,17 @@
     // =========================================================================
     // ANALYST PORTAL: PASSCODE AUTH & DEAL SPRINTS CATALOG ENGINE
     // =========================================================================
-    // Analyst access is a soft gate only: the sprint catalog is not confidential.
-    // Codes are stored as SHA-256 hashes so they are not readable in the page source.
-    // Real protection is server-side: Supabase RLS only lets signed-in Board members write.
+    // TEMPORARY (until Comillas SSO is set up with the STIC, Jan 2027):
+    // access codes are a soft gate only. They are stored as SHA-256 hashes so they are
+    // not readable in the page source, but short codes can be guessed, and Board writes
+    // go out with the public key, so the database itself does not enforce who edits.
+    // Do NOT run supabase/001_lock_deal_sprints.sql while Board uses a code: edits would stop working.
     // To rotate a code: printf %s 'NEWCODE' | shasum -a 256  -> replace a hash below.
+    const BOARD_CODE_HASHES = [
+      'c686a4b52542351bd52068ad85d4b40f9b2f6e2dde209aa0fef650ba89ef1d55',
+      '09e14bc3c548a623462415d4899e92423670e5a5a2270999f90f0df43f7bf2d4',
+      '468cfa70f3f2f701578c28fc2674fe960104563ce10c5dfbc26dc7d320e1d66f'
+    ];
     const ANALYST_CODE_HASHES = [
       '4a8700abc9c4286364206d88a0cf63b95242e0af56cff3d0c0aa9cf8bf945082',
       '465a7a18986ec3461a7ac66f60e0cf10902a0d09722de783dc374d502332a2b9',
@@ -2959,24 +2947,14 @@
       }
     }
 
-    // Board session (Supabase Auth). Held in memory only: resets on reload.
+    // Signed-in session token (Comillas SSO). Held in memory only: resets on reload.
     let boardAccessToken = null;
-
-    async function boardSignIn(email, password) {
-      const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
-        method: 'POST',
-        headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password })
-      });
-      if (!res.ok) throw new Error('Invalid credentials');
-      const data = await res.json();
-      boardAccessToken = data.access_token;
-    }
 
     function boardHeaders(extra) {
       return Object.assign({
         'apikey': SUPABASE_KEY,
-        'Authorization': 'Bearer ' + boardAccessToken
+        // Comillas SSO session token when present; otherwise the public key (code-based Board)
+        'Authorization': 'Bearer ' + (boardAccessToken || SUPABASE_KEY)
       }, extra || {});
     }
 
@@ -3115,11 +3093,9 @@
     function applyLoginMode() {
       const sso = document.getElementById('sso-login-block');
       const legacy = document.getElementById('legacy-login-block');
-      const boardPw = document.getElementById('board-password-block');
       if (SSO_ACTIVE) {
         sso?.classList.remove('hidden');
         legacy?.classList.add('hidden');
-        boardPw?.classList.add('hidden'); // Board signs in with Comillas too
         document.getElementById('sso-show-code')?.classList.remove('hidden');
       } else {
         sso?.classList.add('hidden');
@@ -3214,7 +3190,13 @@
       if (!input) return;
 
       const hash = await sha256Hex(input.value.trim().toUpperCase());
-      if (ANALYST_CODE_HASHES.includes(hash)) {
+      if (BOARD_CODE_HASHES.includes(hash)) {
+        if (errorMsg) errorMsg.classList.add('hidden');
+        input.classList.remove('border-rose-500');
+        currentPortalRole = 'BOARD';
+        initAnalystPortalView();
+        if (window.pevcTrackEvent) window.pevcTrackEvent('portal_access', 'Board Portal Unlocked');
+      } else if (ANALYST_CODE_HASHES.includes(hash)) {
         if (errorMsg) errorMsg.classList.add('hidden');
         input.classList.remove('border-rose-500');
         currentPortalRole = 'ANALYST';
@@ -3225,34 +3207,6 @@
         input.classList.add('border-rose-500');
         input.focus();
         if (window.pevcTrackEvent) window.pevcTrackEvent('portal_attempt_failed', 'Invalid Passcode Attempt');
-      }
-    }
-
-    function toggleBoardLogin() {
-      const form = document.getElementById('board-login-form');
-      if (!form) return;
-      form.classList.toggle('hidden');
-      if (!form.classList.contains('hidden')) document.getElementById('board-email')?.focus();
-    }
-
-    async function handleBoardLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById('board-email').value.trim();
-      const password = document.getElementById('board-password').value;
-      const errorMsg = document.getElementById('board-login-error');
-      const btn = document.getElementById('board-login-submit');
-      if (btn) { btn.disabled = true; btn.textContent = 'Signing in…'; }
-      try {
-        await boardSignIn(email, password);
-        if (errorMsg) errorMsg.classList.add('hidden');
-        document.getElementById('board-password').value = '';
-        currentPortalRole = 'BOARD';
-        initAnalystPortalView();
-        if (window.pevcTrackEvent) window.pevcTrackEvent('portal_access', 'Board Portal Unlocked');
-      } catch (err) {
-        if (errorMsg) errorMsg.classList.remove('hidden');
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = 'Sign in as Board'; }
       }
     }
 
