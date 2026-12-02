@@ -1,9 +1,9 @@
 import {
   TRANCHE_TYPES, TRANCHE_ORDER, SCENARIOS, DEFAULT_LBO, DEFAULT_LOAN,
   makeTranche, analyseLBO, sensitivity, runLoan, compareProfiles,
-} from './engine.js?v=5';
-import { stackedBars, waterfall, bars, loanChart, esc } from './charts.js?v=5';
-import { CONCEPTS } from './concepts.js?v=5';
+} from './engine.js?v=7';
+import { stackedBars, waterfall, bars, loanChart, esc } from './charts.js?v=7';
+import { CONCEPTS } from './concepts.js?v=7';
 
 // ---------------------------------------------------------------- palette
 const TC = {
@@ -53,11 +53,11 @@ const PRESETS = {
 
 // ---------------------------------------------------------------- state
 const STORE = 'pevc-debt-sim-v2';
-const state = { tab: 'lbo', preset: 'sponsor', lbo: PRESETS.sponsor.lbo(), loan: { ...DEFAULT_LOAN }, cfYear: 1 };
+const state = { tab: 'loan', preset: 'sponsor', lbo: PRESETS.sponsor.lbo(), loan: { ...DEFAULT_LOAN }, cfYear: 1 };
 
 function sanitize(s) {
   if (!s || typeof s !== 'object') return null;
-  const out = { tab: s.tab === 'loan' ? 'loan' : 'lbo', preset: PRESETS[s.preset] ? s.preset : '', cfYear: 1 };
+  const out = { tab: s.tab === 'lbo' ? 'lbo' : 'loan', preset: PRESETS[s.preset] ? s.preset : '', cfYear: 1 };
   const num = (v, d) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
   out.lbo = {};
   for (const [k, d] of Object.entries(DEFAULT_LBO)) {
@@ -86,7 +86,7 @@ function load() {
     const h = location.hash.match(/s=([^&]+)/);
     const raw = h ? decodeURIComponent(escape(atob(decodeURIComponent(h[1])))) : localStorage.getItem(STORE);
     const s = sanitize(JSON.parse(raw));
-    if (s) Object.assign(state, s);
+    if (s) Object.assign(state, s, h ? {} : { tab: 'loan' });
     if (h) history.replaceState(null, '', location.pathname + location.search);
   } catch { /* defaults */ }
 }
@@ -626,9 +626,7 @@ function downloadCSV() {
 // ---------------------------------------------------------------- concepts drawer
 let lastFocus = null;
 function buildConcepts() {
-  $('#drawer-nav').innerHTML = CONCEPTS.map((c) => `<a href="#c-${c.id}" data-jump="${c.id}">${esc(c.title.replace(/\?$/, '').replace('What is a leveraged buyout', 'LBO'))}</a>`).join('');
   $('#drawer-body').innerHTML = CONCEPTS.map((c) => `<section class="concept" id="c-${c.id}"><h3>${esc(c.title)}</h3>${c.body}</section>`).join('');
-  $('#drawer-nav').addEventListener('click', (e) => { const a = e.target.closest('[data-jump]'); if (!a) return; e.preventDefault(); jump(a.dataset.jump); });
 }
 function jump(id) {
   const el = document.getElementById(`c-${id}`); if (!el) return;
