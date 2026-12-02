@@ -10,3 +10,5 @@ jobs:
           node-version: 20
       - name: Verify route pages, CSS and icons were rebuilt after editing index.html
         run: python3 scripts/build.py --check
+      - name: Debt simulator engine tests
+        run: node --test tools/debt-simulator/test/*.test.js

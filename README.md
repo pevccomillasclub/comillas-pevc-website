@@ -10,7 +10,8 @@ One page (`index.html`) with client-side views: Home, Deal Analyst Program, Reso
 
 - `index.html`: **the only file you edit** for site content.
 - `scripts/build.py`: generates everything else (see below).
-- `tools/`: standalone builds of Purple Institute and the Debt Structure Simulator.
+- `tools/purple-institute/`: standalone build of Purple Institute.
+- `tools/debt-simulator/`: Debt Structure Simulator. Plain ES modules, no build step: edit `js/*.js` and `css/app.css` directly and bump the `?v=` query in `index.html` and the imports in `js/app.js`. The model lives in `js/engine.js`; run its tests with `node --test tools/debt-simulator/test/*.test.js`.
 - `resources/**.pdf`: course and report files.
 - `supabase/`: database security policies for the Analyst Portal.
 

@@ -1,14 +1,63 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>05-debt</title>
-    <script type="module" crossorigin src="./assets/index-CsczA7c0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DHCSAFN2.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Debt Structure Simulator · Comillas PE&amp;VC Club</title>
+  <meta name="description" content="Free interactive LBO debt structuring tool by the Comillas PE&amp;VC Club: build a capital structure, stress it, and see cash flows, covenants and sponsor returns. Plus a Loan Lab for amortisation profiles." />
+  <link rel="canonical" href="https://comillaspevcclub.es/tools/debt-simulator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Debt Structure Simulator · Comillas PE&amp;VC Club" />
+  <meta property="og:description" content="Structure an LBO, stress-test it and see what debt does to cash flow, covenants and returns." />
+  <meta property="og:url" content="https://comillaspevcclub.es/tools/debt-simulator/" />
+  <meta property="og:image" content="https://comillaspevcclub.es/assets/og-image.jpg" />
+  <meta name="theme-color" content="#380538" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/club-logo-192.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css?v=5" />
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/resources/" title="Back to Comillas PE&amp;VC Club resources">
+        <img src="/assets/club-logo-96.png" alt="Comillas PE&amp;VC Club" width="34" height="34" />
+        <span><small>Comillas PE&amp;VC Club</small><b>Debt Structure Simulator</b></span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Mode">
+        <button type="button" class="tab" role="tab" data-tab="lbo" aria-selected="true">LBO Structurer</button>
+        <button type="button" class="tab" role="tab" data-tab="loan" aria-selected="false">Loan Lab</button>
+      </nav>
+      <div class="top-actions" style="display:flex;gap:6px">
+        <button type="button" class="btn primary" id="open-concepts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14zM4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg><span class="label">Concepts</span></button>
+        <button type="button" class="btn" id="share" title="Copy a link to this exact scenario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.07 0l3-3a5 5 0 00-7.07-7.07l-1.5 1.5M14 11a5 5 0 00-7.07 0l-3 3a5 5 0 007.07 7.07l1.5-1.5"/></svg><span class="label">Share</span></button>
+        <button type="button" class="btn" id="reset" title="Back to the default case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8M3 3v5h5"/></svg><span class="label">Reset</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <aside class="side" id="side" aria-label="Assumptions"></aside>
+    <main class="main" id="main"></main>
+  </div>
+
+  <footer class="foot">
+    Built by the <a href="/">Comillas PE&amp;VC Club</a>. An educational model with simplified assumptions (see Concepts → "What this model leaves out"). Not investment advice.
+  </footer>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-head"><h2 id="drawer-title">Concepts</h2><button type="button" class="btn" id="close-concepts">Close ✕</button></div>
+    <nav class="drawer-nav" id="drawer-nav" aria-label="Concepts index"></nav>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+  <div class="mbar" id="mbar" aria-live="polite"></div>
+  <div class="tip" id="tip" role="tooltip"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:20px">The simulator needs JavaScript.</p></noscript>
+  <script type="module" src="js/app.js?v=5"></script>
+</body>
 </html>
