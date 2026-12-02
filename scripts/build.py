@@ -30,6 +30,11 @@ TAILWIND = "tailwindcss@3.4.17"
 LUCIDE = "1.86.0"
 CHECK = "--check" in sys.argv
 
+# Google Search Console ownership check ("HTML tag" method). Paste only the content
+# value of the tag Google gives you, e.g. 'AbC123...'. Leave empty to omit the tag.
+# Not needed if the property is verified via DNS (Domain property).
+GSC_VERIFICATION = ""
+
 # view id -> (path, title, description). Home is index.html itself.
 ROUTES = {
     "home": ("/", "Comillas PE&VC Club — Private Equity & Venture Capital",
@@ -111,6 +116,8 @@ def head_tags(view):
     path, title, desc = ROUTES[view]
     url = SITE + path
     robots = '<meta name="robots" content="noindex" />' if view in NOINDEX else ""
+    if GSC_VERIFICATION:
+        robots += f'\n  <meta name="google-site-verification" content="{esc(GSC_VERIFICATION)}" />'
     return (
         f"<title>{esc(title)}</title>\n"
         f'  <meta name="description" content="{esc(desc)}" />\n'
