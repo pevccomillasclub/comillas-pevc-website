@@ -1,14 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Purple Institute - Alternative Investments</title>
-    <script type="module" crossorigin src="./assets/index-HZb10-LE.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DScFij2R.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Purple Institute · Comillas PE&amp;VC Club</title>
+  <meta name="description" content="Free practice questions and glossary on alternative investments by the Comillas PE&amp;VC Club: private equity, venture capital, hedge funds, real assets, commodities and risk. Timed exams and spaced review of your mistakes." />
+  <link rel="canonical" href="https://comillaspevcclub.es/tools/purple-institute/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Purple Institute · Comillas PE&amp;VC Club" />
+  <meta property="og:description" content="465 practice questions and a 320-term glossary on alternative investments, with timed exams and spaced review." />
+  <meta property="og:url" content="https://comillaspevcclub.es/tools/purple-institute/" />
+  <meta property="og:image" content="https://comillaspevcclub.es/assets/og-image.jpg" />
+  <meta name="theme-color" content="#380538" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/club-logo-192.png?v=3" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" />
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+  <script>
+    // Browsers keep the old Vite icon in their favicon cache; re-inserting the links forces a refresh.
+    addEventListener('load', () => document.querySelectorAll('link[rel~="icon"]').forEach((l) => { const n = l.cloneNode(); n.href = l.href.split('?')[0] + '?v=3&t=' + Date.now(); l.replaceWith(n); }));
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css?v=1" />
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/resources/" title="Back to Comillas PE&amp;VC Club resources">
+        <img src="/assets/club-logo-96.png" alt="Comillas PE&amp;VC Club" width="34" height="34" />
+        <span><small>Comillas PE&amp;VC Club</small><b>Purple Institute</b></span>
+      </a>
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="#practice" data-tab="practice">Practice</a>
+        <a class="tab" href="#exam" data-tab="exam">Exam</a>
+        <a class="tab" href="#review" data-tab="review">Review <span class="badge" id="review-badge" hidden></span></a>
+        <a class="tab" href="#glossary" data-tab="glossary">Glossary</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main" id="main" tabindex="-1"></main>
+
+  <footer class="foot">
+    Questions, explanations and glossary written by the <a href="/">Comillas PE&amp;VC Club</a> for members studying alternative investments.
+    Not affiliated with or endorsed by the CAIA Association. Educational content, not investment advice.
+    Your progress is stored only in this browser.
+  </footer>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-head"><h2 id="drawer-title">Glossary</h2><button type="button" class="btn" id="close-drawer">Close ✕</button></div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:20px">The Purple Institute needs JavaScript.</p></noscript>
+  <script type="module" src="js/app.js?v=1"></script>
+</body>
 </html>

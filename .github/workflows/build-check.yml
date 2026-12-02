@@ -12,3 +12,5 @@ jobs:
         run: python3 scripts/build.py --check
       - name: Debt simulator engine tests
         run: node --test tools/debt-simulator/test/*.test.js
+      - name: Purple Institute logic and question bank tests
+        run: node --test tools/purple-institute/test/*.test.js

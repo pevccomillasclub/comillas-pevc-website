@@ -89,6 +89,8 @@ function load() {
     if (s) Object.assign(state, s, h ? {} : { tab: 'loan' });
     if (h) history.replaceState(null, '', location.pathname + location.search);
   } catch { /* defaults */ }
+  // Deep link from the Purple Institute: /tools/debt-simulator/#lbo opens the LBO Structurer.
+  if (location.hash === '#lbo') { state.tab = 'lbo'; history.replaceState(null, '', location.pathname + location.search); }
 }
 let saveTimer;
 function save() {
