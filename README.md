@@ -37,7 +37,8 @@ A GitHub Action (`.github/workflows/build-check.yml`) fails if someone pushes `i
 ## Analyst Portal
 
 - Analysts: access code checked against SHA-256 hashes in `index.html` (`ANALYST_CODE_HASHES`). This is a soft gate; the catalog is not confidential. Rotate: `printf %s 'NEWCODE' | shasum -a 256`.
-- Board: signs in with a Supabase Auth email + password. Only emails in the `board_members` table can create, edit or delete sprints. This is enforced by the database (`supabase/001_lock_deal_sprints.sql`), not by the page.
+- Comillas SSO (in progress): "Sign in with your Comillas account" via Supabase Auth's Azure provider, restricted to the Comillas tenant. Built but off (`COMILLAS_SSO_ENABLED = false`); preview at `/analyst-portal/?sso=1`. Setup steps: `supabase/COMILLAS_SSO_SETUP.md`.
+- Board: signs in with a Supabase Auth email + password (until SSO is on; then Board = Comillas account listed in `board_members`). Only emails in the `board_members` table can create, edit or delete sprints. This is enforced by the database (`supabase/001_lock_deal_sprints.sql`), not by the page.
 
 ## Local preview
 

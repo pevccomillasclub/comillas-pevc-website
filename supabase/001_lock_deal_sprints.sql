@@ -50,6 +50,9 @@ as $$
   );
 $$;
 
+revoke all on function public.is_board_member() from public;
+grant execute on function public.is_board_member() to anon, authenticated;
+
 create policy "deal_sprints board insert"
   on public.deal_sprints for insert
   to authenticated
@@ -66,10 +69,12 @@ create policy "deal_sprints board delete"
   to authenticated
   using (public.is_board_member());
 
--- 5. Add the Board (edit the emails, then run):
+-- 5. Add the Board (their Comillas emails, exactly as Microsoft returns them), then run:
 -- insert into public.board_members (email) values
---   ('board.member1@example.com'),
---   ('board.member2@example.com');
+--   ('nombre.apellido@alu.comillas.edu'),
+--   ('otro.miembro@alu.comillas.edu');
 --
--- Then create each Board user in Authentication > Users > Add user (email + password),
--- and in Authentication > Sign In / Providers turn OFF "Allow new users to sign up".
+-- Sign-in setup (Comillas SSO): see supabase/COMILLAS_SSO_SETUP.md.
+-- Do NOT turn off "Allow new users to sign up": Comillas users are created on their
+-- first sign-in. Instead disable the Email provider, so nobody can create
+-- email/password accounts.

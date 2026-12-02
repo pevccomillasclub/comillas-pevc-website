@@ -2091,6 +2091,20 @@
           </div>
         </div>
 
+        <!-- Comillas SSO (Microsoft Entra ID -> adfs.upcomillas.es). Shown when SSO is enabled. -->
+        <div id="sso-login-block" class="hidden space-y-4">
+          <button type="button" onclick="startComillasLogin()" class="w-full py-3 px-4 rounded-full text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all shadow-sm flex items-center justify-center gap-2.5">
+            <svg class="w-4 h-4" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+            <span>Sign in with your Comillas account</span>
+          </button>
+          <p class="text-[11px] text-slate-500">Use your university account (@comillas.edu or @alu.comillas.edu), the same one you use for Moodle.</p>
+          <p id="sso-login-status" class="hidden text-xs font-medium text-center"></p>
+          <button type="button" id="sso-show-code" onclick="showLegacyCodeLogin()" class="text-[11px] font-semibold text-slate-500 hover:text-club-purple transition-colors">
+            Use an access code instead
+          </button>
+        </div>
+
+        <div id="legacy-login-block" class="space-y-7">
         <form onsubmit="handlePortalLogin(event)" class="space-y-5 text-left">
           <div>
             <label for="portal-passcode" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-widest mb-2 text-center">ACCESS CODE</label>
@@ -2105,7 +2119,7 @@
           </button>
         </form>
 
-        <div class="pt-2 border-t border-slate-100">
+        <div id="board-password-block" class="pt-2 border-t border-slate-100">
           <button type="button" onclick="toggleBoardLogin()" class="text-[11px] font-semibold text-slate-500 hover:text-club-purple transition-colors">
             Board member? Sign in
           </button>
@@ -2123,6 +2137,7 @@
               Sign in as Board
             </button>
           </form>
+        </div>
         </div>
       </div>
 
@@ -2151,6 +2166,7 @@
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
               <span>New Deal Sprint</span>
             </button>
+            <span id="portal-user-email" class="hidden text-[11px] text-slate-500"></span>
             <button onclick="handlePortalLogout()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-500 hover:text-club-dark hover:border-slate-400 transition-colors">
               Exit
             </button>
@@ -2919,10 +2935,11 @@
       if (isFetchingCloud) return;
       isFetchingCloud = true;
       try {
+        // Signed-in users read with their own token (needed once 002_require_comillas_for_reading.sql is applied)
         const res = await fetch(`${SUPABASE_URL}/rest/v1/deal_sprints?select=*&order=title.asc`, {
           headers: {
             'apikey': SUPABASE_KEY,
-            'Authorization': 'Bearer ' + SUPABASE_KEY
+            'Authorization': 'Bearer ' + (boardAccessToken || SUPABASE_KEY)
           }
         });
         if (res.ok) {
@@ -2984,6 +3001,142 @@
       if (!res.ok) throw new Error('Delete failed (' + res.status + ')');
     }
 
+    // =========================================================================
+    // COMILLAS SSO (Supabase Auth "azure" provider -> Comillas Microsoft tenant,
+    // which federates to adfs.upcomillas.es, the same login as Moodle)
+    // =========================================================================
+    // Flip to true once the setup in supabase/COMILLAS_SSO_SETUP.md is done.
+    // Before that, anyone can preview it at /analyst-portal/?sso=1
+    const COMILLAS_SSO_ENABLED = false;
+    const COMILLAS_EMAIL_DOMAINS = ['comillas.edu', 'alu.comillas.edu'];
+    const SSO_PREVIEW = new URLSearchParams(window.location.search).has('sso');
+    const SSO_ACTIVE = COMILLAS_SSO_ENABLED || SSO_PREVIEW;
+
+    let portalSession = null;      // { access_token, expires_at, email }
+    let pendingAuthMessage = null; // shown on the lock screen after a failed sign-in
+
+    function decodeJwtPayload(token) {
+      try {
+        let b64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        b64 += '='.repeat((4 - b64.length % 4) % 4);
+        const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function isComillasEmail(email) {
+      const e = String(email || '').toLowerCase();
+      return COMILLAS_EMAIL_DOMAINS.some(d => e.endsWith('@' + d));
+    }
+
+    function startComillasLogin() {
+      const back = window.location.origin + '/analyst-portal/' + (COMILLAS_SSO_ENABLED ? '' : '?sso=1');
+      if (window.pevcTrackEvent) window.pevcTrackEvent('portal_sso_start', 'Comillas SSO started');
+      window.location.assign(
+        `${SUPABASE_URL}/auth/v1/authorize?provider=azure` +
+        `&scopes=${encodeURIComponent('email')}` +
+        `&redirect_to=${encodeURIComponent(back)}`
+      );
+    }
+
+    // Supabase sends the user back with #access_token=... (or ?error=... / #error=...).
+    // Runs before the router so the token never ends up in history or analytics.
+    function consumeAuthRedirect() {
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      const queryParams = new URLSearchParams(window.location.search);
+      const token = hashParams.get('access_token');
+      const error = hashParams.get('error_description') || queryParams.get('error_description') ||
+                    hashParams.get('error') || queryParams.get('error');
+      if (!token && !error) return;
+
+      window.history.replaceState(null, '', window.location.pathname + (SSO_PREVIEW ? '?sso=1' : ''));
+
+      if (error) {
+        pendingAuthMessage = 'Sign-in was not completed: ' + error.replace(/\+/g, ' ');
+        return;
+      }
+      const claims = decodeJwtPayload(token);
+      if (!claims || !claims.exp) {
+        pendingAuthMessage = 'Sign-in failed. Please try again.';
+        return;
+      }
+      if (!isComillasEmail(claims.email)) {
+        pendingAuthMessage = 'Please sign in with your Comillas account (@comillas.edu or @alu.comillas.edu).';
+        return;
+      }
+      portalSession = { access_token: token, expires_at: claims.exp, email: claims.email };
+      try { sessionStorage.setItem('pevc_portal_session', JSON.stringify(portalSession)); } catch (e) {}
+    }
+
+    function restorePortalSession() {
+      if (portalSession) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('pevc_portal_session') || 'null');
+        if (saved && saved.access_token && saved.expires_at * 1000 > Date.now() + 30000) {
+          portalSession = saved;
+        } else {
+          sessionStorage.removeItem('pevc_portal_session');
+        }
+      } catch (e) {}
+    }
+
+    function clearPortalSession() {
+      portalSession = null;
+      try { sessionStorage.removeItem('pevc_portal_session'); } catch (e) {}
+    }
+
+    // Board = signed-in email listed in public.board_members (checked by the database).
+    async function activatePortalSession() {
+      if (!portalSession || portalSession.expires_at * 1000 <= Date.now() + 30000) {
+        clearPortalSession();
+        return;
+      }
+      boardAccessToken = portalSession.access_token;
+      let isBoard = false;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/is_board_member`, {
+          method: 'POST',
+          headers: boardHeaders({ 'Content-Type': 'application/json' }),
+          body: '{}'
+        });
+        if (res.ok) isBoard = (await res.json()) === true;
+      } catch (e) {}
+      currentPortalRole = isBoard ? 'BOARD' : 'ANALYST';
+      if (window.pevcTrackEvent) window.pevcTrackEvent('portal_access', (isBoard ? 'Board' : 'Analyst') + ' via Comillas SSO');
+    }
+
+    function showLegacyCodeLogin() {
+      document.getElementById('legacy-login-block')?.classList.remove('hidden');
+      document.getElementById('sso-show-code')?.classList.add('hidden');
+      document.getElementById('portal-passcode')?.focus();
+    }
+
+    function applyLoginMode() {
+      const sso = document.getElementById('sso-login-block');
+      const legacy = document.getElementById('legacy-login-block');
+      const boardPw = document.getElementById('board-password-block');
+      if (SSO_ACTIVE) {
+        sso?.classList.remove('hidden');
+        legacy?.classList.add('hidden');
+        boardPw?.classList.add('hidden'); // Board signs in with Comillas too
+        document.getElementById('sso-show-code')?.classList.remove('hidden');
+      } else {
+        sso?.classList.add('hidden');
+        legacy?.classList.remove('hidden');
+      }
+      const status = document.getElementById('sso-login-status');
+      if (status) {
+        if (pendingAuthMessage) {
+          status.textContent = pendingAuthMessage;
+          status.className = 'text-xs font-medium text-center text-rose-600';
+        } else {
+          status.className = 'hidden';
+        }
+      }
+    }
+
     // In-memory session state (resets on page reload)
     let currentPortalRole = null;
 
@@ -3018,16 +3171,34 @@
       const lockScreen = document.getElementById('portal-lock-screen');
       const dashboard = document.getElementById('portal-dashboard');
 
-      // Trigger cloud sync in background
+      restorePortalSession();
+      if (!currentPortalRole && portalSession) {
+        const status = document.getElementById('sso-login-status');
+        if (status) { status.textContent = 'Signing you in…'; status.className = 'text-xs font-medium text-center text-slate-500'; }
+        activatePortalSession().then(() => {
+          if (!currentPortalRole) pendingAuthMessage = 'Your session expired. Please sign in again.';
+          initAnalystPortalView();
+        });
+        return;
+      }
+
+      // Trigger cloud sync in background (after any SSO session is active, so it reads with the user's token)
       fetchDealsFromCloud();
 
+      const emailLabel = document.getElementById('portal-user-email');
+      if (emailLabel) {
+        emailLabel.textContent = portalSession ? portalSession.email : '';
+        emailLabel.classList.toggle('hidden', !portalSession);
+      }
+
       if (!currentPortalRole) {
+        applyLoginMode();
         if (lockScreen) lockScreen.classList.remove('hidden');
         if (dashboard) dashboard.classList.add('hidden');
         const passcodeInput = document.getElementById('portal-passcode');
         if (passcodeInput) {
           passcodeInput.value = '';
-          setTimeout(() => passcodeInput.focus(), 80);
+          if (!SSO_ACTIVE) setTimeout(() => passcodeInput.focus(), 80);
         }
       } else {
         if (lockScreen) lockScreen.classList.add('hidden');
@@ -3089,6 +3260,8 @@
     function handlePortalLogout() {
       currentPortalRole = null;
       boardAccessToken = null;
+      pendingAuthMessage = null;
+      clearPortalSession();
       initAnalystPortalView();
     }
 
@@ -3311,6 +3484,9 @@
       saveStoredDeals(deals);
       renderDealsGrid(getPortalRole());
     }
+
+    // Pick up a Comillas SSO sign-in result (if any) before routing
+    consumeAuthRedirect();
 
     // Initialize deep-link client-side route immediately on load
     resolveRouteFromUrl(false);
