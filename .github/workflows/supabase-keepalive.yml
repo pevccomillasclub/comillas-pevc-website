@@ -1,0 +1,21 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    - cron: '15 8 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping pevc-platform REST endpoint (every 3 days)
+        run: |
+          STATUS=$(curl -sS -o /dev/null -w "%{http_code}" \
+            -H "apikey: sb_publishable_l3l_LIPtxeRxWOJq57fKWw_87QMh2DR" \
+            "https://hsjdzcidjbnzjeyroesl.supabase.co/rest/v1/deal_sprints?select=id&limit=1")
+          echo "Supabase HTTP status: $STATUS"
+          if [ "$STATUS" != "200" ] && [ "$STATUS" != "401" ]; then
+            echo "Unexpected status from Supabase (project may be paused or unreachable)"
+            exit 1
+          fi
