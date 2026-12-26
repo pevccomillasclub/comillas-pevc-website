@@ -7,6 +7,7 @@ index.html is the single source file. Run this after every edit to it:
     python3 scripts/build.py --check  # exit 1 if generated files are stale (used by CI)
 
 What it generates:
+  0. the lists inside index.html (<!-- GEN:... --> blocks), from content/library.json
   1. assets/site.css   compiled + minified Tailwind (replaces the runtime CDN)
   2. assets/icons.js   only the Lucide icons the page uses (replaces lucide@latest, ~400 KB)
   3. <route>/index.html  one real page per view, with its own <title>, description,
@@ -17,12 +18,16 @@ What it generates:
 
 Needs: python3 and node/npx (Tailwind is fetched by npx at a pinned version).
 """
+import hashlib
 import json
 import re
 import subprocess
 import sys
 import urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import content  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://comillaspevcclub.es"
@@ -163,12 +168,23 @@ def build_routes(html):
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
 
 
+def stamp(html):
+    """assets/site.css?v=<hash>: a browser never pairs a new page with an old stylesheet."""
+    for name in ("site.css", "icons.js"):
+        v = hashlib.sha256((ROOT / "assets" / name).read_bytes()).hexdigest()[:10]
+        html = re.sub(rf'assets/{re.escape(name)}(\?v=[0-9a-f]+)?"', f'assets/{name}?v={v}"', html)
+    return html
+
+
 def main():
-    html = (ROOT / "index.html").read_text()
-    build_routes(html)
-    html = (ROOT / "index.html").read_text() if not CHECK else html
+    missing = content.check()
+    if missing:
+        sys.exit("Missing files named in content/library.json:\n" + "\n".join("  " + m for m in missing))
+    html = content.fill((ROOT / "index.html").read_text())
+    write(ROOT / "index.html", html)   # Tailwind reads index.html, so it goes first
     build_icons(html)
     build_css()
+    build_routes(stamp(html))
     if CHECK and stale:
         print("Generated files are out of date. Run: python3 scripts/build.py")
         print("\n".join("  " + s for s in stale))

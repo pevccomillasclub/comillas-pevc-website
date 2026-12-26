@@ -1,0 +1,790 @@
+{
+ "reports": [
+  {
+   "id": "adolfo-dominguez",
+   "title": "Adolfo Domínguez: The Take-Private Case",
+   "desc": "Why a sponsor could take the listed Spanish fashion house private: an illiquid stock, peer benchmarking, and a value creation plan built on store closures and e-commerce.",
+   "file": "resources/Analyst Insights/Adolfo Dominguez Take-Private.pdf",
+   "pages": 28,
+   "year": "2026/27",
+   "ar": 0.7,
+   "alt": "Leather handbag and wool scarf on a concrete ledge"
+  },
+  {
+   "id": "lipton",
+   "title": "Lipton: CVC's €4.5bn Carve-Out",
+   "desc": "How CVC bought Unilever's tea business at 14x EBITDA, and how falling volumes and floating-rate debt led to a lender standoff and a sponsor rescue.",
+   "file": "resources/Analyst Insights/Lipton CVC Carve-Out.pdf",
+   "pages": 20,
+   "year": "2026/27",
+   "ar": 1.4,
+   "alt": "Tea poured into a white cup next to a Lipton tea bag"
+  },
+  {
+   "id": "microsoft-activision",
+   "title": "Microsoft & Activision Blizzard: From Announcement to Close",
+   "desc": "The $68.7bn gaming deal from offer to aftermath: valuation multiples, financing, the 21-month battle with the FTC, CMA and European Commission, and Xbox today.",
+   "file": "resources/Analyst Insights/Microsoft Activision Blizzard Deal.pdf",
+   "pages": 31,
+   "year": "2026/27",
+   "ar": 1.0,
+   "alt": "Microsoft sign on a glass office building"
+  },
+  {
+   "id": "aligned",
+   "title": "Aligned Data Centers: The $40bn AI Infrastructure Deal",
+   "desc": "The acquisition by AIP, MGX and BlackRock's GIP: scarce power, layered financing, and the EBITDA the platform would need to justify its price.",
+   "file": "resources/Analyst Insights/Aligned Data Centers AI Infrastructure Deal.pdf",
+   "pages": 32,
+   "year": "2026/27",
+   "ar": 1.66,
+   "alt": "Aerial view of a large data centre campus"
+  },
+  {
+   "id": "nazca",
+   "title": "Inside a Spanish Mid-Market PE Fund: Nazca IV",
+   "desc": "A €299M buyout fund taken apart from public filings: structure, fees and waterfall, portfolio, exits, and the gap between deal-level and net LP returns.",
+   "file": "resources/Analyst Insights/Nazca IV Spanish Mid-Market PE Fund.pdf",
+   "pages": 57,
+   "year": "2026/27",
+   "ar": 0.76,
+   "alt": "Iron balconies on a brick façade in Madrid"
+  },
+  {
+   "id": "scope",
+   "title": "Inside a Tokenized Private Credit Fund: Hamilton Lane SCOPE",
+   "desc": "How a $10k tokenized feeder opens a $2.7bn senior credit fund: legal structure, blockchain rails, liquidity terms, and why on-chain demand has yet to follow.",
+   "file": "resources/Analyst Insights/Hamilton Lane SCOPE Tokenized Private Credit Fund.pdf",
+   "pages": 28,
+   "year": "2026/27",
+   "ar": 1.22,
+   "alt": "Black and white curves of a modern building"
+  },
+  {
+   "id": "alter-domus",
+   "title": "Alter Domus: Cinven's €4.9bn Secondary Buyout",
+   "desc": "Why Cinven paid around 20x EBITDA for a fund administrator: recurring fees, a consolidating market, and a deal in which Permira and the founders reinvested.",
+   "file": "resources/Analyst Insights/Alter Domus Cinven Secondary Buyout.pdf",
+   "pages": 44,
+   "year": "2025/26",
+   "ar": 1.55,
+   "alt": "Luxembourg skyline above the old city walls"
+  },
+  {
+   "id": "txu",
+   "title": "TXU: The $44bn Buyout That Went Bankrupt",
+   "desc": "How KKR and TPG's 2007 bet on Texas power ended in Chapter 11: 81% debt, falling gas prices after the shale boom, and the lessons for commodity-linked LBOs.",
+   "file": "resources/Analyst Insights/TXU KKR TPG Leveraged Buyout.pdf",
+   "pages": 54,
+   "year": "2025/26",
+   "ar": 1.32,
+   "alt": "Coal power station with three chimneys beside a lake"
+  },
+  {
+   "id": "idealista",
+   "title": "Idealista: The SBO Company",
+   "desc": "The secondary buyouts of Spain’s property portal and its private equity journey: valuation multiples, debt financing and sponsor returns.",
+   "file": "resources/Analyst Insights/Idealista Comillas PE&VC Coverage.pdf",
+   "pages": 62,
+   "year": "2025/26",
+   "ar": 0.82,
+   "alt": "Metrópolis building and Gran Vía in Madrid at sunset"
+  },
+  {
+   "id": "premier-padel",
+   "title": "Private Equity in Sports: Premier Padel",
+   "desc": "Why private equity is entering professional sport: soaring valuations, media rights, looser ownership rules, and Premier Padel as the case.",
+   "file": "resources/Analyst Insights/Premier Padel Sports PE.pdf",
+   "pages": 17,
+   "year": "2025/26",
+   "ar": 1.66,
+   "alt": "Crowd around a padel court in a dark arena"
+  },
+  {
+   "id": "spotify",
+   "title": "Spotify: From Founding to Direct Listing",
+   "desc": "How Spotify financed itself, from the first venture rounds to growth equity and its landmark direct listing on the NYSE.",
+   "file": "resources/Analyst Insights/Spotify Journey Report.pdf",
+   "pages": 40,
+   "year": "2025/26",
+   "ar": 1.12,
+   "alt": "Spotify sign on glass with New York towers reflected"
+  }
+ ],
+ "courses": {
+  "pm101": [
+   {
+    "n": "0.1",
+    "title": "Course Introduction",
+    "desc": "How to use this course: objectives, structure, progress tracking, and recommended study flow.",
+    "files": [
+     "resources/Private Markets 101/0.1. Course Intro.pdf"
+    ],
+    "pages": [
+     8
+    ],
+    "slides": [
+     "pm101-01-1",
+     "pm101-01-4",
+     "pm101-01-3"
+    ]
+   },
+   {
+    "n": "01",
+    "title": "Private Markets",
+    "desc": "Overview of private markets: asset classes, capital formation, risk/return, and the role in diversified portfolios.",
+    "files": [
+     "resources/Private Markets 101/1 Private Markets.pdf"
+    ],
+    "pages": [
+     10
+    ],
+    "slides": [
+     "pm101-01-1",
+     "pm101-01-9",
+     "pm101-01-6"
+    ]
+   },
+   {
+    "n": "2.1",
+    "title": "Private Equity",
+    "desc": "PE landscape and value creation: sourcing, underwriting, operational levers, and exit pathways.",
+    "files": [
+     "resources/Private Markets 101/2.1. Private Equity.pdf"
+    ],
+    "pages": [
+     11
+    ],
+    "slides": [
+     "pm101-21-1",
+     "pm101-21-8",
+     "pm101-21-3"
+    ]
+   },
+   {
+    "n": "2.2",
+    "title": "Fund Structure & Investment Lifecycle",
+    "desc": "GP-LP structure, fees & carry, governance, cash flows, and the end-to-end investment lifecycle.",
+    "files": [
+     "resources/Private Markets 101/2.2. Fund Structure & Investment Lifecycle.pdf"
+    ],
+    "pages": [
+     15
+    ],
+    "slides": [
+     "pm101-22-1",
+     "pm101-22-8",
+     "pm101-22-6"
+    ]
+   },
+   {
+    "n": "2.3",
+    "title": "PE Strategies",
+    "desc": "Buyout, growth, turnaround, secondaries & co-investments. Targets, value creation and key risks.",
+    "files": [
+     "resources/Private Markets 101/2.3. PE Strategies.pdf"
+    ],
+    "pages": [
+     16
+    ],
+    "slides": [
+     "pm101-23-1",
+     "pm101-23-5",
+     "pm101-23-13"
+    ]
+   },
+   {
+    "n": "2.4",
+    "title": "Understanding Legal",
+    "desc": "Core legal docs and concepts: LPA, SHA/SPA, governance provisions, reps & warranties, closing mechanics.",
+    "files": [
+     "resources/Private Markets 101/2.4. Understanding Legal in PE.pdf"
+    ],
+    "pages": [
+     18
+    ],
+    "slides": [
+     "pm101-24-1",
+     "pm101-24-5",
+     "pm101-24-7"
+    ]
+   },
+   {
+    "n": "2.5",
+    "title": "Sustainability in PE",
+    "desc": "ESG integration in diligence and ownership, regulatory drivers, reporting frameworks, and value creation.",
+    "files": [
+     "resources/Private Markets 101/2.5. Sustainability In PE.pdf"
+    ],
+    "pages": [
+     11
+    ],
+    "slides": [
+     "pm101-25-1",
+     "pm101-25-9",
+     "pm101-25-8"
+    ]
+   },
+   {
+    "n": "2.6",
+    "title": "LBO Model",
+    "desc": "LBO fundamentals: capital structure, sources & uses, value drivers, MOIC/IRR and a starter modeling workflow.",
+    "files": [
+     "resources/Private Markets 101/2.6. LBO Model.pdf"
+    ],
+    "pages": [
+     39
+    ],
+    "slides": [
+     "pm101-26-1",
+     "pm101-26-19",
+     "pm101-26-31"
+    ]
+   },
+   {
+    "n": "03",
+    "title": "Venture Capital",
+    "desc": "VC economics and process: stages, term sheets, cap tables & dilution, portfolio construction, exits.",
+    "files": [
+     "resources/Private Markets 101/3 Venture Capital.pdf"
+    ],
+    "pages": [
+     15
+    ],
+    "slides": [
+     "pm101-03-1",
+     "pm101-03-4",
+     "pm101-03-6"
+    ]
+   },
+   {
+    "n": "04",
+    "title": "Private Credit",
+    "desc": "Instrument types (senior, unitranche, mezz), covenants, underwriting, risk management, and return profile.",
+    "files": [
+     "resources/Private Markets 101/4 Private Credit.pdf"
+    ],
+    "pages": [
+     19
+    ],
+    "slides": [
+     "pm101-04-1",
+     "pm101-04-7",
+     "pm101-04-5"
+    ]
+   },
+   {
+    "n": "05",
+    "title": "Infrastructure & Real Estate",
+    "desc": "Real asset fundamentals, core vs core-plus infrastructure, project finance basics, revenue models, risk allocation.",
+    "files": [
+     "resources/Private Markets 101/5 Infra and Real Estate.pdf"
+    ],
+    "pages": [
+     23
+    ],
+    "slides": [
+     "pm101-05-1",
+     "pm101-05-19",
+     "pm101-05-4"
+    ]
+   }
+  ],
+  "vc201": [
+   {
+    "n": "0.1",
+    "title": "Course Introduction",
+    "desc": "How the course works, the workbooks, and a fundamentals refresher.",
+    "files": [
+     "resources/Venture Capital 201/0.1 Course Introduction.pdf"
+    ],
+    "pages": [
+     13
+    ],
+    "slides": [
+     "vc201-01-1",
+     "vc201-01-5",
+     "vc201-01-4"
+    ]
+   },
+   {
+    "n": "01",
+    "title": "The First Check",
+    "desc": "Sumia's Series A: lead, participate or pass, defended in an IC memo.",
+    "files": [
+     "resources/Venture Capital 201/1 The First Check.pdf"
+    ],
+    "pages": [
+     37
+    ],
+    "slides": [
+     "vc201-01-1",
+     "vc201-01-13",
+     "vc201-01-14"
+    ]
+   },
+   {
+    "n": "02",
+    "title": "The Term Sheet",
+    "desc": "Option pool, liquidation preference and anti-dilution: what to fight for or concede.",
+    "files": [
+     "resources/Venture Capital 201/2 The Term Sheet.pdf",
+     "resources/Venture Capital 201/2 The Term Sheet - Model.xlsx"
+    ],
+    "pages": [
+     27,
+     0
+    ],
+    "slides": [
+     "vc201-02-1",
+     "vc201-02-13",
+     "vc201-02-14"
+    ]
+   },
+   {
+    "n": "03",
+    "title": "Cap Table Mechanics",
+    "desc": "What you really own after the round, and how dilution stacks up.",
+    "files": [
+     "resources/Venture Capital 201/3 Cap Table Mechanics.pdf",
+     "resources/Venture Capital 201/3 Cap Table Mechanics - Model.xlsx"
+    ],
+    "pages": [
+     33,
+     0
+    ],
+    "slides": [
+     "vc201-03-1",
+     "vc201-03-8",
+     "vc201-03-9"
+    ]
+   },
+   {
+    "n": "04",
+    "title": "The Follow-On Decision",
+    "desc": "A bridge note 18 months later: follow on, and on what terms.",
+    "files": [
+     "resources/Venture Capital 201/4 The Follow-On Decision.pdf",
+     "resources/Venture Capital 201/4 The Follow-On Decision - Model.xlsx"
+    ],
+    "pages": [
+     38,
+     0
+    ],
+    "slides": [
+     "vc201-04-1",
+     "vc201-04-7",
+     "vc201-04-10"
+    ]
+   },
+   {
+    "n": "05",
+    "title": "The Secondary Exit",
+    "desc": "A buyer for the stake before the IPO: sell now or hold, and at what price.",
+    "files": [
+     "resources/Venture Capital 201/5 The Secondary Exit.pdf",
+     "resources/Venture Capital 201/5 The Secondary Exit - Model.xlsx"
+    ],
+    "pages": [
+     36,
+     0
+    ],
+    "slides": [
+     "vc201-05-1",
+     "vc201-05-10",
+     "vc201-05-5"
+    ]
+   },
+   {
+    "n": "06",
+    "title": "The M&A Exit",
+    "desc": "An acquisition waterfall with cash, stock and earnout: what did we get?",
+    "files": [
+     "resources/Venture Capital 201/6 The M&A Exit.pdf",
+     "resources/Venture Capital 201/6 The M&A Exit - Model.xlsx"
+    ],
+    "pages": [
+     33,
+     0
+    ],
+    "slides": [
+     "vc201-06-1",
+     "vc201-06-12",
+     "vc201-06-9"
+    ]
+   },
+   {
+    "n": "07",
+    "title": "Fund Model Synthesis",
+    "desc": "From deals to fund returns: gross vs net, DPI, TVPI, carry and fund size.",
+    "files": [
+     "resources/Venture Capital 201/7 Fund Model Synthesis.pdf",
+     "resources/Venture Capital 201/7 Fund Model Synthesis - Model.xlsx"
+    ],
+    "pages": [
+     32,
+     0
+    ],
+    "slides": [
+     "vc201-07-1",
+     "vc201-07-10",
+     "vc201-07-17"
+    ]
+   }
+  ]
+ },
+ "industry": [
+  {
+   "group": "2026",
+   "items": [
+    {
+     "title": "Global Private Equity Report 2026",
+     "by": "Bain & Company",
+     "date": "2026",
+     "desc": "The year in buyouts: investments, exits, fund-raising and returns, and why alpha is getting more expensive.",
+     "file": "resources/Industry Reports/PE Report 2026 Bain.pdf",
+     "cover": "pe-report-2026-bain",
+     "pages": 42,
+     "size": [
+      420,
+      544
+     ]
+    },
+    {
+     "title": "Global Private Markets Report 2026: Private Equity",
+     "by": "McKinsey & Company",
+     "date": "February 2026",
+     "desc": "Large buyout and growth deals topped $1 trillion in 2025, a record. What it means for dealmakers, operators, fundraisers and LPs.",
+     "file": "resources/Industry Reports/PE Report 2026 McKinsey.pdf",
+     "cover": "pe-report-2026-mckinsey",
+     "pages": 33,
+     "size": [
+      420,
+      544
+     ]
+    }
+   ]
+  },
+  {
+   "group": "2025",
+   "items": [
+    {
+     "title": "Global Private Equity Report 2025",
+     "by": "Bain & Company",
+     "date": "2025",
+     "desc": "Is a recovery taking shape? Investments, exits, liquidity, fund-raising and returns, plus chapters on generative AI and carve-outs.",
+     "file": "resources/Industry Reports/PE Report 2025 Bain.pdf",
+     "cover": "pe-report-2025-bain",
+     "pages": 68,
+     "size": [
+      420,
+      544
+     ]
+    },
+    {
+     "title": "Global Private Markets Report 2025: Braced for Shifting Weather",
+     "by": "McKinsey & Company",
+     "date": "May 2025",
+     "desc": "Private equity, real estate, private debt and infrastructure one by one, with deep dives on exits, secondaries and GP stakes.",
+     "file": "resources/Industry Reports/PE Report 2025 McKinsey.pdf",
+     "cover": "pe-report-2025-mckinsey",
+     "pages": 92,
+     "size": [
+      420,
+      544
+     ]
+    },
+    {
+     "title": "Private Equity 2024/2025",
+     "by": "PwC",
+     "date": "January 2025",
+     "desc": "The market in charts, with Preqin data: fund-raising, new managers, deal volumes, exits and assets under management.",
+     "file": "resources/Industry Reports/PE Report 2025 PWC.pdf",
+     "cover": "pe-report-2025-pwc",
+     "pages": 15,
+     "size": [
+      420,
+      325
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Earlier",
+   "items": [
+    {
+     "title": "State of Venture Q1 2024",
+     "by": "CB Insights",
+     "date": "Q1 2024",
+     "desc": "Global venture funding, deals, unicorns and exits, by sector and by region.",
+     "file": "resources/Industry Reports/VC Report CBInsights 2024.pdf",
+     "cover": "vc-report-cbinsights-2024",
+     "pages": 222,
+     "size": [
+      420,
+      236
+     ]
+    },
+    {
+     "title": "Private Credit: Feeling the Pressure & Seizing the Opportunity for Banks",
+     "by": "Boston Consulting Group",
+     "date": "February 2024",
+     "desc": "How private credit grew so fast, where it competes with bank lending, and what banks can do about it.",
+     "file": "resources/Industry Reports/Private Credit BCG.pdf",
+     "cover": "private-credit-bcg",
+     "pages": 12,
+     "size": [
+      420,
+      594
+     ]
+    },
+    {
+     "title": "Private Equity Investments in Tech Services: Three Considerations",
+     "by": "McKinsey & Company",
+     "date": "August 2023",
+     "desc": "Why a tech services company is not a software company, and what an investor should check before buying one.",
+     "file": "resources/Industry Reports/PE Tech Investments McKinsey.pdf",
+     "cover": "pe-tech-investments-mckinsey",
+     "pages": 6,
+     "size": [
+      420,
+      544
+     ]
+    },
+    {
+     "title": "Global Healthcare Private Equity and Corporate M&A Report 2020",
+     "by": "Bain & Company",
+     "date": "2020",
+     "desc": "Healthcare deals in 2019, region by region and sector by sector.",
+     "file": "resources/Industry Reports/PE Healthcare Report Bain.pdf",
+     "cover": "pe-healthcare-report-bain",
+     "pages": 76,
+     "size": [
+      420,
+      544
+     ]
+    }
+   ]
+  }
+ ],
+ "specialized": [
+  {
+   "group": "Private equity",
+   "items": [
+    {
+     "title": "Private Equity 101: Understanding the Fundamentals of PE Investing",
+     "by": "Arnerich Massena",
+     "date": "2023",
+     "desc": "What private equity is, its stages, why investors use it, and how they get into it.",
+     "file": "resources/Specialized External Reports/PE Private Equity 101.pdf",
+     "cover": "pe-private-equity-101",
+     "pages": 24,
+     "size": [
+      420,
+      544
+     ]
+    },
+    {
+     "title": "How Private Equity Can Maximize Value in US Financial Services",
+     "by": "McKinsey & Company",
+     "date": "September 2019",
+     "desc": "Five changes reshaping US financial services, and what private owners can do before the next downturn.",
+     "file": "resources/Specialized External Reports/PE Maximize Value McKinsey.pdf",
+     "cover": "pe-maximize-value-mckinsey",
+     "pages": 8,
+     "size": [
+      420,
+      544
+     ]
+    },
+    {
+     "title": "Early-Stage Private Equity: Real Alpha Is Available When Done Right",
+     "by": "Joe Milam, The Journal of Private Equity",
+     "date": "Spring 2018",
+     "desc": "A critique of the conventional venture model: fund returns, GP incentives and support for portfolio companies.",
+     "file": "resources/Specialized External Reports/PE Early Stage.pdf",
+     "cover": "pe-early-stage",
+     "pages": 6,
+     "size": [
+      420,
+      546
+     ]
+    },
+    {
+     "title": "The Corporate Socially Responsible Investing Criteria in Private Equity",
+     "by": "José Antonio Vega Vidal and José Luis Fernández Fernández, Universidad Pontificia Comillas",
+     "date": "October 2015",
+     "desc": "A Comillas conference paper on responsible investing in private equity: best practices, and what GPs and LPs ask for.",
+     "file": "resources/Specialized External Reports/PE ESG.pdf",
+     "cover": "pe-esg",
+     "pages": 10,
+     "size": [
+      420,
+      594
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Venture capital",
+   "items": [
+    {
+     "title": "Venture Capital Term Sheet Guide 2025",
+     "by": "HSBC Innovation Banking",
+     "date": "2025",
+     "desc": "What 588 completed term sheets say about market terms.",
+     "file": "resources/Specialized External Reports/VC Term Sheet Guide HSBC.pdf",
+     "cover": "vc-term-sheet-guide-hsbc",
+     "pages": 91,
+     "size": [
+      420,
+      236
+     ]
+    },
+    {
+     "title": "A Guide to Venture Capital Term Sheets",
+     "by": "New Zealand Venture Capital Association and Simpson Grierson",
+     "date": "",
+     "desc": "Twenty-six clauses explained one by one, with a glossary and an example Series A term sheet.",
+     "file": "resources/Specialized External Reports/VC Term Sheet Guide.pdf",
+     "cover": "vc-term-sheet-guide",
+     "pages": 47,
+     "size": [
+      420,
+      594
+     ]
+    },
+    {
+     "title": "The Big Book of Venture Capital",
+     "by": "Rohit Yadav",
+     "date": "April 2025",
+     "desc": "A quarterly data book: startup fund-raising, valuations, unicorns, exits, talent and LPs.",
+     "file": "resources/Specialized External Reports/VC Big Book of VC.pdf",
+     "cover": "vc-big-book-of-vc",
+     "pages": 152,
+     "size": [
+      420,
+      236
+     ]
+    },
+    {
+     "title": "How Venture Capital Works",
+     "by": "Bob Zider, Harvard Business Review",
+     "date": "November 1998",
+     "desc": "The classic article on what venture capitalists actually do, and what they are paid for.",
+     "file": "resources/Specialized External Reports/VC How Venture Capital Works.pdf",
+     "cover": "vc-how-venture-capital-works",
+     "pages": 14,
+     "size": [
+      420,
+      595
+     ]
+    },
+    {
+     "title": "A Beginner's Guide to Venture Capital",
+     "by": "Joe Hadzima, MIT Course 15.975",
+     "date": "2007",
+     "desc": "Where venture money comes from, how funds are organised, and how venture capitalists make money.",
+     "file": "resources/Specialized External Reports/VC Beginners Guide.pdf",
+     "cover": "vc-beginners-guide",
+     "pages": 19,
+     "size": [
+      420,
+      315
+     ]
+    },
+    {
+     "title": "Venture Capital: Everything You Need To Know About Raising VC Funding",
+     "by": "Early Growth",
+     "date": "",
+     "desc": "Finding investors, getting the meeting, the pitch deck, the term sheet, and what comes after the money.",
+     "file": "resources/Specialized External Reports/VC Raising Funding.pdf",
+     "cover": "vc-raising-funding",
+     "pages": 55,
+     "size": [
+      420,
+      594
+     ]
+    },
+    {
+     "title": "Sources of Venture Capital for Entrepreneurs",
+     "by": "South-Western, Cengage Learning",
+     "date": "2009",
+     "desc": "Textbook slides on debt and equity, public offerings, private placements, venture capital and angels.",
+     "file": "resources/Specialized External Reports/VC Sources for Entrepreneurs.pdf",
+     "cover": "vc-sources-for-entrepreneurs",
+     "pages": 34,
+     "size": [
+      420,
+      315
+     ]
+    },
+    {
+     "title": "Startup Valuation",
+     "by": "Jan Bormans, European Startup Network",
+     "date": "",
+     "desc": "Pre-money, post-money and dilution, then the VC, Berkus and risk factor methods.",
+     "file": "resources/Specialized External Reports/VC Startup Valuation ESN.pdf",
+     "cover": "vc-startup-valuation-esn",
+     "pages": 55,
+     "size": [
+      420,
+      236
+     ]
+    },
+    {
+     "title": "Valuing Pre-revenue Companies",
+     "by": "Ewing Marion Kauffman Foundation",
+     "date": "2007",
+     "desc": "How angel investors value a company with no revenue yet, with a worksheet and the venture capital method.",
+     "file": "resources/Specialized External Reports/VC Valuing PreRevenue Companies.pdf",
+     "cover": "vc-valuing-prerevenue-companies",
+     "pages": 24,
+     "size": [
+      420,
+      544
+     ]
+    },
+    {
+     "title": "Startup Valuation by Venture Capitalists: An Empirical Study",
+     "by": "Tarek Miloud, Arild Aspelund and Mathieu Cabrol",
+     "date": "2012",
+     "desc": "184 early-stage rounds in 102 companies: how the industry, the team and its relationships move the valuation.",
+     "file": "resources/Specialized External Reports/VC Startup Valuation.pdf",
+     "cover": "vc-startup-valuation",
+     "pages": 25,
+     "size": [
+      420,
+      594
+     ]
+    },
+    {
+     "title": "Whom You Know Matters: Venture Capital Networks and Investment Performance",
+     "by": "Yael Hochberg, Alexander Ljungqvist and Yang Lu, The Journal of Finance",
+     "date": "February 2007",
+     "desc": "Better-networked venture firms perform better, and their companies are more likely to survive.",
+     "file": "resources/Specialized External Reports/VC Networks & Investment Performance.pdf",
+     "cover": "vc-networks-investment-performance",
+     "pages": 52,
+     "size": [
+      420,
+      622
+     ]
+    },
+    {
+     "title": "Corporate Venture Capital: Avoid the Risk, Miss the Rewards",
+     "by": "Boston Consulting Group",
+     "date": "October 2012",
+     "desc": "What the winners of corporate venturing share: a clear thesis, a plan to use the innovation, and balanced skills.",
+     "file": "resources/Specialized External Reports/VC Corporate Venture Capital.pdf",
+     "cover": "vc-corporate-venture-capital",
+     "pages": 21,
+     "size": [
+      420,
+      570
+     ]
+    }
+   ]
+  }
+ ]
+}
