@@ -65,6 +65,9 @@ h1[tabindex='-1'], .quiz-q { outline: none !important; }
 .toc a:last-child { border-bottom: 1px solid var(--line2); }
 .toc a:hover { color: var(--plum); background-size: 100% 2px; }
 .toc b { font: 400 28px/1 var(--num); font-variant-numeric: lining-nums; color: var(--plum); }
+.toc svg { width: 23px; height: 23px; margin-right: -2px; fill: none; stroke: var(--plum); stroke-width: 1.4; }
+@media (min-width: 1001px) { .toc a { min-height: 42px; } }
+html:not(.js) .toc a:last-child { display: none; }
 
 /* the two courses, as real decks of slides */
 .courses { display: grid; grid-template-columns: 1fr 1fr; gap: 64px clamp(36px, 6vw, 104px); padding-top: clamp(56px, 10vh, 104px); }
