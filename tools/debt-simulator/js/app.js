@@ -1,9 +1,9 @@
 import {
   TRANCHE_TYPES, TRANCHE_ORDER, SCENARIOS, DEFAULT_LBO, DEFAULT_LOAN,
   makeTranche, analyseLBO, sensitivity, runLoan, compareProfiles,
-} from './engine.js?v=7';
+} from './engine.js?v=8';
 import { stackedBars, waterfall, bars, loanChart, esc } from './charts.js?v=7';
-import { CONCEPTS } from './concepts.js?v=7';
+import { CONCEPTS } from './concepts.js?v=8';
 
 // ---------------------------------------------------------------- palette
 const TC = {
@@ -36,7 +36,7 @@ const PRESETS = {
   },
   bank: {
     label: 'Conservative bank deal',
-    note: 'Lower price, amortising TLA, tight covenants. Fast deleveraging.',
+    note: 'Lower price, amortizing TLA, tight covenants. Fast deleveraging.',
     lbo: () => structuredClone({ ...DEFAULT_LBO, entryMultiple: 8, exitMultiple: 8, sweep: 0.5, maxLev: 4.5, levStep: 0.25, minLevFloor: 3.0, minIcr: 3.0, tranches: [T('rcf', { size: 1 }), T('tla', { size: 2 }), T('tlb', { size: 1.75 })] }),
   },
   vintage21: {
@@ -230,7 +230,7 @@ function lboMain() {
     <div class="card"><div class="card-head"><h2>Sources &amp; uses at closing</h2>${q('su')}</div><p class="card-sub">How the purchase is funded. Equity is the plug.</p><div class="chart" id="ch-su"></div><div class="legend" id="lg-su"></div></div>
     <div class="card"><div class="card-head"><h2>Debt paydown &amp; leverage</h2>${q('cov')}</div><p class="card-sub">Debt outstanding at each year-end (bars) and net leverage vs. the covenant (lines, right axis).</p><div class="chart" id="ch-debt"></div><div class="legend" id="lg-debt"></div></div>
     <div class="card"><div class="card-head"><div><h2>Where the cash goes</h2></div>${q('fcf')}</div><div class="card-sub" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><span>From EBITDA to the change in cash.</span><div class="chips" id="cf-years"></div></div><div class="chart" id="ch-cf"></div></div>
-    <div class="card"><div class="card-head"><h2>Value creation bridge</h2>${q('bridge')}</div><p class="card-sub">From the equity cheque to the equity value at exit.</p><div class="chart" id="ch-bridge"></div></div>
+    <div class="card"><div class="card-head"><h2>Value creation bridge</h2>${q('bridge')}</div><p class="card-sub">From the equity check to the equity value at exit.</p><div class="chart" id="ch-bridge"></div></div>
     <div class="card"><div class="card-head"><h2>Covenant headroom</h2>${q('cov')}</div><p class="card-sub">How far EBITDA can fall before the leverage covenant breaks. Below zero means breached.</p><div class="chart" id="ch-cov"></div><div class="table-wrap" id="tb-cov" style="margin-top:6px"></div></div>
     <div class="card"><div class="card-head"><h2>Equity IRR sensitivity</h2>${q('returns')}</div><p class="card-sub">Exit multiple (rows) × term debt at entry (columns). Outlined: your case. Wavy underline: covenant breach or cash shortfall.</p><div class="table-wrap" id="tb-sens"></div></div>
   </div>
@@ -252,7 +252,7 @@ function renderLBO() {
     kpiTile('Equity IRR', P(a.irr), `${PP(a.leverageEffect)} vs. no debt`, 'hero', 'returns'),
     kpiTile('MOIC', X(a.moic, 2), `${a.H}-year hold`, '', 'returns'),
     kpiTile('Entry leverage', X(a.entryLev), `Debt ${M(a.debt0)}`, '', 'stack'),
-    kpiTile('Equity cheque', M(a.equity0), `${P(a.equityPct, 0)} of total uses`, a.equity0 <= 0 ? 'bad' : '', 'su'),
+    kpiTile('Equity check', M(a.equity0), `${P(a.equityPct, 0)} of total uses`, a.equity0 <= 0 ? 'bad' : '', 'su'),
     kpiTile('Covenant headroom', a.breaches.length ? `<span class="bad">Breach</span>` : P(minCush.levCushion, 0), a.breaches.length ? `Year ${a.breaches.join(', ')}` : `Tightest: year ${minCush.year}`, '', 'cov'),
     kpiTile('Exit net leverage', X(lastY.netLev), `From ${X(a.nd0 / a.ebitda0)} at entry`, '', 'cov'),
   ].join('');
@@ -303,7 +303,7 @@ function renderLBO() {
     { label: 'NWC', value: -y.dNwc },
     { label: 'Taxes', value: -y.taxes, tip: `<b>Taxes</b><br>${M(-y.taxes, true)}<br>Interest deducted: ${M(y.deductible)}${y.disallowed > 0.05 ? `<br>Above the 30% cap: ${M(y.disallowed)}` : ''}` },
     { label: 'Interest', value: -y.cashInterest, tip: `<b>Cash interest</b><br>${M(-y.cashInterest, true)}${y.pikInterest > 0 ? `<br>Plus ${M(y.pikInterest)} PIK (not cash)` : ''}` },
-    { label: 'Repaid', value: -y.mandatory, tip: `<b>Scheduled repayment</b><br>${M(-y.mandatory, true)}<br>Amortisation and maturities` },
+    { label: 'Repaid', value: -y.mandatory, tip: `<b>Scheduled repayment</b><br>${M(-y.mandatory, true)}<br>Amortization and maturities` },
   ];
   if (y.rcfDraw > 0.005 || y.rcfRepay > 0.005) steps.push({ label: y.rcfDraw > 0.005 ? 'RCF drawn' : 'RCF repaid', value: y.rcfDraw - y.rcfRepay });
   steps.push({ label: 'Sweep', value: -y.sweep, tip: `<b>Cash sweep</b><br>${M(-y.sweep, true)}<br>${P(p.sweep, 0)} of excess cash prepays loans` });
@@ -397,7 +397,7 @@ let lastLBO = null;
 function insights(a) {
   const L = [];
   const p = a.inputs;
-  if (a.equity0 <= 0) L.push(['bad', `Debt covers more than the whole purchase price: the equity cheque is ${M(a.equity0)}. No lender would fund this; reduce the tranche sizes.`]);
+  if (a.equity0 <= 0) L.push(['bad', `Debt covers more than the whole purchase price: the equity check is ${M(a.equity0)}. No lender would fund this; reduce the tranche sizes.`]);
   L.push([a.irr >= 0.2 ? 'good' : a.irr >= 0.12 ? '' : 'bad', `The sponsor turns <b>${M(a.equity0)}</b> into <b>${M(a.eqExit)}</b> in ${a.H} years: <b>${P(a.irr)}</b> IRR, <b>${X(a.moic, 2)}</b> MOIC. As a rule of thumb, buyout funds target 20%+ gross IRR and 2.0–3.0x.`]);
   if (Number.isFinite(a.leverageEffect)) {
     L.push([a.leverageEffect >= 0 ? '' : 'bad', a.leverageEffect >= 0
@@ -496,7 +496,7 @@ function renderLoan() {
   const best = cmp.reduce((m, c) => (c.totalInterest < m.totalInterest ? c : m), cmp[0]);
   const L = [];
   L.push(['', `You borrow <b>${M(s.principal)}</b>${s.fee > 0 ? ` but receive ${M(s.principal - r.feeAmt)} after the ${P(s.fee, 2)} fee` : ''} and repay <b>${M(s.principal + r.totalInterest)}</b> over ${s.years} years.`]);
-  if (s.fee > 0) L.push(['warn', `The fee lifts the true cost from ${P(r.effective, 2)} to <b>${P(r.allIn, 2)}</b> a year. A fee hurts more on short or fast-amortising loans, because it is spread over less time.`]);
+  if (s.fee > 0) L.push(['warn', `The fee lifts the true cost from ${P(r.effective, 2)} to <b>${P(r.allIn, 2)}</b> a year. A fee hurts more on short or fast-amortizing loans, because it is spread over less time.`]);
   if (s.freq > 1) L.push(['', `Paying every ${per} compounds the rate: ${P(r.rate, 2)} nominal is ${P(r.effective, 2)} effective per year.`]);
   L.push(['', `With this profile the money is outstanding for <b>${fx(r.wal, 2)} years</b> on average. ${names[best.profile]} is the cheapest in total interest (${M(best.totalInterest)}) because it repays principal fastest.`]);
   if (s.profile === 'bullet' || s.profile === 'balloon') L.push(['warn', `${M(r.rows.at(-1).principal)} falls due at maturity. The borrower must refinance or sell assets to repay it: this is refinancing risk.`]);

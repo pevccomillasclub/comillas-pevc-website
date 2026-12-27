@@ -14,11 +14,11 @@ export const CONCEPTS = [
   {
     id: 'lbo', title: 'What is a leveraged buyout?',
     body: `<p>A private equity fund buys a company using a mix of its own money (<b>equity</b>) and borrowed money (<b>debt</b>). The company's own cash flows repay the debt. At exit the fund sells the company and keeps the equity value.</p>
-<p>Debt is cheaper than equity and the interest is tax-deductible, so using more of it raises the return on the equity cheque, up to the point where the company can no longer carry it.</p>`,
+<p>Debt is cheaper than equity and the interest is tax-deductible, so using more of it raises the return on the equity check, up to the point where the company can no longer carry it.</p>`,
   },
   {
     id: 'ev', title: 'Enterprise value and multiples',
-    body: `<p>Companies are priced as a multiple of EBITDA (earnings before interest, taxes, depreciation and amortisation), a proxy for operating cash generation.</p>
+    body: `<p>Companies are priced as a multiple of EBITDA (earnings before interest, taxes, depreciation and amortization), a proxy for operating cash generation.</p>
 ${F(eq('Enterprise value', 'EBITDA' + x + 'EV/EBITDA multiple'))}
 <p>The model assumes a <b>cash-free, debt-free</b> purchase: the buyer pays the enterprise value and puts in its own capital structure.</p>
 <p class="try">Try it: lower the exit multiple below the entry multiple ("multiple compression") and watch the returns bridge.</p>`,
@@ -34,8 +34,8 @@ ${F(eq('Uses', 'EV' + p + 'Transaction fees' + p + 'Financing fees' + p + 'Minim
     body: `<p>Tranches rank by <b>seniority</b>: who gets paid first if the company fails. The more junior the tranche, the higher the price it charges.</p>
 <ul>
 <li><b>RCF</b>: revolving line for liquidity, super-senior, mostly undrawn. Undrawn amounts pay a commitment fee (here 35% of the margin).</li>
-<li><b>Term Loan A</b>: bank debt that amortises heavily. Cheap, but it eats cash flow.</li>
-<li><b>Term Loan B</b>: sold to institutional investors (CLOs, funds). Minimal amortisation, bullet at maturity, usually covenant-lite.</li>
+<li><b>Term Loan A</b>: bank debt that amortizes heavily. Cheap, but it eats cash flow.</li>
+<li><b>Term Loan B</b>: sold to institutional investors (CLOs, funds). Minimal amortization, bullet at maturity, usually covenant-lite.</li>
 <li><b>Unitranche</b>: one private-credit loan that replaces senior + junior debt. Faster and more certain, at a higher margin.</li>
 <li><b>High-yield notes</b>: fixed-coupon bonds, unsecured, non-call for the first years (so no cash sweep).</li>
 <li><b>Mezzanine</b>: subordinated, part cash coupon, part PIK.</li>
@@ -47,7 +47,7 @@ ${F(eq('Uses', 'EV' + p + 'Transaction fees' + p + 'Financing fees' + p + 'Minim
     id: 'rates', title: 'Floating vs. fixed rates',
     body: `<p>Bank loans and private credit are <b>floating</b>: the rate resets with a reference rate (Euribor in Europe) plus a fixed <b>margin</b> (spread) that prices the borrower's credit risk.</p>
 ${F(eq('Cash rate', 'max(Euribor, floor)' + p + 'Margin'))}
-<p>Bonds and mezzanine usually pay a <b>fixed</b> coupon. A rate shock raises the interest bill on floating debt only; this is why sponsors buy interest-rate hedges (not modelled here).</p>
+<p>Bonds and mezzanine usually pay a <b>fixed</b> coupon. A rate shock raises the interest bill on floating debt only; this is why sponsors buy interest-rate hedges (not modeled here).</p>
 <p class="try">Try it: load the "2021 vintage" preset and add a 3–4% rate shock.</p>`,
   },
   {
@@ -59,11 +59,11 @@ ${F(eq(`Balance<sub>${v('t')}</sub>`, `Balance<sub>${v('t')}−1</sub>` + x + `(
   {
     id: 'fcf', title: 'Free cash flow and debt service',
     body: `${F(eq('FCF', 'EBITDA' + m + 'Capex' + m + 'ΔNWC' + m + 'Cash taxes'), eq('Levered FCF', 'FCF' + m + 'Cash interest'))}
-<p>Each year the model pays cash interest, then <b>mandatory amortisation</b> and any maturing tranche, then uses what is left (above the minimum cash) to repay the RCF and sweep the term loans.</p>
+<p>Each year the model pays cash interest, then <b>mandatory amortization</b> and any maturing tranche, then uses what is left (above the minimum cash) to repay the RCF and sweep the term loans.</p>
 <p>ΔNWC is the cash tied up as the company grows: here, a fixed % of the revenue increase. Interest is charged on the <b>opening</b> balance of each year, which keeps the model free of circular references.</p>`,
   },
   {
-    id: 'amort', title: 'Amortisation profiles',
+    id: 'amort', title: 'Amortization profiles',
     body: `<ul>
 <li><b>Annuity (French)</b>: equal total payments. Interest-heavy at first, principal-heavy at the end. Typical for mortgages.</li>
 <li><b>Linear</b>: equal principal repayments, so payments fall over time. Less total interest than an annuity.</li>
@@ -74,13 +74,13 @@ ${F(eq('Payment', pa(`${v('P')}${m}${fr(v('FV'), `(1 + ${v('r')})<sup>${v('n')}<
   },
   {
     id: 'wal', title: 'Weighted average life (WAL)',
-    body: `<p>The average time until each euro of principal is repaid. A 5-year bullet has a WAL of 5 years; an amortising 5-year loan is closer to 3. Lenders price and match funding on WAL, not on legal maturity.</p>
+    body: `<p>The average time until each euro of principal is repaid. A 5-year bullet has a WAL of 5 years; an amortizing 5-year loan is closer to 3. Lenders price and match funding on WAL, not on legal maturity.</p>
 ${F(eq('WAL', fr(sum(v('k')) + `${v('t')}<sub>${v('k')}</sub>` + x + `Principal<sub>${v('k')}</sub>`, 'Total principal')))}`,
   },
   {
     id: 'allin', title: 'All-in cost (with fees)',
     body: `<p>The nominal rate ignores fees. An upfront fee means the borrower receives less than the face value but repays all of it, so the true cost is higher.</p>
-${F(eq(`${v('P')}${m}Fee`, sum(`${v('k')}=1`, v('n')) + fr(`Payment<sub>${v('k')}</sub>`, `(1 + ${v('i')})<sup>${v('k')}</sup>`)), eq('All-in cost', `(1 + ${v('i')})<sup>${v('m')}</sup>${m}1`))}<p style="font-size:12px;color:var(--muted)">Solve for the periodic rate <i>i</i>, then annualise over <i>m</i> payments per year.</p>
+${F(eq(`${v('P')}${m}Fee`, sum(`${v('k')}=1`, v('n')) + fr(`Payment<sub>${v('k')}</sub>`, `(1 + ${v('i')})<sup>${v('k')}</sup>`)), eq('All-in cost', `(1 + ${v('i')})<sup>${v('m')}</sup>${m}1`))}<p style="font-size:12px;color:var(--muted)">Solve for the periodic rate <i>i</i>, then annualize over <i>m</i> payments per year.</p>
 <p>With quarterly payments the effective annual rate is also above the nominal rate:</p>${F(eq('Effective rate', `(1 + ${fr(v('r'), '4')})<sup>4</sup>${m}1`))}`,
   },
   {
@@ -99,7 +99,7 @@ ${F(eq('Net leverage', fr('Debt' + m + 'Cash', 'EBITDA') + ' <span class="o">≤
   {
     id: 'tax', title: 'Interest tax shield and the 30% cap',
     body: `<p>Interest is tax-deductible, so debt lowers taxes. The value of that saving is the <b>tax shield</b>: the model measures it against the same deal with no debt.</p>
-<p>In Spain (Corporate Income Tax Law, art. 16) and across the EU (ATAD), net financial expense is only deductible up to <b>30% of EBITDA</b>, with a €1m safe harbour. Above that, extra debt stops saving tax.</p>
+<p>In Spain (Corporate Income Tax Law, art. 16) and across the EU (ATAD), net financial expense is only deductible up to <b>30% of EBITDA</b>, with a €1m safe harbor. Above that, extra debt stops saving tax.</p>
 ${F(eq('Deductible interest', 'min( Interest, max(30%' + x + 'EBITDA, €1m) )'), eq('Tax shield', 'Taxes<sub>no debt</sub>' + m + 'Taxes<sub>with debt</sub>'))}
 <p>Simplified here: disallowed interest is not carried forward, tax losses are carried forward without limit, and there is no separate limit on acquisition debt.</p>`,
   },

@@ -297,7 +297,7 @@ function viewReview() {
         <div class="kpi"><small>Fixed for good</small><b>${mastered}</b></div>
       </div>
       ${due.length ? `<div class="start-row"><button class="btn primary big" data-act="start-review">Review ${Math.min(20, due.length)} question${due.length === 1 ? '' : 's'}</button>${due.length > 20 ? `<span class="muted">Most overdue first. ${due.length - 20} more after this round.</span>` : ''}</div>`
-        : `<div class="empty"><h2>${pending.length ? 'Nothing due today' : Object.keys(store.stats).length ? 'No open mistakes' : 'Nothing to review yet'}</h2><p>${next ? `Next review: ${fmtDate(store.stats[next.id].due)}.` : 'Questions you get wrong in practice or in an exam will appear here.'}</p><a class="btn primary" href="#practice">Practise</a></div>`}
+        : `<div class="empty"><h2>${pending.length ? 'Nothing due today' : Object.keys(store.stats).length ? 'No open mistakes' : 'Nothing to review yet'}</h2><p>${next ? `Next review: ${fmtDate(store.stats[next.id].due)}.` : 'Questions you get wrong in practice or in an exam will appear here.'}</p><a class="btn primary" href="#practice">Practice</a></div>`}
     </section>
     ${store.history.length ? `<section class="card"><h2>Recent sessions</h2><table class="history"><thead><tr><th>Date</th><th>Mode</th><th>Score</th></tr></thead><tbody>${store.history.slice(0, 10).map((h) => `<tr><td>${fmtDate(h.t)}</td><td>${h.mode === 'exam' ? 'Exam' : h.mode === 'review' ? 'Review' : 'Practice'}</td><td>${h.ok}/${h.total} · ${pct(h.ok / h.total)}</td></tr>`).join('')}</tbody></table></section>` : ''}`;
 }
@@ -623,7 +623,7 @@ window.addEventListener('hashchange', () => { closeDrawer(); render(); main.focu
 async function boot() {
   main.innerHTML = '<p class="muted">Loading questions…</p>';
   try {
-    const [qd, gd] = await Promise.all([fetch('data/questions.json?v=1').then((r) => r.json()), fetch('data/glossary.json?v=1').then((r) => r.json())]);
+    const [qd, gd] = await Promise.all([fetch('data/questions.json?v=2').then((r) => r.json()), fetch('data/glossary.json?v=1').then((r) => r.json())]);
     bank = qd.questions;
     byId = new Map(bank.map((q) => [q.id, q]));
     TOPICS = qd.metadata.topics;

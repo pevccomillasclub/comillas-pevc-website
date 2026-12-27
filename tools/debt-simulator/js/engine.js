@@ -9,7 +9,7 @@
  *    over the hold, plus an optional rate shock.
  *  - Cash-free / debt-free acquisition: the purchase price is the enterprise value.
  *  - Spanish-style interest limitation: net financial expense is deductible up to
- *    30% of EBITDA, with a €1m safe harbour (simplified; no carry-forward of
+ *    30% of EBITDA, with a €1m safe harbor (simplified; no carry-forward of
  *    disallowed interest).
  */
 
@@ -23,12 +23,12 @@ export const TRANCHE_TYPES = {
   tla: {
     name: 'Term Loan A', short: 'TLA', rank: 2, security: 'Senior secured',
     floating: true, margin: 0.0275, coupon: 0, pik: 0, amort: 0.15, maturity: 6,
-    sweep: true, blurb: 'Bank loan that amortises heavily every year. Cheapest term debt.',
+    sweep: true, blurb: 'Bank loan that amortizes heavily every year. Cheapest term debt.',
   },
   tlb: {
     name: 'Term Loan B', short: 'TLB', rank: 3, security: 'Senior secured',
     floating: true, margin: 0.0375, coupon: 0, pik: 0, amort: 0.01, maturity: 7,
-    sweep: true, blurb: 'Institutional loan, ~1% amortisation and a bullet at maturity.',
+    sweep: true, blurb: 'Institutional loan, ~1% amortization and a bullet at maturity.',
   },
   uni: {
     name: 'Unitranche (direct lending)', short: 'Unitranche', rank: 3, security: 'Senior secured',
@@ -48,7 +48,7 @@ export const TRANCHE_TYPES = {
   pik: {
     name: 'HoldCo PIK Note', short: 'PIK', rank: 6, security: 'Structurally subordinated',
     floating: false, margin: 0, coupon: 0, pik: 0.1100, amort: 0, maturity: 9,
-    sweep: false, blurb: 'All interest capitalises. No cash cost, but the balance compounds.',
+    sweep: false, blurb: 'All interest capitalizes. No cash cost, but the balance compounds.',
   },
 };
 
@@ -185,7 +185,7 @@ export function runLBO(input) {
     const fcf = ebitda - capex - dNwc - taxes;          // cash flow available for debt service
     const lfcf = fcf - cashInterest;                     // after cash interest
 
-    // accrue PIK, then mandatory amortisation / maturities
+    // accrue PIK, then mandatory amortization / maturities
     for (const r of rows) r.t.balance = r.open + r.pikInt;
     let mandatory = 0;
     for (const r of rows) {
@@ -307,7 +307,7 @@ export function sensitivity(input, exitMultiples, leverages) {
 }
 
 // ===========================================================================
-// Loan Lab: one loan, any amortisation profile.
+// Loan Lab: one loan, any amortization profile.
 // ===========================================================================
 
 export const DEFAULT_LOAN = {
