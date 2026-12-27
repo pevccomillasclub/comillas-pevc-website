@@ -1,6 +1,56 @@
 {
  "reports": [
   {
+   "id": "hip",
+   "title": "HIP: Blackstone's IPO Exit Strategy",
+   "desc": "Nine years of buying and renovating beach hotels, and the stock market as the way out: owners, debt, offer structure and valuation, as of October 2026.",
+   "file": "resources/Analyst Insights/HIP Blackstone IPO Exit.pdf",
+   "pages": 21,
+   "year": "2026/27",
+   "ar": 1.5,
+   "alt": "Hotel façade with rows of arches above a long pool",
+   "finding": "The €6bn is the hotels, not the shares. Take away €2.4bn of debt and a 10% IPO discount, and the team gets to about €3.2bn. If buyers ask for half a point more of return, that falls by around 12%. These are estimates from October 2026, before any prospectus.",
+   "figures": [
+    ["€3.24bn", "for all the shares before the new money, after debt and a 10% IPO discount", 17],
+    ["16.2x", "EBITDA at a €6bn value, on the team's estimate, against about 11x for hotel REITs in the United States", 17],
+    ["53%", "of HIP still in Blackstone's hands after the IPO, if the owners sell no shares", 13]
+   ],
+   "inside": [
+    [6, "HIP's footprint in Southern Europe"],
+    [11, "Operating model: asset owner vs. operator"],
+    [13, "Who owns HIP, and who is selling"],
+    [15, "Capital structure and leverage profile"],
+    [16, "IPO deal structuring and transaction mechanics"],
+    [17, "Valuation, peers and returns profile"]
+   ],
+   "terms": [["ipo", 16], ["nav", 17], ["cap-rate", 17], ["ebitda-multiple", 17], ["covenant", 15], ["value-creation", 10]]
+  },
+  {
+   "id": "hyrox",
+   "title": "HYROX: The Founders Buy Back Control",
+   "desc": "How Infront sold its stake in the fitness race series in 2026: the founders with 51%, L Catterton and WndrCo with 49%, and a price that rests on fast growth.",
+   "file": "resources/Analyst Insights/HYROX Founders Buyout.pdf",
+   "pages": 21,
+   "year": "2026/27",
+   "ar": 0.8,
+   "alt": "Rows of kettlebells on the floor of a HYROX race",
+   "finding": "Infront leaves, the founders go from about 40% to 51%, and L Catterton and WndrCo take the rest. The reported €600m is about 20 times the EBITDA the press estimates for 2025, so the price only holds if revenue keeps growing this fast.",
+   "figures": [
+    ["51%", "for the founders after the deal, from about 40% before it", 10],
+    ["20x", "the EBITDA estimated for 2025, at the reported value of €600m", 13],
+    ["€135m", "of revenue estimated for 2025, from about €40m the year before", 13]
+   ],
+   "inside": [
+    [10, "2026 buyout overview"],
+    [11, "Transaction players"],
+    [13, "Valuation, returns and takeaways"],
+    [14, "Illustrative financing scenario"],
+    [16, "TAM, SAM and SOM"],
+    [18, "Competition and defensibility"]
+   ],
+   "terms": [["private-equity", 4], ["ebitda-multiple", 13], ["moic", 13], ["sources-uses", 14], ["leverage", 14]]
+  },
+  {
    "id": "adolfo-dominguez",
    "title": "Adolfo Domínguez: The Take-Private Case",
    "desc": "Why a sponsor could take the listed Spanish fashion house private: an illiquid stock, peer benchmarking, and a value creation plan built on store closures and e-commerce.",
