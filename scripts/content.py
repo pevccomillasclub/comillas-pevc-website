@@ -5,6 +5,7 @@ between the marks. To add a report: put the PDF in resources/, its photo in asse
 (<id>.webp, 480 px high, and <id>@2x.webp, 960 px high), add one entry to content/library.json
 and run python3 scripts/build.py. Counts update by themselves.
 """
+import hashlib
 import html
 import json
 import re
@@ -26,8 +27,9 @@ def photo(r, alt=False, lazy=True):
     h = 480
     w = round(h * r["ar"])
     a = e(r["alt"]) if alt else ""
+    lz = ' loading="lazy"' if lazy else ""
     return (f'<img src="assets/reports/{r["id"]}.webp" srcset="assets/reports/{r["id"]}.webp 1x, assets/reports/{r["id"]}@2x.webp 2x" '
-            f'width="{w}" height="{h}" alt="{a}"{" loading=\"lazy\"" if lazy else ""} decoding="async" draggable="false">')
+            f'width="{w}" height="{h}" alt="{a}"{lz} decoding="async" draggable="false">')
 
 
 def strip(L):
@@ -69,8 +71,10 @@ def course(L, c):
             f'<div class="row-ph sl"><img src="assets/slides/{s["slides"][1]}.webp" width="1120" height="630" alt="" loading="lazy" decoding="async"></div>'
             f'<h3>{e(s["title"])}</h3><p class="row-d">{e(s["desc"])}</p>'
             f'<div class="row-f"><p class="row-m">{s["pages"][0]} slides</p>{links(pdf, s["title"], extra)}</div></div></article>')
+        src = "src" if i == 0 else "data-src"
+        first = ['class="on" ', ""]
         imgs = "".join(
-            f'<img {"src" if i == 0 else "data-src"}="assets/slides/{x}.webp" width="1120" height="630" alt="" decoding="async"{" class=\"on\"" if k == 0 else ""}>'
+            f'<img {first[min(k, 1)]}{src}="assets/slides/{x}.webp" width="1120" height="630" alt="" decoding="async">'
             for k, x in enumerate(s["slides"]))
         plates.append(f'<div class="plate sl{" on" if i == 0 else ""}" data-plate="{i}">{imgs}</div>')
     return ('<div class="list list-course" data-list><div class="list-rows">' + "\n".join(rows) +
@@ -100,6 +104,17 @@ def folder(groups, picks):
         for c in picks)
 
 
+def quiz(L):
+    """The taster questions are read from the Purple Institute bank, so they can never differ from it."""
+    bank = {q["id"]: q for q in json.loads((ROOT / "tools/purple-institute/data/questions.json").read_text())["questions"]}
+    out = []
+    for i in L["quiz"]:
+        q = bank[i]
+        o = sorted(q["options"], key=lambda s: hashlib.sha256(f"{i}{s}".encode()).hexdigest())
+        out.append({"q": q["question"], "o": o, "a": o.index(q["answer"]), "x": q["explanation"]})
+    return json.dumps(out, ensure_ascii=False).replace("<", "\\u003c")
+
+
 def blocks():
     L = json.loads((ROOT / "content" / "library.json").read_text())
     n = lambda gs: sum(len(g["items"]) for g in gs)
@@ -110,9 +125,9 @@ def blocks():
     models = lambda c: sum(f.endswith(".xlsx") for s in L["courses"][c] for f in s["files"])
     return {
         "strip": strip(L), "reports": reports(L), "pm101": course(L, "pm101"), "vc201": course(L, "vc201"),
-        "industry": shelf(L["industry"]), "specialized": shelf(L["specialized"]),
+        "quiz": quiz(L), "industry": shelf(L["industry"]), "specialized": shelf(L["specialized"]),
         "folder-industry": folder(L["industry"], ["private-credit-bcg", "pe-report-2025-mckinsey", "pe-report-2026-bain", "pe-report-2026-mckinsey"]),
-        "folder-specialized": folder(L["specialized"], ["pe-private-equity-101", "vc-corporate-venture-capital", "vc-raising-funding", "vc-big-book-of-vc"]),
+        "folder-specialized": folder(L["specialized"], ["pe-private-equity-101", "vc-corporate-venture-capital", "vc-raising-funding", "vc-how-venture-capital-works"]),
         "n-reports": str(len(L["reports"])), "w-reports": w(len(L["reports"])).capitalize(),
         "n-industry": str(n(L["industry"])), "n-specialized": str(n(L["specialized"])), "n-library": str(n(L["industry"]) + n(L["specialized"])),
         "s-pm101": str(pages("pm101")), "s-vc201": str(pages("vc201")), "x-vc201": w(models("vc201")),
@@ -129,7 +144,8 @@ def fill(page):
             raise SystemExit(f"Unknown GEN block: {m.group(1)}")
         return f"<!-- GEN:{m.group(1)} -->{B[m.group(1)]}<!-- /GEN:{m.group(1)} -->"
 
-    return re.sub(r"<!-- GEN:([a-z0-9-]+) -->.*?<!-- /GEN:\1 -->", sub, page, flags=re.S)
+    page = re.sub(r"<!-- GEN:([a-z0-9-]+) -->.*?<!-- /GEN:\1 -->", sub, page, flags=re.S)
+    return re.sub(r'(<script type="application/json" id="quiz-data">).*?(</script>)', lambda m: m.group(1) + B["quiz"] + m.group(2), page, flags=re.S)
 
 
 def check():
