@@ -14,7 +14,9 @@ What it generates:
      canonical and social tags, and that view pre-activated. GitHub Pages then
      answers 200 (not 404) for /deal-analyst/, /contact/, ... so Google indexes them
      and link previews work.
-  4. sitemap.xml
+  4. resources/analyst_insights/<id>/index.html  one light page per deal report: the menu,
+     the report (content.report_page) and the footer, without the other views.
+  5. sitemap.xml
 
 Needs: python3 and node/npx (Tailwind is fetched by npx at a pinned version).
 """
@@ -42,27 +44,27 @@ GSC_VERIFICATION = "oKUuUKO0DH4FAHe-8sJFSZnWGYOCClfM0xWOyoXJWb0"
 
 # view id -> (path, title, description). Home is index.html itself.
 ROUTES = {
-    "home": ("/", "Comillas PE&VC Club — Private Equity & Venture Capital",
+    "home": ("/", "Comillas PE&VC Club | Private Equity & Venture Capital",
              "The official student-led Private Equity and Venture Capital Club at Universidad Pontificia Comillas (ICAI & ICADE)."),
-    "deal-analyst": ("/deal-analyst/", "Deal Analyst Program — Comillas PE&VC Club",
+    "deal-analyst": ("/deal-analyst/", "Deal Analyst Program | Comillas PE&VC Club",
                      "Hands-on dealmaking: 1–2 week sprint projects in small teams of 4–5 analysts, guided by mentors. No prior finance background required."),
-    "resources": ("/resources/", "Resources & Curriculum — Comillas PE&VC Club",
+    "resources": ("/resources/", "Resources & Curriculum | Comillas PE&VC Club",
                   "Private Markets 101, Venture Capital 201, analyst deal briefs, industry reports and interactive tools (Purple Institute, Debt Structure Simulator)."),
-    "pm101": ("/resources/private_markets_101/", "Private Markets 101 — Comillas PE&VC Club",
+    "pm101": ("/resources/private_markets_101/", "Private Markets 101 | Comillas PE&VC Club",
               "Foundational course on the alternative asset ecosystem: Private Equity, Venture Capital, Private Credit, Real Estate and Infrastructure."),
-    "vc201": ("/resources/venture_capital_201/", "Venture Capital 201: The Deal Room — Comillas PE&VC Club",
+    "vc201": ("/resources/venture_capital_201/", "Venture Capital 201: The Deal Room | Comillas PE&VC Club",
               "Case-method VC course: seven decisions on one startup, from the first check and term sheet to exits and the fund model. Slide decks and Excel models."),
-    "analyst-insights": ("/resources/analyst_insights/", "Analyst Insights & Deal Briefs — Comillas PE&VC Club",
+    "analyst-insights": ("/resources/analyst_insights/", "Analyst Insights & Deal Briefs | Comillas PE&VC Club",
                          "Deal analyses and reports prepared by the analysts of the Comillas PE&VC Club."),
-    "industry-reports": ("/resources/industry_reports/", "Industry & Sector Reports — Comillas PE&VC Club",
+    "industry-reports": ("/resources/industry_reports/", "Industry & Sector Reports | Comillas PE&VC Club",
                          "Curated private markets reports from Bain, McKinsey, BCG, PwC and CB Insights."),
-    "specialized-reports": ("/resources/specialized_reports/", "Specialized External Reports — Comillas PE&VC Club",
+    "specialized-reports": ("/resources/specialized_reports/", "Specialized External Reports | Comillas PE&VC Club",
                             "Playbooks, primers and learning materials on Private Equity and Venture Capital."),
-    "analyst-portal": ("/analyst-portal/", "Deal Analyst Portal — Comillas PE&VC Club",
+    "analyst-portal": ("/analyst-portal/", "Deal Analyst Portal | Comillas PE&VC Club",
                        "Internal portal for Deal Analysts of the Comillas PE&VC Club."),
-    "contact": ("/contact/", "Contact — Comillas PE&VC Club",
+    "contact": ("/contact/", "Contact | Comillas PE&VC Club",
                 "Get in touch with the Comillas PE&VC Club for partnerships, events and opportunities."),
-    "legal": ("/legal/", "Legal Notice, Privacy & Disclaimers — Comillas PE&VC Club",
+    "legal": ("/legal/", "Legal Notice, Privacy & Disclaimers | Comillas PE&VC Club",
               "Independence, educational use, financial disclaimer and privacy notice of the Comillas PE&VC Club website."),
 }
 NOINDEX = {"analyst-portal"}
@@ -122,15 +124,29 @@ def esc(s):
     return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
 
 
-def head_tags(view):
-    path, title, desc = ROUTES[view]
+def head_tags(view, report=None):
+    titles = {v: t for v, (_, t, _) in ROUTES.items()}
+    if report:
+        path, desc = content.page_of(report), content.curly(report["desc"])
+        title = titles[view] = f'{content.curly(report["title"])} | Comillas PE&VC Club'
+        picture = f'assets/og/report-{report["id"]}.jpg'  # drawn with scripts/og.html?k=report&id=...
+        if not (ROOT / picture).exists():
+            picture = "assets/og/insights.jpg"
+    else:
+        path, title, desc = ROUTES[view]
+        picture = f"assets/og/{OG[view]}.jpg" if view in OG else "assets/og-image.jpg"  # drawn with scripts/og.html
     url = SITE + path
     robots = '<meta name="robots" content="noindex" />' if view in NOINDEX else ""
     if view == "home":  # its first picture, asked for before the browser finds it in the page
         robots += ('\n  <link rel="preload" as="image" href="assets/icade_architectural_trace.webp" '
                    'imagesrcset="assets/icade_architectural_trace.webp 960w, assets/icade_architectural_trace@2x.webp 1920w" '
                    'imagesizes="(max-width: 760px) 190vw, 80vw" type="image/webp" />')
-    picture = f"assets/og/{OG[view]}.jpg" if view in OG else "assets/og-image.jpg"  # drawn with scripts/og.html
+    if report:  # where the page is, for search engines
+        steps = [("Resources", "/resources/"), ("Analyst Insights", "/resources/analyst_insights/"), (report["title"], path)]
+        robots += '\n  <script type="application/ld+json">' + json.dumps({
+            "@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": content.curly(n), "item": SITE + p} for i, (n, p) in enumerate(steps)]},
+            ensure_ascii=False).replace("<", "\\u003c") + "</script>"
     if GSC_VERIFICATION:
         robots += f'\n  <meta name="google-site-verification" content="{esc(GSC_VERIFICATION)}" />'
     return (
@@ -147,11 +163,13 @@ def head_tags(view):
         f'  <meta property="og:image:width" content="1200" />\n'
         f'  <meta property="og:image:height" content="630" />\n'
         f'  <meta name="twitter:card" content="summary_large_image" />\n'
-        f'  <script>window.PEVC_TITLES={json.dumps({v: t for v, (_, t, _) in ROUTES.items()}, ensure_ascii=False)};</script>'
+        f'  <script>window.PEVC_TITLES={json.dumps(titles, ensure_ascii=False)};</script>'
     )
 
 
 HEAD_RE = re.compile(r"<!-- SEO:START -->.*?<!-- SEO:END -->", re.S)
+VIEWS_RE = re.compile(r"<!-- VIEWS:START -->.*<!-- VIEWS:END -->", re.S)
+GENERATED = "<!-- GENERATED from index.html by scripts/build.py. Do not edit: edit index.html and rebuild. -->\n"
 
 
 def build_routes(html):
@@ -167,13 +185,34 @@ def build_routes(html):
         # pre-activate the right view so there is no flash of the home page
         page = page.replace('id="view-home" class="view-container active"', 'id="view-home" class="view-container"', 1)
         page = page.replace(f'id="view-{view}" class="view-container', f'id="view-{view}" class="view-container active', 1)
-        page = page.replace("<!DOCTYPE html>\n", "<!DOCTYPE html>\n<!-- GENERATED from index.html by scripts/build.py. Do not edit: edit index.html and rebuild. -->\n", 1)
+        page = page.replace("<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + GENERATED, 1)
         write(ROOT / path.strip("/") / "index.html", page)
     urls = "".join(
-        f"  <url><loc>{SITE}{p}</loc></url>\n" for v, (p, *_ ) in ROUTES.items() if v not in NOINDEX)
+        f"  <url><loc>{SITE}{p}</loc></url>\n" for p in
+        [p for v, (p, *_ ) in ROUTES.items() if v not in NOINDEX] + build_reports(home))
     write(ROOT / "sitemap.xml",
           '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+
+
+def build_reports(home):
+    """One page per report of content/library.json. Returns their addresses."""
+    L = json.loads((ROOT / "content" / "library.json").read_text())
+    if len(VIEWS_RE.findall(home)) != 1:
+        sys.exit("index.html is missing the <!-- VIEWS:START --> ... <!-- VIEWS:END --> marks")
+    for r in L["reports"]:
+        page = HEAD_RE.sub(lambda _: "<!-- SEO:START -->\n  " + head_tags("report", r) + "\n  <!-- SEO:END -->", home)
+        page = VIEWS_RE.sub(lambda _: content.report_page(L, r), page)
+        page = page.replace("<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + GENERATED, 1)
+        write(ROOT / content.page_of(r).strip("/") / "index.html", page)
+    # a report that is no longer in the library loses its page
+    now = {r["id"] for r in L["reports"]}
+    for f in (ROOT / "resources" / "analyst_insights").glob("*/index.html"):
+        if f.parent.name not in now and GENERATED in f.read_text():
+            stale.append(str(f.relative_to(ROOT)) + " (removed)")
+            if not CHECK:
+                f.unlink()
+    return [content.page_of(r) for r in L["reports"]]
 
 
 def stamp(html):

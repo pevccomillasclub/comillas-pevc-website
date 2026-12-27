@@ -8,7 +8,22 @@
    "pages": 28,
    "year": "2026/27",
    "ar": 0.7,
-   "alt": "Leather handbag and wool scarf on a concrete ledge"
+   "alt": "Leather handbag and wool scarf on a concrete ledge",
+   "finding": "The discount comes from how the shares trade, not from the brand: only 22.8% of them float. Out of the market, a sponsor could close the weakest fifth of the own stores, move investment online and nearly double EBITDA in five years.",
+   "figures": [
+    ["0.77x", "EV/Sales, against an average of 1.1x for its European affordable-luxury peers", 16],
+    ["€10k", "worth of shares traded on an average day", 16],
+    ["€17.0m", "EBITDA before IFRS 16 that the plan reaches in 2030/31, from €8.6m today", 20]
+   ],
+   "inside": [
+    [3, "Adolfo Domínguez at a glance"],
+    [11, "Competitors: ADZ trails peers on online and productivity"],
+    [16, "Investment rationale: why take ADZ private?"],
+    [20, "Value creation plan: EBITDA nearly doubles over the hold"],
+    [21, "Footprint: closing the weakest stores"],
+    [23, "E-commerce reaches 25% of sales and lifts margins"]
+   ],
+   "terms": [["take-private", 19], ["enterprise-value", 5], ["ebitda-multiple", 10], ["comparables", 16], ["value-creation", 20]]
   },
   {
    "id": "lipton",
@@ -18,7 +33,22 @@
    "pages": 20,
    "year": "2026/27",
    "ar": 1.4,
-   "alt": "Tea poured into a white cup next to a Lipton tea bag"
+   "alt": "Tea poured into a white cup next to a Lipton tea bag",
+   "finding": "On paper the deal made sense, but the price assumed a smooth separation from Unilever and an improving business. Volumes fell, floating rates rose and, on the team's numbers, EBITDA stopped covering the interest. New money had to go in twice in under six months.",
+   "figures": [
+    ["14x", "EBITDA, the reported price CVC paid for a business whose core volumes were shrinking", 5],
+    ["0.89x", "interest cover in 2024, on the team's stress test: EBITDA no longer pays the interest", 15],
+    ["€250m", "of new money in under six months, to keep the company liquid", 17]
+   ],
+   "inside": [
+    [4, "Why Unilever sold and how the deal unfolded"],
+    [5, "Key transaction terms and entry valuation"],
+    [13, "Debt: capital structure at entry"],
+    [14, "The interest rate shock"],
+    [15, "Interest coverage stress test"],
+    [17, "The sponsor's rescue: emergency liquidity"]
+   ],
+   "terms": [["carve-out", 7], ["ebitda-multiple", 5], ["value-creation", 6], ["capital-structure", 13], ["leverage", 13]]
   },
   {
    "id": "microsoft-activision",
@@ -28,7 +58,22 @@
    "pages": 31,
    "year": "2026/27",
    "ar": 1.0,
-   "alt": "Microsoft sign on a glass office building"
+   "alt": "Microsoft sign on a glass office building",
+   "finding": "One regulator was enough to stall it: the FTC lost in court and the European Commission approved, but the UK's CMA forced a redesign of the deal. Closing took 21 months. Since then it has brought scale, not margin.",
+   "figures": [
+    ["$95", "a share, all in cash: 45.3% above the last price before the offer", 10],
+    ["20.4x", "EBITDA at signing, on 2021 figures", 11],
+    ["21", "months from the announcement to the close", 15]
+   ],
+   "inside": [
+    [10, "Deal terms and premium"],
+    [11, "Valuation multiples: signing vs. close"],
+    [12, "Deal structure and financing"],
+    [14, "Three regulators, three theories of harm"],
+    [15, "Timeline: from lawsuit to close"],
+    [25, "Financial performance since close"]
+   ],
+   "terms": [["enterprise-value", 11], ["ebitda-multiple", 11], ["dcf", 10], ["comparables", 10]]
   },
   {
    "id": "aligned",
@@ -38,7 +83,22 @@
    "pages": 32,
    "year": "2026/27",
    "ar": 1.66,
-   "alt": "Aerial view of a large data center campus"
+   "alt": "Aerial view of a large data center campus",
+   "finding": "At the multiples paid for CyrusOne and QTS, a $40bn price needs between $1.58bn and $1.78bn of EBITDA a year. The main risk is time: money goes in long before power arrives and customers pay.",
+   "figures": [
+    ["$40bn", "enterprise value at closing, in round numbers", 16],
+    ["6.4 GW", "of capacity at least, between operating and planned, across 51 campuses", 16],
+    ["$1.58bn", "of EBITDA a year, at least, to justify the price at past multiples", 23]
+   ],
+   "inside": [
+    [5, "Why now? AI demand meets constrained supply"],
+    [16, "Transaction overview"],
+    [22, "Four illustrative operating scenarios"],
+    [23, "What would justify a US$40bn enterprise value?"],
+    [24, "Capacity metrics and the development pipeline"],
+    [25, "How development creates operating value"]
+   ],
+   "terms": [["enterprise-value", 26], ["ebitda-multiple", 23], ["sensitivity", 22], ["take-private", 21]]
   },
   {
    "id": "nazca",
@@ -48,7 +108,22 @@
    "pages": 57,
    "year": "2026/27",
    "ar": 0.76,
-   "alt": "Iron balconies on a brick façade in Madrid"
+   "alt": "Iron balconies on a brick façade in Madrid",
+   "finding": "Good exits are not enough. The first two returned about 2.8 times the money, but write-downs and fees leave investors with 1.11 times what they paid in: about 2.9% a year, on the team's estimate.",
+   "figures": [
+    ["€299.4m", "of commitments, once the profit of the first exit was reinvested", 12],
+    ["8%", "a year for investors before the manager shares in any profit", 8],
+    ["1.11x", "value for investors after fees, against 1.32x for all the deals before them", 40]
+   ],
+   "inside": [
+    [6, "Fund structure and governance"],
+    [8, "Distribution waterfall"],
+    [12, "Fund size and reinvestment: from €275M to €299M"],
+    [13, "Management fee across the fund's life"],
+    [40, "Deal-level vs fund-level returns"],
+    [46, "Benchmark: Nazca IV vs peers"]
+   ],
+   "terms": [["limited-partner", 6], ["general-partner", 7], ["management-fee", 13], ["carried-interest", 7], ["hurdle-rate", 8], ["waterfall", 8], ["dpi", 41], ["tvpi", 41]]
   },
   {
    "id": "scope",
@@ -58,7 +133,22 @@
    "pages": 28,
    "year": "2026/27",
    "ar": 1.22,
-   "alt": "Black and white curves of a modern building"
+   "alt": "Black and white curves of a modern building",
+   "finding": "Access is solved, demand is not. A ticket 200 times smaller opens the same portfolio of first-lien loans, yet the tokenized feeder holds 0.13% of the fund's assets. Tokenization is the distribution channel here, not the strategy.",
+   "figures": [
+    ["$10k", "minimum ticket of the tokenized feeder, against $2m for the fund itself", 13],
+    ["0.13%", "of the fund's assets sit in the feeder", 13],
+    ["9.2%", "gross yield on the loans: base rate, spread and fees", 12]
+   ],
+   "inside": [
+    [9, "Parties: roles and subscription flow"],
+    [12, "Track record and performance"],
+    [13, "Feeder vs. master: the scale gap"],
+    [16, "Who is who in the SCOPE feeder"],
+    [17, "Legal architecture and benefits"],
+    [19, "Multi-chain infrastructure"]
+   ],
+   "terms": [["private-credit", 3], ["tokenization", 4], ["evergreen-fund", 22], ["general-partner", 8], ["limited-partner", 16], ["nav", 22]]
   },
   {
    "id": "alter-domus",
@@ -68,7 +158,22 @@
    "pages": 44,
    "year": "2025/26",
    "ar": 1.55,
-   "alt": "Luxembourg skyline above the old city walls"
+   "alt": "Luxembourg skyline above the old city walls",
+   "finding": "Scarcity has a price: 20 times EBITDA, when Intertrust and TMF had sold for 16.5 and 15. The team puts it down to recurring fees, clients who stay and a platform ready to keep buying smaller rivals, above all in the United States.",
+   "figures": [
+    ["$987m", "of revenue in 2024, 18% more than the year before", 17],
+    ["94%", "of that revenue, at least, is recurring", 17],
+    ["20x", "EBITDA, against 12x for the average financial services company", 30]
+   ],
+   "inside": [
+    [7, "Industry outlook: structural growth"],
+    [9, "The race for the tech platform"],
+    [10, "The consolidation imperative"],
+    [17, "Revenue quality and economics"],
+    [30, "Valuation multiples comparison"],
+    [32, "Value creation plan"]
+   ],
+   "terms": [["secondary-buyout", 34], ["ebitda-multiple", 30], ["value-creation", 32], ["spv", 16], ["unitranche", 42]]
   },
   {
    "id": "txu",
@@ -78,7 +183,22 @@
    "pages": 54,
    "year": "2025/26",
    "ar": 1.32,
-   "alt": "Coal power station with three chimneys beside a lake"
+   "alt": "Coal power station with three chimneys beside a lake",
+   "finding": "The sponsors expected gas prices, which set the price of power in Texas, to stay high. The shale boom and the 2008 recession proved them wrong, and with debt at 81% of the price there was no room to wait. The company filed for Chapter 11 in April 2014.",
+   "figures": [
+    ["$44.3bn", "enterprise value, with a 25% premium over the average share price", 36],
+    ["81%", "of the price paid with debt", 39],
+    ["$33bn", "of debt wiped out, at least, when the company was restructured", 45]
+   ],
+   "inside": [
+    [12, "Natural gas prices: impact on TXU's LBO"],
+    [36, "Price determination"],
+    [39, "Deal structure and financing"],
+    [40, "Value creation plan"],
+    [44, "Timeline: from the buyout to the bankruptcy"],
+    [46, "Causes of the underperformance: natural gas prices"]
+   ],
+   "terms": [["lbo", 39], ["take-private", 43], ["enterprise-value", 36], ["ebitda-multiple", 38], ["leverage", 37], ["chapter-11", 45]]
   },
   {
    "id": "idealista",
@@ -88,7 +208,22 @@
    "pages": 62,
    "year": "2025/26",
    "ar": 0.82,
-   "alt": "Metrópolis building and Gran Vía in Madrid at sunset"
+   "alt": "Metrópolis building and Gran Vía in Madrid at sunset",
+   "finding": "Each sponsor brought its own plan: Apax made the company more professional, EQT expanded it online and Cinven is consolidating. But the multiple rose with every sale, and the team's warning is that repeated buyouts leave less value for the next owner.",
+   "figures": [
+    ["€1.32bn", "enterprise value when EQT bought it in 2020", 35],
+    ["€2.9bn", "enterprise value four years later, when Cinven took control", 45],
+    ["31x", "EBITDA in that last sale, from 26x in the one before", 52]
+   ],
+   "inside": [
+    [18, "Competitive landscape: PropTech platforms"],
+    [37, "Valuation multiples comparison"],
+    [38, "Deal structure and financing, 2020"],
+    [47, "Deal structure and financing, 2024"],
+    [52, "Deal journey and sponsor returns"],
+    [56, "The SBO chain: a sponsor-to-sponsor case"]
+   ],
+   "terms": [["secondary-buyout", 56], ["ebitda-multiple", 37], ["value-creation", 48], ["moic", 52], ["irr", 52]]
   },
   {
    "id": "premier-padel",
@@ -98,7 +233,22 @@
    "pages": 17,
    "year": "2025/26",
    "ar": 1.66,
-   "alt": "Crowd around a padel court in a dark arena"
+   "alt": "Crowd around a padel court in a dark arena",
+   "finding": "Sport attracts private equity because its cash keeps coming in a recession and leagues have started to let investors in. Premier Padel, founded in 2021, lives above all on its sponsors, and the team sees plenty of room to grow in television rights.",
+   "figures": [
+    ["$23.6bn", "of sports teams changed hands in 2025 by the end of August, a record", 5],
+    ["€40m", "paid by Qatar Sports Investments for World Padel, to merge the two circuits", 10],
+    ["€280m", "the team's target valuation, from five multiples", 16]
+   ],
+   "inside": [
+    [4, "Why are private equity firms interested in sports?"],
+    [5, "Sports as an asset class"],
+    [10, "Investors and the private equity ecosystem in padel"],
+    [14, "Television, ticketing, merchandising and data"],
+    [15, "Multiples in previous and comparable transactions"],
+    [16, "Valuation by multiples"]
+   ],
+   "terms": [["private-equity", 4], ["comparables", 15], ["ebitda-multiple", 16]]
   },
   {
    "id": "spotify",
@@ -108,7 +258,23 @@
    "pages": 40,
    "year": "2025/26",
    "ar": 1.12,
-   "alt": "Spotify sign on glass with New York towers reflected"
+   "max": 560,
+   "alt": "Spotify sign on glass with New York towers reflected",
+   "finding": "Spotify went public without issuing a single share, and its founders kept more than 80% of the votes. A direct listing, the team concludes, works best when the shares already trade in a deep and active private market.",
+   "figures": [
+    ["$165.90", "first price on the NYSE, about 25% above the $132 reference price", 28],
+    ["$1bn", "of convertible debt in 2016, to raise money without publishing a valuation", 20],
+    ["71m", "paying subscribers at the end of 2017, from 8m in 2013", 18]
+   ],
+   "inside": [
+    [11, "Founding rounds and capital strategy"],
+    [16, "Growth stage journey, 2011 to 2015"],
+    [18, "Subscriber and engagement KPIs, 2013 to 2017"],
+    [20, "2016 convertible debt investment"],
+    [24, "Convertible debt terms and cost of delay"],
+    [28, "Trading performance and market dynamics"]
+   ],
+   "terms": [["convertible-note", 24], ["down-round", 20], ["cap-table", 33], ["moic", 35], ["direct-listing", 27], ["ipo", 27]]
   }
  ],
  "courses": {

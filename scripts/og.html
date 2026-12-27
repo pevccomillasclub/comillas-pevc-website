@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><!-- Source of the pictures shown when a page is shared (assets/og/*.jpg, 1200 by 630). Open /scripts/og.html?k=resources and capture it at that size. Not a page of the site. --><head><meta name="robots" content="noindex"><title>Sharing pictures</title><meta charset="utf-8"><base href="/">
+<!doctype html><html lang="en"><!-- Source of the pictures shown when a page is shared (assets/og/*.jpg, 1200 by 630). Open /scripts/og.html?k=resources (or ?k=report&id=lipton for the page of a report) and capture it at that size. Not a page of the site. --><head><meta name="robots" content="noindex"><title>Sharing pictures</title><meta charset="utf-8"><base href="/">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=block" rel="stylesheet">
 <style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:#fff;color:#1b1220;position:relative;font-family:'Plus Jakarta Sans'}
 .b{position:absolute;left:64px;top:50px;display:flex;align-items:center;gap:16px;font:700 27px/1 'Playfair Display';color:#380538;letter-spacing:-.01em;z-index:3}.b img{width:54px;height:54px;object-fit:contain}
@@ -8,6 +8,7 @@ h1{position:absolute;left:62px;top:142px;font:400 84px/1.05 'Playfair Display';l
 .r{position:absolute;left:64px;bottom:0;display:flex;gap:18px;height:250px}.r img{height:250px;width:auto;object-fit:cover}
 .d{position:absolute;right:64px;bottom:52px;width:470px;height:360px}.d img{position:absolute;left:0;bottom:0;width:470px;border:1px solid #e6dfe8;box-shadow:0 14px 34px -18px rgba(38,2,38,.45);transform-origin:0 100%}
 .q{position:absolute;right:64px;top:150px;width:520px;border-top:1px solid #1b1220}.q p{font:400 31px/1.25 'Playfair Display';padding:22px 0 22px}.q div{display:flex;gap:18px;align-items:baseline;font-size:20px;line-height:1.35;color:#54485a;border-top:1px solid #e6dfe8;padding:14px 0}.q b{font:400 25px/1 'Cormorant Garamond';width:20px;flex:none;color:#6c146c}
+.rep h1{top:auto;bottom:112px;width:612px;font-size:58px;line-height:1.1;font-variant-numeric:lining-nums;text-wrap:balance}.rep h1 em{display:block;text-wrap:balance}.nb{white-space:nowrap}.ph{position:absolute;right:0;top:0;width:510px;height:630px;object-fit:cover}.ph.whole{top:50px;height:auto}
 .inv{background:#260226 url('assets/marble-deep.webp') 50% 40%/cover;color:#fff}.inv .b,.inv h1 em{color:#fff}.inv .f{color:#e8dcec}
 </style></head><body><div class="b"><img src="assets/club-logo-192.png"><span>Comillas PE&amp;VC Club</span></div>
 <script>
@@ -27,5 +28,7 @@ if(k==='debt-simulator'){ const ev=[500,538.1,578.8,622.2,668.5,717.9],nd=[265,2
   ev.forEach((v,i)=>{const x=64+i*182,w=162;g+=`<rect x="${x}" y="${y0-v*s}" width="${w}" height="${nd[i]*s}" fill="#cbb8d2"/><rect x="${x}" y="${y0-(v-nd[i])*s}" width="${w}" height="${(v-nd[i])*s}" fill="#380538"/>`});
   add(`<h1 style="top:128px">Debt Structure<br><em>Simulator</em></h1><svg width="1200" height="630">${g}<path d="M64 ${y0+.5}H1136" stroke="#1b1220"/></svg>`); }
 if(k==='purple-institute') add(`<h1>Purple<br><em>Institute</em></h1><p class="f">Practice questions and glossary</p><div class="q"><p>What is carried interest?</p>${["The GP’s share of profits from fund investments","Interest earned on bonds held in a fund","The annual management fee the GP charges LPs on committed capital","The cost of borrowing to fund acquisitions"].map((t,i)=>`<div><b>${'ABCD'[i]}</b>${t}</div>`).join('')}</div>`);
+if(k==='report') fetch('content/library.json').then(r=>r.json()).then(L=>{ const r=L.reports.find(x=>x.id===new URLSearchParams(location.search).get('id')), t=s=>s.replace(/&/g,'&amp;').replace(/'/g,'’').replace(/\S+-\S+/g,'<span class="nb">$&</span>'), [a,b]=r.title.split(': ');
+  B.className='rep'; add(`<h1>${b?t(a)+': <em>'+t(b)+'.</em>':'<em>'+t(a)+'.</em>'}</h1><p class="f">Analyst Insights, ${r.year}</p><img class="ph${r.max?' whole':''}" src="assets/reports/${r.id}@2x.webp">`); });
 if(k==='portal'){ B.className='inv'; document.querySelector('.b img').src='assets/club-logo-white.webp'; add(`<h1>Deal Analyst<br><em>Portal</em></h1><p class="f">For the Club’s Deal Analysts</p>`); }
 </script></body></html>

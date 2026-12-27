@@ -1,4 +1,4 @@
-# Comillas PE&VC Club — Official Website
+# Comillas PE&VC Club: official website
 
 Official website and knowledge platform for the **Comillas Private Equity & Venture Capital Club** at Universidad Pontificia Comillas (ICAI · ICADE), Madrid. Live at https://comillaspevcclub.es (GitHub Pages, `main` branch, root folder).
 
@@ -6,7 +6,7 @@ Official website and knowledge platform for the **Comillas Private Equity & Vent
 
 ## Where things are
 
-One page (`index.html`) with client-side views: Home, Deal Analyst Program, Resources (two courses, Analyst Insights, Industry Reports, Specialized Reports), Analyst Portal, Contact, Legal and "not found".
+One page (`index.html`) with client-side views: Home, Deal Analyst Program, Resources (two courses, Analyst Insights, Industry Reports, Specialized Reports), Analyst Portal, Contact, Legal and "not found". Each deal report also has a light page of its own (`/resources/analyst_insights/<id>/`): the menu, the report and the footer, written by `report_page` in `scripts/content.py`.
 
 | To change | Edit |
 | --- | --- |
@@ -29,7 +29,7 @@ After **every** change, run:
 python3 scripts/build.py
 ```
 
-and commit the generated files together with the source. Pushing to `main` publishes in about a minute. The build checks that every file named in `content/` exists, fills the lists and counts, compiles the styles, writes one real page per view and `sitemap.xml`. It needs Python 3.9 or later and Node.
+and commit the generated files together with the source. Pushing to `main` publishes in about a minute. The build checks that every file named in `content/` exists, fills the lists and counts, compiles the styles, writes one real page per view, one per deal report and `sitemap.xml`. It needs Python 3.9 or later and Node.
 
 A GitHub Action (`.github/workflows/build-check.yml`) fails if something was pushed without rebuilding or if a test of the two tools fails. Run the tests yourself with:
 
@@ -48,7 +48,14 @@ node --test tools/*/test/*.test.js
 **Add a deal report.**
 1. PDF in `resources/Analyst Insights/`, with the Club's legal notice as its last page.
 2. Its photo in `assets/reports/`: `<id>.webp` (480 px high) and `<id>@2x.webp` (960 px high).
-3. One entry in `reports`: `id`, `title`, `desc`, `file`, `pages`, `year`, `ar` (width divided by height of the photo), `alt`. The list is shown in this order, newest first.
+3. One entry in `reports`: `id`, `title` (`Company: the idea`, the second half goes in italics on its page), `desc`, `file`, `pages`, `year`, `ar` (width divided by height of the photo), `alt`. The list is shown in this order, newest first. With this the report already has its page.
+4. To complete that page, add to the entry (all four are optional):
+   - `finding`: what the team concluded, two or three sentences.
+   - `figures`: three of `["14x", "what the figure is", page]`.
+   - `inside`: about six pages worth seeing, `[page, "title of the slide"]`.
+   - `terms`: `[id of content/lookup.json, page]`, the words a reader needs first.
+5. `python3 scripts/report_pictures.py` draws the pictures of those pages and says if a figure is not on the page it cites. Then `python3 scripts/build.py`.
+6. The picture shown when its link is shared: open `/scripts/og.html?k=report&id=<id>` at 1200 by 630, capture it and save it as `assets/og/report-<id>.jpg`. Without it, the general one of Analyst Insights is used.
 
 **Add a document to the library.** PDF in `resources/Industry Reports/` or `resources/Specialized External Reports/`, its first page as `assets/covers/<cover>.webp`, and one entry in `industry` or `specialized` (`size` is the width and height of that picture).
 

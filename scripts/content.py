@@ -3,8 +3,9 @@
 index.html holds <!-- GEN:name --> ... <!-- /GEN:name --> blocks; build.py replaces what is
 between the marks. To add a report: put the PDF in resources/, its photo in assets/reports/
 (<id>.webp, 480 px high, and <id>@2x.webp, 960 px high), add one entry to content/library.json
-and run python3 scripts/build.py. Counts update by themselves. To add an event, or to open or
-close the applications, edit content/club.json and run the same command.
+and run python3 scripts/build.py. Counts update by themselves, and the report gets a page of
+its own (see report_page below and README.md). To add an event, or to open or close the
+applications, edit content/club.json and run the same command.
 """
 import hashlib
 import html
@@ -38,14 +39,19 @@ def photo(r, alt=False, lazy=True):
             f'width="{w}" height="{h}" alt="{a}"{lz} decoding="async" draggable="false">')
 
 
+def page_of(r):
+    """The address of a report's own page."""
+    return f'/resources/analyst_insights/{r["id"]}/'
+
+
 def strip(L):
     out = []
     for r in L["reports"]:
-        u = url(r["file"])
+        u = page_of(r)
         out.append(
             f'<li class="rep" style="--ar:{r["ar"]}">'
-            f'<a class="rep-ph" href="{u}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false">{photo(r)}</a>'
-            f'<div class="rep-tx"><h3>{e(r["title"])}</h3><p class="rep-d">{e(r["desc"])}</p>'
+            f'<a class="rep-ph" data-photo="{r["id"]}" href="{u}" tabindex="-1" aria-hidden="true" draggable="false">{photo(r)}</a>'
+            f'<div class="rep-tx"><h3><a href="{u}" draggable="false">{e(r["title"])}</a></h3><p class="rep-d">{e(r["desc"])}</p>'
             f'<p class="rep-m">{e(r["year"])}, {r["pages"]} pages</p>{links(r["file"], r["title"])}</div></li>')
     return "\n".join(out)
 
@@ -57,10 +63,10 @@ def reports(L):
             year = r["year"]
             rows.append(f'<h2 class="list-y">Academic year {e(year)}</h2>')
         rows.append(
-            f'<article class="row" data-row="{i}"><div class="row-ph">{photo(r)}</div>'
-            f'<h3>{e(r["title"])}</h3><p class="row-d">{e(r["desc"])}</p>'
+            f'<article class="row" data-row="{i}"><a class="row-ph" data-photo="{r["id"]}" href="{page_of(r)}" tabindex="-1" aria-hidden="true">{photo(r)}</a>'
+            f'<h3><a href="{page_of(r)}">{e(r["title"])}</a></h3><p class="row-d">{e(r["desc"])}</p>'
             f'<div class="row-f"><p class="row-m">{r["pages"]} pages</p>{links(r["file"], r["title"])}</div></article>')
-        plates.append(f'<div class="plate{" on" if i == 0 else ""}" data-plate="{i}">{photo(r, alt=True)}</div>')
+        plates.append(f'<a class="plate{" on" if i == 0 else ""}" data-plate="{i}" data-photo="{r["id"]}" href="{page_of(r)}" tabindex="-1">{photo(r, alt=True)}</a>')
     return ('<div class="list" data-list><div class="list-rows">' + "\n".join(rows) +
             '</div><div class="list-side"><div class="plates" aria-hidden="true">' + "\n".join(plates) + "</div></div></div>")
 
@@ -96,14 +102,15 @@ def topics(L):
         if "example" in t:
             r = by[t["example"]]
             plate = photo(r, alt=True)
-            small = f'<div class="row-ph">{photo(r)}</div>'
-            more = f'For example, <a class="tlink" href="{url(r["file"])}" target="_blank" rel="noopener">{e(r["title"])}</a>'
+            small = f'<div class="row-ph" data-photo="{r["id"]}">{photo(r)}</div>'
+            more = f'For example, <a class="tlink" href="{page_of(r)}">{e(r["title"])}</a>'
         else:
             plate = (f'<div class="cover"><p>{e(bank[t["question"]]["question"])}</p><span>Purple Institute, question bank</span></div>')
             small = f'<div class="row-ph">{plate}</div>'
             more = 'Practice in the <a class="tlink" href="tools/purple-institute/" target="_blank" rel="noopener noreferrer">Purple Institute</a>'
         rows.append(f'<article class="row" data-row="{i}">{small}<h3>{e(t["title"])}</h3><p class="row-d">{e(t["desc"])}</p><p class="row-x">{more}</p></article>')
-        plates.append(f'<div class="plate{" on" if i == 0 else ""}" data-plate="{i}">{plate}</div>')
+        same = f' data-photo="{t["example"]}"' if "example" in t else ""
+        plates.append(f'<div class="plate{" on" if i == 0 else ""}" data-plate="{i}"{same}>{plate}</div>')
     return ('<div class="list" data-list><div class="list-rows">' + "\n".join(rows) +
             '</div><div class="list-side"><div class="plates" aria-hidden="true">' + "\n".join(plates) + "</div></div></div>")
 
@@ -112,9 +119,9 @@ def latest(L):
     """The three most recent reports, on the Home page."""
     out = []
     for r in L["reports"][:3]:
-        u = url(r["file"])
-        out.append(f'<li><a class="work-p" href="{u}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{photo(r)}</a>'
-                   f'<h3>{e(r["title"])}</h3>{links(r["file"], r["title"])}</li>')
+        u = page_of(r)
+        out.append(f'<li><a class="work-p" data-photo="{r["id"]}" href="{u}" tabindex="-1" aria-hidden="true">{photo(r)}</a>'
+                   f'<h3><a href="{u}">{e(r["title"])}</a></h3>{links(r["file"], r["title"])}</li>')
     return '<ul class="work-l">' + "\n".join(out) + "</ul>"
 
 
@@ -257,6 +264,63 @@ def term_card(D):
             f'<div class="term-t" id="term-t" aria-live="polite"><p id="term-d">{x(t["d"])}</p><ul id="term-p">{rows}</ul></div>')
 
 
+ARROWS = ('<span class="arrows"><button type="button" class="arrow" data-strip="-1" aria-label="Previous pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>'
+          '<button type="button" class="arrow" data-strip="1" aria-label="More pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></span>')
+
+
+def split_title(r):
+    """TXU: The $44bn Buyout That Went Bankrupt -> the second half in italics, on a line of its own. Take-Private never breaks at its hyphen."""
+    whole = lambda t: re.sub(r"[^\s]+-[^\s]+", r'<span class="nb">\g<0></span>', e(t))
+    a, _, b = r["title"].partition(": ")
+    return f"{whole(a)}: <em>{whole(b)}.</em>" if b else f"<em>{whole(a)}.</em>"
+
+
+def report_page(L, r):
+    """What the page of a report shows. "finding", "figures", "inside" and "terms" are optional: without them the page is shorter."""
+    u, t = url(r["file"]), e(r["title"])
+    at = lambda n: f'href="{u}#page={n}" target="_blank" rel="noopener"'
+    out = [
+        f'<div id="view-report" class="view-container active pg pg-b rp" data-path="{page_of(r)}">',
+        '<div class="wrap rp-h"><div class="rp-t">'
+        '<p class="back"><a class="tlink tl-back" href="/resources/analyst_insights/" data-view="analyst-insights">Analyst Insights</a></p>'
+        f'<h1>{split_title(r)}</h1><p class="lead">{e(r["desc"])}</p>'
+        f'<p class="rp-m">Academic year {e(r["year"])}, {r["pages"]} pages</p>'
+        f'<div class="rp-a"><a class="btn" href="{u}" target="_blank" rel="noopener">View the report</a>'
+        f'<a class="btn btn-line" href="{u}" download aria-label="Download {t} (PDF)">Download</a>'
+        '<button type="button" class="tlink" id="rp-share" hidden>Copy link</button></div></div>'
+        f'<div class="rp-ph" style="--ar:{r["ar"]}{";--top:%dpx" % r["max"] if r.get("max") else ""}"><img src="assets/reports/{r["id"]}@2x.webp" width="{round(960 * r["ar"])}" height="960" alt="{e(r["alt"])}" fetchpriority="high" decoding="async"></div></div>']
+    if r.get("finding"):
+        figs = "".join(f'<li><a {at(p)}><b>{e(n)}</b><span>{e(x)}</span><i>Page {p}</i></a></li>' for n, x, p in r.get("figures", []))
+        out.append('<section class="wrap rp-f" aria-labelledby="rp-f-h" data-rv>'
+                   f'<div><h2 class="h-sec" id="rp-f-h">What the team found</h2><p class="rp-find">{e(r["finding"])}</p></div>'
+                   + (f'<ul class="rp-fig">{figs}</ul>' if figs else "") + '</section>')
+    if r.get("inside"):
+        pages = "\n".join(
+            f'<li class="rep leaf"><a class="rep-ph" {at(p)} draggable="false" aria-label="{e(x)}: open page {p}">'
+            f'<img src="assets/pages/{r["id"]}-{p}.webp" srcset="assets/pages/{r["id"]}-{p}.webp 800w, assets/pages/{r["id"]}-{p}@2x.webp 1600w" '
+            f'sizes="(max-width: 760px) 86vw, min(66vw, 1000px)" width="1600" height="900" alt="" loading="lazy" decoding="async" draggable="false"></a>'
+            f'<p class="rep-tx leaf-c"><b>{e(x)}</b><span>Page {p}</span></p></li>' for p, x in r["inside"])
+        out.append('<section class="rp-in" aria-labelledby="rp-in-h">'
+                   f'<div class="wrap sec-head"><h2 class="h-sec" id="rp-in-h">Inside the report</h2>{ARROWS}</div>'
+                   f'<div class="strip" id="strip" role="region" aria-label="Pages of the report, scrolls sideways" tabindex="0"><ul>{pages}</ul></div>'
+                   '<div class="wrap"><div class="rail" id="strip-rail" aria-hidden="true"><i></i></div></div></section>')
+    if r.get("terms"):
+        D = {x["id"]: x for x in terms(L)["terms"]}
+        words = "".join(f'<details><summary>{html.escape(D[k]["n"])}</summary><p>{html.escape(D[k]["d"])} <a class="tlink" {at(p)}>In the report: page {p}</a></p></details>' for k, p in r["terms"])
+        out.append('<section class="wrap rp-w" aria-labelledby="rp-w-h">'
+                   '<div><h2 class="h-sec" id="rp-w-h">Terms to know first</h2>'
+                   f'<p class="rp-wm"><a class="tlink" href="/resources/#terms" data-view="resources" data-to="terms">Look up all {len(D)} terms</a></p></div>'
+                   f'<div class="rp-wl">{words}</div></section>')
+    all_ = L["reports"]
+    n = all_[(all_.index(r) + 1) % len(all_)]
+    out.append(f'<section class="rp-n" aria-label="Next report"><a class="rp-np" data-photo="{n["id"]}" href="{page_of(n)}" style="--ar:{n["ar"]}" tabindex="-1" aria-hidden="true">{photo(n)}</a>'
+               f'<div><p>Next report</p><h2><a href="{page_of(n)}">{e(n["title"])}</a></h2>'
+               f'<p><a class="tlink" href="/resources/analyst_insights/" data-view="analyst-insights">See all {len(all_)}</a></p></div></section>')
+    out.append('<div class="wrap"><p class="fine">Prepared by students from public sources, for academic purposes only. Nothing here is investment advice: see the '
+               '<a href="/legal/" data-view="legal">legal notice</a>.</p></div></div>')
+    return "\n".join(out)
+
+
 def blocks():
     L = json.loads((ROOT / "content" / "library.json").read_text())
     C = json.loads((ROOT / "content" / "club.json").read_text())
@@ -305,6 +369,15 @@ def check():
     L = json.loads((ROOT / "content" / "library.json").read_text())
     need = [r["file"] for r in L["reports"]]
     need += [f"assets/reports/{r['id']}{x}.webp" for r in L["reports"] for x in ("", "@2x")]
+    known = {t["id"] for t in terms(L)["terms"]}
+    for r in L["reports"]:
+        need += [f"assets/pages/{r['id']}-{p}{x}.webp" for p, _ in r.get("inside", []) for x in ("", "@2x")]   # scripts/report_pictures.py
+        for p in [f[2] for f in r.get("figures", [])] + [i[0] for i in r.get("inside", [])] + [t[1] for t in r.get("terms", [])]:
+            if not 1 <= p <= r["pages"]:
+                raise SystemExit(f"content/library.json, {r['id']}: there is no page {p}")
+        for t, _ in r.get("terms", []):
+            if t not in known:
+                raise SystemExit(f"content/library.json, {r['id']}: {t} is not a term of content/lookup.json")
     need += [f for c in L["courses"].values() for s in c for f in s["files"] + [f"assets/slides/{x}.webp" for x in s["slides"]]]
     need += [f"assets/slides/{t['i']}.webp" for t in terms(L)["terms"]]
     need += [x for g in L["industry"] + L["specialized"] for d in g["items"] for x in (d["file"], f"assets/covers/{d['cover']}.webp")]
