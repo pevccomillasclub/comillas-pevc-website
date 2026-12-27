@@ -73,7 +73,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Compiled Tailwind CSS (built by scripts/build.py from tailwind.config.js) -->
-  <link rel="stylesheet" href="assets/site.css?v=dbd089bbad" />
+  <link rel="stylesheet" href="assets/site.css?v=4ffadc7efa" />
 
 
   <style>
@@ -254,7 +254,7 @@
           <div class="da-caps">
             <p>This company makes €50m of EBITDA a year. The price is ten times that.</p>
             <p>Borrow part of it and plan five years: profits grow, the debt is paid down.</p>
-            <p>Would you invest? Defend your answer.</p>
+            <p id="da-q" aria-live="polite">Would you invest? Defend your answer.</p>
             <p>Four or five analysts and a mentor on every project.</p>
           </div>
         </div>
@@ -264,6 +264,7 @@
           <p><b>2.3x</b><span>money multiple</span></p>
           <p class="da-io">€253m in, fees included.<br>€576m out, five years later.</p>
         </div>
+        <div class="da-ask"><button type="button" class="btn">Invest</button><button type="button" class="btn btn-line">Pass</button></div>
         <p class="da-note">Illustrative deal. <a class="tlink" href="tools/debt-simulator/" target="_blank" rel="noopener noreferrer">Change its numbers</a></p>
         <p class="da-hint" aria-hidden="true"><span>Scroll</span></p>
       </div>
@@ -2322,6 +2323,7 @@
     // ---- Deal Analyst: the scene --------------------------------------------
     // A team turns into the price of a company, the price into five years of an LBO,
     // the LBO into the slide you defend, and the slide back into the team.
+    // On the slide the reader answers "Would you invest?" and the committee asks back.
     let handleDealAnalystScroll = () => {};
     (function() {
       const run = document.getElementById('da-pinned-wrapper');
@@ -2331,6 +2333,25 @@
       const price = stage.querySelector('.da-price'), res = stage.querySelector('.da-res'), note = stage.querySelector('.da-note'), hint = stage.querySelector('.da-hint');
       // Default case of the Debt Structure Simulator, in €m (tools/debt-simulator/test/site.test.js checks these figures against its engine)
       const DEAL = { ev: [500, 538.1, 578.8, 622.2, 668.5, 717.9], netDebt: [265, 248.1, 227.6, 203.2, 174.9, 142.2], irr: 17.9, moic: 2.3, equityIn: 253, equityOut: 576 };
+      // What the committee asks, worked out with the same engine and checked by the same test
+      const CASES = {
+        exit: { ev: [500, 538.1, 578.8, 622.2, 668.5, 574.3], netDebt: DEAL.netDebt, irr: 11.3, moic: 1.7, equityIn: 253, equityOut: 432 },
+        sales: { ev: [500, 512.5, 525, 537.5, 550, 562.5], netDebt: [265, 248.6, 230.5, 210.5, 188.4, 164.5], irr: 9.5, moic: 1.6, equityIn: 253, equityOut: 398 },
+        both: { ev: [500, 512.5, 525, 537.5, 550, 450], netDebt: [265, 248.6, 230.5, 210.5, 188.4, 164.5], irr: 2.4, moic: 1.1, equityIn: 253, equityOut: 285 },
+        nine: { ev: [450, 484.3, 520.9, 560, 601.7, 646.1], netDebt: DEAL.netDebt, irr: 20, moic: 2.5, equityIn: 202, equityOut: 504 },
+        eight: { ev: [400, 430.5, 463.1, 497.8, 534.8, 574.3], netDebt: DEAL.netDebt, irr: 23.4, moic: 2.9, equityIn: 151, equityOut: 432 }
+      };
+      const asks = t => 'The committee asks: <em>“' + t + '”</em>';
+      const TALK = {   // [button, next step]
+        start: { say: 'Would you invest? Defend your answer.', deal: DEAL, a: ['Invest', 'exit'], b: ['Pass', 'price'] },
+        exit: { say: asks('What if you can only sell at 8x?'), deal: CASES.exit, a: ['Still invest', 'sales'], b: ['Pass', 'price'] },
+        sales: { say: asks('And if sales never grow?'), deal: CASES.sales, a: ['Still invest', 'both'], b: ['Pass', 'price'] },
+        both: { say: asks('And if both happen?'), deal: CASES.both, a: ['Still invest', 'invested'], b: ['Pass', 'price'] },
+        invested: { say: 'You know the risks and still invest. Now defend it in writing.', deal: DEAL, a: ['How to apply', 'apply'], b: ['Start again', 'start'] },
+        price: { say: asks('At what price would you invest?'), deal: DEAL, a: ['Buy at 9x', 'nine'], b: ['Buy at 8x', 'eight'], even: true },
+        nine: { say: 'Buy and sell at 9x: 20.0% a year. Now convince the seller.', deal: CASES.nine, a: ['How to apply', 'apply'], b: ['Start again', 'start'] },
+        eight: { say: 'Buy and sell at 8x: 23.4% a year. Now convince the seller.', deal: CASES.eight, a: ['How to apply', 'apply'], b: ['Start again', 'start'] }
+      };
       const PURPLE = [56, 5, 56], PLUM = [108, 20, 108], LILAC = [206, 188, 214], INK = '#1b1220', INK3 = '#6f6376', LINE = '#c9bdcd';
       const mix = (a, b, k) => a + (b - a) * k;
       const rgb = (a, b, k) => 'rgb(' + a.map((v, i) => Math.round(mix(v, b[i], k))).join(',') + ')';
@@ -2339,6 +2360,28 @@
       crest.src = 'assets/club-logo-192.png';
       crest.onload = () => wake();
 
+      const quiz = document.getElementById('da-q'), ask = stage.querySelector('.da-ask'), [yes, no] = all('button', ask);
+      const [bIrr, bMoic] = all('b', res), io = res.querySelector('.da-io');
+      let shown = DEAL, was = DEAL, will = DEAL, since = 0, step = 'start';
+      function report() {
+        bIrr.textContent = shown.irr.toFixed(1) + '%';
+        bMoic.textContent = shown.moic.toFixed(1) + 'x';
+        io.innerHTML = '€' + Math.round(shown.equityIn) + 'm in, fees included.<br>€' + Math.round(shown.equityOut) + 'm out, five years later.';
+      }
+      function turn(id, quietly) {
+        const s = TALK[id];
+        step = id;
+        quiz.innerHTML = s.say + (quietly ? '' : '<span class="sr-only"> The plan returns ' + s.deal.irr.toFixed(1) + '% a year, ' + s.deal.moic.toFixed(1) + ' times the money.</span>');
+        yes.textContent = s.a[0]; no.textContent = s.b[0];
+        no.classList.toggle('btn-line', !s.even);
+        was = shown; will = s.deal; since = performance.now();
+        if (quietly) { shown = will; since = 0; report(); }
+        else { if (quiz.animate) quiz.animate({ opacity: [0, 1] }, { duration: 600, easing: 'ease' }); wake(); }
+      }
+      const reply = k => { const to = TALK[step][k][1]; to === 'apply' ? glideToElement(document.getElementById('da-application-section')) : turn(to); };
+      yes.addEventListener('click', () => reply('a'));
+      no.addEventListener('click', () => reply('b'));
+
       let live = false, W = 0, H = 0, G = null, now = 0, goal = 0, raf = 0, last = 0, born = 0, counted = 0, look = 0, lookGoal = 0;
 
       function measure() {
@@ -2346,17 +2389,26 @@
         if (!r.width) return false;
         live = getComputedStyle(stage).position === 'sticky';
         stage.classList.toggle('still', !live);
-        if (!live) [say, price, res, note, hint].forEach(el => el.removeAttribute('style'));
+        if (!live) [say, price, res, note, hint, ask].forEach(el => el.removeAttribute('style'));
         W = cv.clientWidth; H = cv.clientHeight;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
         c.setTransform(dpr, 0, 0, dpr, 0, 0);
         title.style.transform = 'none';
-        const nav = document.getElementById('navbar').offsetHeight, small = W < 760;
+        const nav = document.getElementById('navbar').offsetHeight, small = W < 760, low = !small && H < 680;   // low: the title makes room, as on a phone
         const pad = title.getBoundingClientRect().left - r.left;
         const tb = title.getBoundingClientRect(), size = parseFloat(getComputedStyle(title).fontSize);
-        const sayTop = nav + (small ? 28 : clamp(H * .105, 78, 104));
-        if (live) say.style.top = sayTop + 'px';
+        const sayTop = nav + (small ? 28 : low ? 24 : clamp(H * .105, 78, 104));
+        const words = say.firstElementChild;
+        words.style.fontSize = note.style.top = '';
+        if (live) {
+          say.style.top = sayTop + 'px';
+          if (low) {   // the link to the simulator shares the line with the big words
+            const fs = Math.min(parseFloat(getComputedStyle(words).fontSize), (W - 2 * pad - 290) / 13.8);
+            words.style.fontSize = fs.toFixed(1) + 'px';
+            note.style.top = (sayTop + fs * .86 - 18).toFixed(1) + 'px';
+          }
+        }
         const base = H - (small ? 84 : clamp(H * .085, 54, 84));
         const top = live ? sayTop + say.offsetHeight + (small ? 18 : 30) : nav + 200;
         const R = { x: pad, w: W - 2 * pad, top, base, h: base - top };
@@ -2366,22 +2418,39 @@
         // five years
         const cw = small ? R.w * .115 : Math.min(R.w * .088, 118), gap = (R.w - 6 * cw) / 5, sB = (R.h - 30) / 718;
         // the slide
-        const sh = Math.min(R.h, small ? R.w * 1.32 : R.w * .5), sw = small ? R.w : Math.min(R.w, sh * 1.9);
-        const S = { x: pad + (R.w - sw) / 2, y: base - sh, w: sw, h: sh };
-        const q = small ? 18 : clamp(sw * .045, 24, 46), chartW = small ? sw - 2 * q : sw * .5 - q;
+        const sh = Math.min(R.h, small ? R.w * 1.32 : R.w * .5), sw = small ? R.w : Math.min(R.w, Math.max(sh * 1.9, 720));
+        const S = { x: pad + (R.w - sw) / 2, y: base - sh - (small ? 0 : (R.h - sh) * .55), w: sw, h: sh };
+        const q = small ? 18 : clamp(Math.min(sw * .045, sh * .085), 18, 46), chartW = small ? sw - 2 * q : sw * .5 - q;
         const tight = small && sh < 400;
-        const chartH = small ? sh * (tight ? .36 : .4) : sh * .6, sBase = small ? S.y + sh * (tight ? .62 : .58) : S.y + sh - q - 22;
+        const chartH = small ? sh * (tight ? .36 : .4) : Math.min(sh * .6, sh - 2 * q - 68), sBase = small ? S.y + sh * (tight ? .62 : .58) : S.y + sh - q - 22;
         res.classList.toggle('tight', tight);
         // the team
         const step = small ? R.w / 6 : Math.min(R.w / 7.4, 128), bw = step * (small ? .6 : .52), hr = bw * .33;
         const teamW = step * 6 + step * .5, teamX = small ? pad + (R.w - step * 6) / 2 : W - pad - teamW + step * .1;
-        G = { small, pad, R, S, tw, tx, sA, cw, gap, sB, q, chartW, chartH, sBase, sC: chartH / 718, step, bw, hr, teamX,
+        G = { small, fade: small || low, pad, R, S, tw, tx, sA, cw, gap, sB, q, chartW, chartH, sBase, sC: chartH / 718, step, bw, hr, teamX,
           title: { y: tb.top - r.top, k: (small ? 17 : 26) / size, to: nav + (small ? 20 : clamp(H * .035, 24, 34)) } };
         // results sit on the right of the slide (below the chart on a phone)
         if (!live) return true;
         res.style.left = (small ? S.x + q : S.x + sw * .57) + 'px';
         res.style.top = (small ? sBase + (tight ? 25 : 34) : S.y + q + (sh * .1)) + 'px';
         res.style.width = (small ? sw - 2 * q : sw * .43 - q) + 'px';
+        // the answer: at the foot of the slide (under it on a phone, next to the thumb)
+        ask.style.left = small ? pad + 'px' : res.style.left;
+        ask.style.width = small ? R.w + 'px' : res.style.width;
+        ask.style.top = (small ? base + 15 : S.y + sh - q - 46) + 'px';
+        // on a low screen the figures shrink until everything fits
+        res.style.removeProperty('--n');
+        bIrr.textContent = '20.0%';   // the widest of them all
+        const most = parseFloat(getComputedStyle(bIrr).fontSize), rows = small ? 1.02 : 2.04;
+        const room = (small ? S.y + sh - 14 : S.y + sh - q - 62) - parseFloat(res.style.top), over = res.offsetHeight - room;
+        let n = most;
+        if (over > 0) {
+          n -= over / rows;
+          if (n < (small ? 32 : 42)) { res.classList.add('tight'); n = small ? n : room / rows; }
+        }
+        n = Math.min(n, most - Math.max(0, res.scrollWidth - res.clientWidth) / 1.95);
+        if (n < most) res.style.setProperty('--n', Math.max(small ? 30 : 38, n).toFixed(1) + 'px');
+        bIrr.textContent = shown.irr.toFixed(1) + '%';
         price.style.left = (small ? pad : tx + tw + 44) + 'px';
         price.style.top = (base - 500 * sA - (small ? 96 : 0)) + 'px';
         return true;
@@ -2419,17 +2488,21 @@
         const g = G, R = g.R, base = R.base;
         c.clearRect(0, 0, W, H);
         // the slide behind everything
-        const sheet = seg(t, 2.78, 3.12) * (1 - seg(t, 3.72, 3.95));
+        const sheet = seg(t, 2.78, 3.12) * (1 - seg(t, 4.32, 4.55));
         if (sheet > .01) {
           const s = g.S;
           c.save();
           c.globalAlpha = sheet;
+          c.fillStyle = '#fff';
+          c.save();   // the shadow only around the paper, or it would show through while it fades
+          c.beginPath(); c.rect(0, 0, W, H); c.rect(s.x, s.y, s.w, s.h); c.clip('evenodd');
           c.shadowColor = 'rgba(38,2,38,.28)'; c.shadowBlur = 44; c.shadowOffsetY = 22;
-          c.fillStyle = '#fff'; c.fillRect(s.x, s.y, s.w, s.h);
-          c.shadowColor = 'transparent';
+          c.fillRect(s.x, s.y, s.w, s.h);
+          c.restore();
+          c.fillRect(s.x, s.y, s.w, s.h);
           c.strokeStyle = LINE; c.lineWidth = 1; c.strokeRect(s.x + .5, s.y + .5, s.w - 1, s.h - 1);
           c.fillStyle = INK; c.textAlign = 'left';
-          c.font = '400 ' + (g.small ? 19 : clamp(s.w * .027, 18, 27)) + 'px "Playfair Display", serif';
+          c.font = '400 ' + (g.small ? Math.min(19, (s.w - 2 * g.q - 34) / 13) : clamp(s.w * .027, 18, 27)) + 'px "Playfair Display", serif';
           c.fillText('Investment recommendation', s.x + g.q, s.y + g.q + (g.small ? 10 : 12));
           const k = g.small ? 30 : clamp(s.w * .05, 34, 50);
           if (crest.complete && crest.naturalWidth) c.drawImage(crest, s.x + s.w - g.q - k + 6, s.y + g.q - k * .42, k, k);
@@ -2468,10 +2541,10 @@
           if (d > 0) block([g.tx, base - 500 * g.sA + gp, g.tw, Math.max(0, d - gp), 0], rgb(LILAC, LILAC, 0));
         } else {
           // 2. five years, 3. the slide, 4. people again
-          const kC = seg(t, 2.78, 3.2), teamK = i => seg(t, 3.74 + i * .035, 4.3 + i * .035);
+          const kC = seg(t, 2.78, 3.2), teamK = i => seg(t, 4.34 + i * .035, 4.9 + i * .035), kQ = seg(t, 2.86, 3.06);
           for (let i = 0; i < 6; i++) {
             const grow = i ? seg(t, 1.92 + i * .1, 2.34 + i * .1) : 1, k0 = seg(t, 1.8, 2.2);
-            const ev = DEAL.ev[i], nd = DEAL.netDebt[i];
+            const ev = mix(DEAL.ev[i], shown.ev[i], kQ), nd = mix(DEAL.netDebt[i], shown.netDebt[i], kQ);
             const xB = R.x + i * (g.cw + g.gap), hB = ev * g.sB * grow, dB = nd * g.sB * grow;
             let x = xB, w = g.cw, h = hB, d = dB, y0 = base;
             if (!i) { x = mix(g.tx, xB, k0); w = mix(g.tw, g.cw, k0); h = mix(500 * g.sA, hB, k0); d = mix(nd * g.sA, dB, k0); }
@@ -2481,13 +2554,15 @@
             const kD = teamK(i), p = person(i);
             block(between([x, y0 - h + d, w, h - d, 0], p.body, kD), rgb(PURPLE, i ? PURPLE : PLUM, kD), true);
             block(between([x, y0 - h, w, d, 0], p.head, kD), rgb(LILAC, LILAC, 0));
-            const la = grow * (i ? 1 : k0) * (1 - seg(t, 3.7, 3.86)), fs = g.small ? 12 : 15;
+            const lost = (DEAL.ev[i] - ev) * g.sC;   // the plan you defended, still there as a line
+            if (kC > .99 && lost > 5) { c.globalAlpha = sheet * clamp((lost - 5) / 14, 0, 1); c.fillStyle = '#a58fae'; c.fillRect(x, y0 - DEAL.ev[i] * g.sC, w, 1.5); c.globalAlpha = 1; }
+            const la = grow * (i ? 1 : k0) * (1 - seg(t, 4.3, 4.46)), fs = g.small ? 12 : 15;
             if (!g.small || !i || i === 5) word('€' + Math.round(ev) + 'm', x + w / 2, y0 - h - (g.small ? 8 : 11), { a: la * (kC > .02 && !g.small ? 1 - seg(t, 2.8, 2.95) + ((!i || i === 5) ? seg(t, 3.05, 3.2) : 0) : 1), s: fs, c: INK });
             word(i ? (i === 5 ? 'Sell' : g.small || kC > .5 ? String(i) : 'Year ' + i) : 'Buy', x + w / 2, y0 + (g.small ? 19 : 24), { a: la, s: g.small ? 12 : 14 });
           }
           if (sheet > .01) { c.globalAlpha = sheet; c.fillStyle = INK; c.fillRect(g.S.x + g.q, g.sBase, g.chartW - g.chartW / 6 * .32, 1); c.globalAlpha = 1; }
           // people get their names
-          const nm = seg(t, 4.3, 4.52), P = [0, 1, 5].map(i => { const b = person(i).body; return b[0] + b[2] / 2; });
+          const nm = seg(t, 4.9, 5.12), P = [0, 1, 5].map(i => { const b = person(i).body; return b[0] + b[2] / 2; });
           word('Mentor', P[0], base + (g.small ? 20 : 28), { a: nm, s: g.small ? 13 : 15 });
           word('Analysts', (P[1] + P[2]) / 2, base + (g.small ? 20 : 28), { a: nm, s: g.small ? 13 : 15 });
         }
@@ -2511,30 +2586,40 @@
         // words
         if (!live) return;
         const k = seg(t, 0, .5), T = g.title;
-        title.style.opacity = g.small ? 1 - seg(t, .1, .38) : 1;
+        title.style.opacity = g.fade ? 1 - seg(t, .1, .38) : 1;
         title.style.transform = 'translate3d(0,' + mix(0, T.to - T.y, k).toFixed(2) + 'px,0) scale(' + mix(1, T.k, k).toFixed(4) + ')';
-        const on = t < 1.42 ? 0 : t < 2.76 ? 1 : t < 3.74 ? 2 : 3;
+        const on = t < 1.42 ? 0 : t < 2.76 ? 1 : t < 4.34 ? 2 : 3;
         say.style.opacity = seg(t, .34, .6);
         verbs.forEach((v, i) => v.classList.toggle('on', i === on));
         caps.forEach((v, i) => v.classList.toggle('on', i === on));
         price.style.opacity = seg(t, .3, .55) * (1 - seg(t, 1.42, 1.56));
-        res.style.opacity = seg(t, 3.08, 3.3) * (1 - seg(t, 3.66, 3.8));
-        const nt = seg(t, 1.8, 2) * (1 - seg(t, 3.66, 3.8));
+        res.style.opacity = seg(t, 3.08, 3.3) * (1 - seg(t, 4.26, 4.4));
+        const at = seg(t, 3.12, 3.34) * (1 - seg(t, 4.24, 4.36));
+        ask.style.opacity = at; ask.style.visibility = at > .05 ? 'visible' : 'hidden';
+        const nt = seg(t, 1.8, 2) * (1 - (g.small ? seg(t, 2.78, 2.94) : seg(t, 4.26, 4.4)));
         note.style.opacity = nt; note.style.visibility = nt > .05 ? 'visible' : 'hidden';
         hint.style.opacity = 1 - seg(t, .02, .16);
       }
 
-      const END = 4.75;
+      const END = 5.35;
       function tick(ts) {
         raf = 0;
         if (!G && !measure()) return;
         const dt = Math.min(64, ts - last || 16);
         last = ts;
         now += (goal - now) * (1 - Math.exp(-dt / 120));
+        if (since) {
+          const k = clamp((ts - since) / 950, 0, 1), e = seg(k, 0, 1);
+          shown = k === 1 ? will : { ev: was.ev.map((v, i) => mix(v, will.ev[i], e)), netDebt: was.netDebt.map((v, i) => mix(v, will.netDebt[i], e)) };
+          if (k === 1) since = 0;
+          else for (const n of ['irr', 'moic', 'equityIn', 'equityOut']) shown[n] = mix(was[n], will[n], e);
+          report();
+        }
+        if (step !== 'start' && (now < 2.6 || now > 5.05)) turn('start', true);   // gone from the slide: next time the question is open again
         look += (lookGoal - look) * (1 - Math.exp(-dt / 160));
         const intro = born ? (ts - born) / 1000 : 0, opening = born && intro < 1.4;
         draw(now, opening ? intro : 0);
-        if (Math.abs(goal - now) > .0006 || opening || Math.abs(lookGoal - look) > .002) raf = requestAnimationFrame(tick);
+        if (Math.abs(goal - now) > .0006 || opening || since || Math.abs(lookGoal - look) > .002) raf = requestAnimationFrame(tick);
         else { now = goal; last = 0; }
       }
       const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
@@ -2550,7 +2635,7 @@
       window.addEventListener('scroll', () => place(false), { passive: true });
       new ResizeObserver(() => { if (stage.offsetParent && (cv.clientWidth !== W || cv.clientHeight !== H) && measure()) place(true); }).observe(stage);
       if (document.fonts) document.fonts.ready.then(() => { if (measure()) wake(); });
-      stage.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { lookGoal = e.clientX / W; if (now < .3 || now > 4.2) wake(); } });
+      stage.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { lookGoal = e.clientX / W; if (now < .3 || now > 4.8) wake(); } });
       look = lookGoal = .3;
     })();
 
