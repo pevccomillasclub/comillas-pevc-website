@@ -14,7 +14,12 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
-e = lambda s: html.escape(str(s).replace("'", "’"), quote=True)  # also turns straight apostrophes into real ones
+def curly(s):
+    """Straight apostrophes and quotation marks as a printer would set them: don’t, ‘DPI’."""
+    return re.sub(r"(^|[\s(\[\"“])'(?=\w)", r"\1‘", str(s)).replace("'", "’")
+
+
+e = lambda s: html.escape(curly(s), quote=True)
 url = lambda f: quote(f, safe="/(),'!")
 
 
@@ -179,8 +184,8 @@ def quiz(L):
     for i in L["quiz"]:
         q = bank[i]
         o = sorted(q["options"], key=lambda s: hashlib.sha256(f"{i}{s}".encode()).hexdigest())
-        out.append({"q": q["question"], "o": o, "a": o.index(q["answer"]), "x": q["explanation"]})
-    return json.dumps(out, ensure_ascii=False).replace("<", "\\u003c").replace("'", "’")
+        out.append({"q": curly(q["question"]), "o": [curly(x) for x in o], "a": o.index(q["answer"]), "x": curly(q["explanation"])})
+    return json.dumps(out, ensure_ascii=False).replace("<", "\\u003c")
 
 
 def blocks():

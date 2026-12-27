@@ -66,6 +66,9 @@ ROUTES = {
               "Independence, educational use, financial disclaimer and privacy notice of the Comillas PE&VC Club website."),
 }
 NOINDEX = {"analyst-portal"}
+# picture shown when the page is shared; the others use the one of the home page
+OG = {"deal-analyst": "deal-analyst", "resources": "resources", "pm101": "pm101", "vc201": "vc201",
+      "analyst-insights": "insights", "analyst-portal": "portal"}
 
 stale = []
 
@@ -127,6 +130,7 @@ def head_tags(view):
         robots += ('\n  <link rel="preload" as="image" href="assets/icade_architectural_trace.webp" '
                    'imagesrcset="assets/icade_architectural_trace.webp 960w, assets/icade_architectural_trace@2x.webp 1920w" '
                    'imagesizes="(max-width: 760px) 190vw, 80vw" type="image/webp" />')
+    picture = f"assets/og/{OG[view]}.jpg" if view in OG else "assets/og-image.jpg"  # drawn with scripts/og.html
     if GSC_VERIFICATION:
         robots += f'\n  <meta name="google-site-verification" content="{esc(GSC_VERIFICATION)}" />'
     return (
@@ -139,7 +143,7 @@ def head_tags(view):
         f'  <meta property="og:title" content="{esc(title)}" />\n'
         f'  <meta property="og:description" content="{esc(desc)}" />\n'
         f'  <meta property="og:url" content="{url}" />\n'
-        f'  <meta property="og:image" content="{SITE}/assets/og-image.jpg" />\n'
+        f'  <meta property="og:image" content="{SITE}/{picture}" />\n'
         f'  <meta property="og:image:width" content="1200" />\n'
         f'  <meta property="og:image:height" content="630" />\n'
         f'  <meta name="twitter:card" content="summary_large_image" />\n'

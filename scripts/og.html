@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><!-- Source of the pictures shown when a page is shared (assets/og/*.jpg, 1200 by 630). Open /scripts/og.html?k=resources and capture it at that size. Not a page of the site. --><head><meta name="robots" content="noindex"><title>Sharing pictures</title><meta charset="utf-8"><base href="/">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=block" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:#fff;color:#1b1220;position:relative;font-family:'Plus Jakarta Sans'}
+.b{position:absolute;left:64px;top:50px;display:flex;align-items:center;gap:16px;font:700 27px/1 'Playfair Display';color:#380538;letter-spacing:-.01em;z-index:3}.b img{width:54px;height:54px;object-fit:contain}
+h1{position:absolute;left:62px;top:142px;font:400 84px/1.05 'Playfair Display';letter-spacing:-.028em;z-index:3}h1 em{font-weight:500;color:#6c146c}
+.f{position:absolute;left:64px;bottom:44px;font-size:22px;font-weight:500;color:#54485a;z-index:3}
+.p{position:absolute;right:-182px;bottom:-146px;width:960px;-webkit-mask:linear-gradient(200deg,#000 52%,transparent 74%);mask:linear-gradient(200deg,#000 52%,transparent 74%)}svg{position:absolute;left:0;top:0}
+.r{position:absolute;left:64px;bottom:0;display:flex;gap:18px;height:250px}.r img{height:250px;width:auto;object-fit:cover}
+.d{position:absolute;right:64px;bottom:52px;width:470px;height:360px}.d img{position:absolute;left:0;bottom:0;width:470px;border:1px solid #e6dfe8;box-shadow:0 14px 34px -18px rgba(38,2,38,.45);transform-origin:0 100%}
+.q{position:absolute;right:64px;top:150px;width:520px;border-top:1px solid #1b1220}.q p{font:400 31px/1.25 'Playfair Display';padding:22px 0 22px}.q div{display:flex;gap:18px;align-items:baseline;font-size:20px;line-height:1.35;color:#54485a;border-top:1px solid #e6dfe8;padding:14px 0}.q b{font:400 25px/1 'Cormorant Garamond';width:20px;flex:none;color:#6c146c}
+.inv{background:#260226 url('assets/marble-deep.webp') 50% 40%/cover;color:#fff}.inv .b,.inv h1 em{color:#fff}.inv .f{color:#e8dcec}
+</style></head><body><div class="b"><img src="assets/club-logo-192.png"><span>Comillas PE&amp;VC Club</span></div>
+<script>
+const k=new URLSearchParams(location.search).get('k'), B=document.body, add=h=>B.insertAdjacentHTML('beforeend',h);
+if(k==='home') add(`<h1>Bridging top<br>academic talent<br>with <em>Private Markets.</em></h1><img class="p" src="assets/icade_architectural_trace@2x.webp"><p class="f">Universidad Pontificia Comillas</p>`);
+if(k==='deal-analyst'){ const ev=[500,538.1,578.8,622.2,668.5,717.9],nd=[265,248.1,227.6,203.2,174.9,142.2],y0=566,s=.355; let g='';
+  const fig=(x,h,w,c)=>`<path d="M${x-w/2} ${y0}V${y0-h+w/2}a${w/2} ${w/2} 0 0 1 ${w} 0V${y0}z" fill="${c}"/><circle cx="${x}" cy="${y0-h-w*.52}" r="${w*.36}" fill="#cbb8d2"/>`;
+  g+=fig(112,166,54,'#6c146c'); [[232,142],[318,168],[404,132],[490,160],[576,148]].forEach(([x,h])=>g+=fig(x,h,54,'#380538'));
+  ev.forEach((v,i)=>{const x=690+i*78,w=58;g+=`<rect x="${x}" y="${y0-v*s}" width="${w}" height="${nd[i]*s}" fill="#cbb8d2"/><rect x="${x}" y="${y0-(v-nd[i])*s}" width="${w}" height="${(v-nd[i])*s}" fill="#380538"/>`});
+  add(`<h1>Deal Analyst Program:<br><em>Hands-on</em> Dealmaking.</h1><svg width="1200" height="630">${g}<path d="M64 ${y0+.5}H1136" stroke="#1b1220"/></svg>`); }
+if(k==='resources') add(`<h1>Resources &amp;<br><em>Curriculum.</em></h1><div class="r">${['adolfo-dominguez','lipton','microsoft-activision','aligned','txu','spotify'].map(i=>`<img src="assets/reports/${i}@2x.webp">`).join('')}</div>`);
+const deck=(l)=>`<div class="d">${l.map((n,i)=>{const j=l.length-1-i;return `<img src="assets/slides/${n}.webp" style="transform:translate(${j*46-90}px,${j*-52}px) scale(${1-j*.05})">`}).join('')}</div>`;
+if(k==='pm101') add(`<h1>Private<br>Markets <em>101.</em></h1><p class="f">Ten sessions</p>`+deck(['pm101-03-4','pm101-04-7','pm101-21-8','pm101-intro-1']));
+if(k==='vc201') add(`<h1 style="font-size:76px">Venture<br>Capital 201:<br><em>The Deal Room.</em></h1><p class="f">Seven sessions</p>`+deck(['vc201-07-10','vc201-04-7','vc201-05-10','vc201-intro-1']));
+if(k==='insights') add(`<h1>Analyst Insights<br>&amp; <em>Deal Briefs.</em></h1><div class="r">${['spotify','txu','nazca','idealista','premier-padel','alter-domus'].map(i=>`<img src="assets/reports/${i}@2x.webp">`).join('')}</div>`);
+if(k==='debt-simulator'){ const ev=[500,538.1,578.8,622.2,668.5,717.9],nd=[265,248.1,227.6,203.2,174.9,142.2],y0=566,s=.36; let g='';
+  ev.forEach((v,i)=>{const x=64+i*182,w=162;g+=`<rect x="${x}" y="${y0-v*s}" width="${w}" height="${nd[i]*s}" fill="#cbb8d2"/><rect x="${x}" y="${y0-(v-nd[i])*s}" width="${w}" height="${(v-nd[i])*s}" fill="#380538"/>`});
+  add(`<h1 style="top:128px">Debt Structure<br><em>Simulator</em></h1><svg width="1200" height="630">${g}<path d="M64 ${y0+.5}H1136" stroke="#1b1220"/></svg>`); }
+if(k==='purple-institute') add(`<h1>Purple<br><em>Institute</em></h1><p class="f">Practice questions and glossary</p><div class="q"><p>What is carried interest?</p>${["The GP’s share of profits from fund investments","Interest earned on bonds held in a fund","The annual management fee the GP charges LPs on committed capital","The cost of borrowing to fund acquisitions"].map((t,i)=>`<div><b>${'ABCD'[i]}</b>${t}</div>`).join('')}</div>`);
+if(k==='portal'){ B.className='inv'; document.querySelector('.b img').src='assets/club-logo-white.webp'; add(`<h1>Deal Analyst<br><em>Portal</em></h1><p class="f">For the Club’s Deal Analysts</p>`); }
+</script></body></html>
