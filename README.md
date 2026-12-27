@@ -4,40 +4,74 @@ Official website and knowledge platform for the **Comillas Private Equity & Vent
 
 ---
 
-## Architecture & Views
+## Where things are
 
-One page (`index.html`) with client-side views: Home, Deal Analyst Program, Resources (Private Markets 101, Analyst Insights, Industry Reports, Specialized Reports, tools), Analyst Portal, Contact, Legal.
+One page (`index.html`) with client-side views: Home, Deal Analyst Program, Resources (two courses, Analyst Insights, Industry Reports, Specialized Reports), Analyst Portal, Contact, Legal and "not found".
 
-- `index.html`: **the only file you edit** for site content.
-- `scripts/build.py`: generates everything else (see below).
-- `tools/purple-institute/`: standalone build of Purple Institute.
-- `tools/debt-simulator/`: Debt Structure Simulator. Plain ES modules, no build step: edit `js/*.js` and `css/app.css` directly and bump the `?v=` query in `index.html` and the imports in `js/app.js`. The model lives in `js/engine.js`; run its tests with `node --test tools/debt-simulator/test/*.test.js`.
-- `resources/**.pdf`: course and report files.
-- `supabase/`: database security policies for the Analyst Portal.
+| To change | Edit |
+| --- | --- |
+| Texts, layout and behavior of any page | `index.html` (**the only page source**) |
+| Styles | `scripts/tailwind.in.css` |
+| Deal reports, course sessions, library documents | `content/library.json` |
+| Events and the applications notice | `content/club.json` |
+| "Look it up" (terms explained) | `content/lookup.json` |
+| Questions and glossary of the Purple Institute | `tools/purple-institute/data/*.json` |
+| Debt Structure Simulator | `tools/debt-simulator/` |
+| Titles, descriptions and addresses of the pages | `ROUTES` in `scripts/build.py` |
+
+Everything between `<!-- GEN:name -->` and `<!-- /GEN:name -->` in `index.html`, and every other `index.html` outside `tools/`, is generated: do not edit it by hand.
 
 ## Editing workflow (important)
 
-After **every** change to `index.html`, run:
+After **every** change, run:
 
 ```bash
 python3 scripts/build.py
 ```
 
-and commit the generated files together with `index.html`. The build:
+and commit the generated files together with the source. Pushing to `main` publishes in about a minute. The build checks that every file named in `content/` exists, fills the lists and counts, compiles the styles, writes one real page per view and `sitemap.xml`. It needs Python 3.9 or later and Node.
 
-1. compiles Tailwind into `assets/site.css` (config in `tailwind.config.js`; needs Node/npx),
-2. writes `assets/icons.js` with only the Lucide icons used,
-3. generates one real page per view (`deal-analyst/index.html`, `contact/index.html`, ...) with its own title, description and social preview, so every URL answers HTTP 200 and is indexable,
-4. writes `sitemap.xml`.
+A GitHub Action (`.github/workflows/build-check.yml`) fails if something was pushed without rebuilding or if a test of the two tools fails. Run the tests yourself with:
 
-New icon: add `<i data-lucide="name">` and rebuild. New Tailwind class: just rebuild.
-A GitHub Action (`.github/workflows/build-check.yml`) fails if someone pushes `index.html` without rebuilding.
+```bash
+node --test tools/*/test/*.test.js
+```
 
-`404.html` still redirects old/alias URLs (`/apply`, `/contacto`, ...) into the router.
+`404.html` sends old addresses (`/apply`, `/contacto`, ...) to their page and any other to the "not found" view.
+
+## How to
+
+**Open the applications.** In `content/club.json`, `intake`: set `"open": true`, put the form's address in `form` and one sentence with the deadline in `note`. To close them again: `"open": false`, the next window in `next` and the one just closed in `last`. Home and Deal Analyst Program change together.
+
+**Add an event.** One line in `events`: `date` (YYYY-MM-DD), `who` (the firm), `what` (one sentence). Role and firm only, no personal names.
+
+**Add a deal report.**
+1. PDF in `resources/Analyst Insights/`, with the Club's legal notice as its last page.
+2. Its photo in `assets/reports/`: `<id>.webp` (480 px high) and `<id>@2x.webp` (960 px high).
+3. One entry in `reports`: `id`, `title`, `desc`, `file`, `pages`, `year`, `ar` (width divided by height of the photo), `alt`. The list is shown in this order, newest first.
+
+**Add a document to the library.** PDF in `resources/Industry Reports/` or `resources/Specialized External Reports/`, its first page as `assets/covers/<cover>.webp`, and one entry in `industry` or `specialized` (`size` is the width and height of that picture).
+
+**Add a course session.** One entry in `courses`: `n`, `title`, `desc`, `files` (the PDF first, then a workbook if there is one), `pages`, and `slides`, three pictures in `assets/slides/`.
+
+**Add a term to "Look it up".** One entry in `content/lookup.json`:
+- `glossary`: the id of its definition in the Purple Institute, or `text` if it has none there.
+- `slide`: the document and page that explain it best, such as `["pm101 2.6", 9]`, `["txu", 12]` or `["VC Term Sheet Guide.pdf", 3]`. Its picture, 1120 px wide, goes in `assets/slides/` (the build says the exact name if it is missing).
+- `also`: other places to read about it, in the same form.
+
+**Change a question or a definition.** Edit `tools/purple-institute/data/`, run the tests and raise the `?v=` of that file in `tools/purple-institute/js/app.js`. Same rule for the other files of both tools: raise the `?v=` where they are loaded.
+
+**Change the picture shown when a page is shared.** Open `/scripts/og.html?k=resources` (or another page) at 1200 by 630, capture it and save it in `assets/og/`. Home uses `assets/og-image.jpg`.
+
+## Opening scene of the Deal Analyst Program
+
+Its figures are the default case of the simulator (`const DEAL` in `index.html`), and the committee's questions are variations of it (`const CASES`). `tools/debt-simulator/test/site.test.js` recalculates all of them with the simulator's engine: if the engine or a figure changes, the test says which one is wrong.
 
 ## Analyst Portal
 
 - Current (temporary, until Comillas SSO with the STIC in Jan 2027): Analysts and Board enter with access codes, checked against SHA-256 hashes in `index.html` (`ANALYST_CODE_HASHES`, `BOARD_CODE_HASHES`). Soft gate only: Board edits use the public key, so the database does not enforce who writes. Do not run `supabase/001_lock_deal_sprints.sql` until SSO is live. Rotate a code: `printf %s 'NEWCODE' | shasum -a 256`.
+- The sprints live only in the database. If it cannot be reached, the page says so; there are no sample sprints in the code.
+- A shortlist is kept in the analyst's own browser. Choices are sent with the official form.
 - Comillas SSO (in progress): "Sign in with your Comillas account" via Supabase Auth's Azure provider, restricted to the Comillas tenant. Built but off (`COMILLAS_SSO_ENABLED = false`); preview at `/analyst-portal/?sso=1`. Setup steps: `supabase/COMILLAS_SSO_SETUP.md`.
 - With SSO on: Board = Comillas account listed in `board_members`, enforced by the database. Only emails in the `board_members` table can create, edit or delete sprints. This is enforced by the database (`supabase/001_lock_deal_sprints.sql`), not by the page.
 
