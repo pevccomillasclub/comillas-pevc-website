@@ -20,6 +20,9 @@
   --radius: 14px;
 }
 * { box-sizing: border-box; }
+::selection { color: #fff; background: rgba(108, 20, 108, .996); } /* .996: browsers mix a solid color with white */
+img::selection { background: rgba(108, 20, 108, .3); }
+svg, canvas { -webkit-user-select: none; user-select: none; } /* Safari paints the whole drawing otherwise */
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--surface); font-size: 14.5px; line-height: 1.55; }
 button, input, select { font: inherit; color: inherit; }

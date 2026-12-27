@@ -114,7 +114,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Compiled Tailwind CSS (built by scripts/build.py from tailwind.config.js) -->
-  <link rel="stylesheet" href="assets/site.css?v=6562567238" />
+  <link rel="stylesheet" href="assets/site.css?v=81a2c53438" />
 
 
   <style>
@@ -146,7 +146,7 @@
     }
   </style>
 </head>
-<body class="bg-white text-slate-900 selection:bg-club-purple selection:text-white">
+<body class="bg-white text-slate-900">
 
   <button type="button" class="skip" id="skip">Skip to the content</button>
 
@@ -186,48 +186,51 @@
   <div id="view-home" class="view-container">
   <div class="home">
 
+    <!-- [data-stop] marks where the page rests: one small push goes to the next (see "Home: one screen at a time" in the script) -->
     <!-- 1. HERO: the ICADE building draws itself; the pointer shows the real one -->
-    <section class="hero" id="hero">
+    <section class="hero" id="hero" data-stop>
       <div class="hero-p" aria-hidden="true">
         <img class="tr" src="assets/icade_architectural_trace.webp" srcset="assets/icade_architectural_trace.webp 960w, assets/icade_architectural_trace@2x.webp 1920w" sizes="(max-width: 760px) 190vw, 80vw" width="960" height="540" fetchpriority="high" alt="">
-        <img class="ph" data-src="assets/icade_building.webp" width="960" height="540" alt="">
+        <div class="lens"><img data-src="assets/icade_cutout.webp" width="1600" height="900" alt=""></div>
       </div>
       <h1>Bridging top <br>academic talent <br>with <em>Private Markets.</em></h1>
       <p class="hero-f"><span>Comillas Private Equity &amp; Venture Capital Club</span></p>
     </section>
 
-    <!-- 2. WHAT WE DO: forty-eight people rearrange themselves for each activity (see "The crowd" in the script) -->
-    <section class="does" id="does" aria-labelledby="does-h">
-      <h2 id="does-h" class="wrap h-lead">Dedicated to helping university students <em>explore, learn, and build</em> careers in private markets.</h2>
-      <div class="wrap does-b">
-        <div class="crowd"><canvas id="does-c" aria-hidden="true"></canvas></div>
-        <ul class="does-l">
-          <li class="on" data-scene="talk">
-            <h3>Industry Events &amp; Office Visits</h3>
-            <p>Direct access and keynote discussions with senior investment leaders from top PE and VC firms, combined with closed-door corporate headquarters sessions.</p>
-            <a class="tlink" href="/#events" data-jump="events">See our events</a>
-          </li>
-          <li data-scene="teams">
-            <h3>Hands-on Deal Experience</h3>
-            <p>The Deal Analyst Program: small cohorts conducting end-to-end buyout and venture transaction analysis, financial modeling, and investment committee defense.</p>
-            <a class="tlink" href="/deal-analyst/" data-view="deal-analyst">Deal Analyst Program</a>
-          </li>
-          <li data-scene="steps">
-            <h3>Public Financial Education</h3>
-            <p>Open courses including <em>Private Markets 101</em> (10 sessions, 180+ slides) and <em>VC 201: The Deal Room</em>, technical study guides, and free learning resources.</p>
-            <a class="tlink" href="/resources/" data-view="resources">Courses and resources</a>
-          </li>
-          <li data-scene="network">
-            <h3>Networking &amp; Career Access</h3>
-            <p>Connecting ambitious students across engineering and business with motivated peers, alumni in high finance, and recruitment pipelines via partner platforms.</p>
-            <a class="tlink" href="/contact/" data-view="contact">Contact us</a>
-          </li>
-        </ul>
-      </div>
-    </section>
+    <!-- 2. WHAT WE DO: forty-eight people rearrange themselves for each activity (see "The crowd" in the script). On a phone, one activity per screen -->
+    <div class="does-run"><i data-stop></i><i data-stop></i><i data-stop></i><i data-stop></i>
+      <section class="does" id="does" aria-labelledby="does-h">
+        <h2 id="does-h" class="wrap h-lead">Dedicated to helping university students <em>explore, learn, and build</em> careers in private markets.</h2>
+        <div class="wrap does-b">
+          <div class="crowd"><canvas id="does-c" aria-hidden="true"></canvas></div>
+          <ul class="does-l">
+            <li class="on" data-scene="talk">
+              <h3>Industry Events &amp; Office Visits</h3>
+              <p>Direct access and keynote discussions with senior investment leaders from top PE and VC firms, combined with closed-door corporate headquarters sessions.</p>
+              <a class="tlink" href="/#events" data-jump="events">See our events</a>
+            </li>
+            <li data-scene="teams">
+              <h3>Hands-on Deal Experience</h3>
+              <p>The Deal Analyst Program: small cohorts conducting end-to-end buyout and venture transaction analysis, financial modeling, and investment committee defense.</p>
+              <a class="tlink" href="/deal-analyst/" data-view="deal-analyst">Deal Analyst Program</a>
+            </li>
+            <li data-scene="steps">
+              <h3>Public Financial Education</h3>
+              <p>Open courses including <em>Private Markets 101</em> (10 sessions, 180+ slides) and <em>VC 201: The Deal Room</em>, technical study guides, and free learning resources.</p>
+              <a class="tlink" href="/resources/" data-view="resources">Courses and resources</a>
+            </li>
+            <li data-scene="network">
+              <h3>Networking &amp; Career Access</h3>
+              <p>Connecting ambitious students across engineering and business with motivated peers, alumni in high finance, and recruitment pipelines via partner platforms.</p>
+              <a class="tlink" href="/contact/" data-view="contact">Contact us</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
 
     <!-- 3. THE CLUB IN NUMBERS: one person drawn for each member. Change a number here and the drawing follows. -->
-    <div class="nums-run" id="numbers">
+    <div class="nums-run" id="numbers"><i data-stop></i><i data-stop></i><i data-stop></i>
       <section class="nums" aria-labelledby="nums-h">
         <canvas id="nums-c" aria-hidden="true"></canvas>
         <div class="wrap nums-t">
@@ -235,49 +238,33 @@
           <ul class="nums-l">
             <li class="on"><p class="nums-n"><span class="counter" data-target="500">500</span><i>+</i></p><div><h3>Community Members</h3><p>Passionate engineering and business students across ICAI and ICADE.</p></div></li>
             <li><p class="nums-n"><span class="counter" data-target="150">150</span><i>+</i></p><div><h3>Trained Analysts</h3><p>Formed across 5 cohorts of the Deal Analyst Program.</p></div></li>
-            <li><p class="nums-n"><span class="counter" data-target="16">16</span><i>+</i></p><div><h3>Deals Analyzed</h3><p>Real-world buyout, venture, and growth transaction case studies.</p></div></li>
-            <li><p class="nums-n"><span class="counter" data-target="10">10</span><i>+</i></p><div><h3>Collaborating Firms</h3><p>Leading global PE, VC, and asset management partner institutions.</p></div></li>
+            <li><p class="nums-n"><span class="counter" data-target="30">30</span><i>+</i></p><div><h3>Deals Analyzed</h3><p>Real-world buyout, venture, and growth transaction case studies. <a class="tlink" href="/resources/analyst_insights/" data-view="analyst-insights">Read our analysts’ reports</a></p></div></li>
           </ul>
         </div>
       </section>
     </div>
 
-    <!-- 4. FIRMS AND EVENTS -->
-    <section class="firms" aria-labelledby="firms-h">
-      <h2 id="firms-h" class="sr-only">Industry network and collaborations</h2>
-      <div class="firms-r"><ul>
-        <li>Cinven</li><li>Alantra</li><li>Crescenta</li><li>AltamarCAM</li><li>Seaya Ventures</li><li>MCH Private Equity</li><li>Forged Finance</li><li>Oquendo Capital</li><li>Kibo Ventures</li><li>Mundi Ventures</li>
-      </ul></div>
-    </section>
-    <section class="wrap ev" id="events" aria-labelledby="ev-h">
-      <h2 id="ev-h" class="h-sec">Events and office visits.</h2>
-      <!-- GEN:events --><div class="ev-y"><h3>2026</h3><ol><li><h4>Goldman Sachs</h4><p>Office visit to Goldman Sachs Alternatives.</p><time datetime="2026-11-11">November</time></li>
+    <!-- 4. EVENTS, one year at a time -->
+    <section class="ev" id="events" aria-labelledby="ev-h" data-stop>
+      <div class="wrap ev-g"><!-- GEN:events --><div class="ev-h"><h2 id="ev-h" class="h-sec">Events and office visits.</h2><div class="ev-p" role="group" aria-label="Year"><button type="button" class="btn btn-line" aria-pressed="true" data-year="2026">2026</button><button type="button" class="btn btn-line" aria-pressed="false" data-year="2025">2025</button><button type="button" class="btn btn-line" aria-pressed="false" data-year="2024">2024</button></div></div><div class="ev-l"><div class="ev-y on" data-year="2026"><h3>2026</h3><ol><li><h4>Goldman Sachs</h4><p>Office visit to Goldman Sachs Alternatives.</p><time datetime="2026-11-11">November</time></li>
 <li><h4>Arcano</h4><p>Office visit, with a Q&amp;A on private equity and investment banking.</p><time datetime="2026-10-06">October</time></li>
 <li><h4>Santander, J.P.&nbsp;Morgan and BBVA Asset Management</h4><p>Panel on longevity and long-term investing at the III Jornada de Asset Management, moderated by the Club.</p><time datetime="2026-09-23">September</time></li>
 <li><h4>Alantra</h4><p>Office visit, hosted by the CEO of Alantra Private Equity.</p><time datetime="2026-04-15">April</time></li>
 <li><h4>Crescenta</h4><p>Office visit, hosted by its CEO.</p><time datetime="2026-03-18">March</time></li>
 <li><h4>AltamarCAM Partners and Oquendo Capital</h4><p>Private Equity &amp; Level 20, with a Partner from each firm.</p><time datetime="2026-03-12">March</time></li>
 <li><h4>Roland Berger</h4><p>Sports as an Asset Class: The Next Wave of PE Investing.</p><time datetime="2026-03-11">March</time></li>
-<li><h4>Cinven</h4><p>Off the Script: Managing a Global Large-Cap Fund, with a Co-Managing Partner.</p><time datetime="2026-03-02">March</time></li>
+<li><h4>Cinven</h4><p>Off the Script: Managing a Global Large-Cap Fund, with a Co‑Managing Partner.</p><time datetime="2026-03-02">March</time></li>
 <li><h4>LIFT Asset Management</h4><p>New Perspective in Private Equity, with an Investment Director.</p><time datetime="2026-02-18">February</time></li>
-<li><h4>baby vc</h4><p>Venture Capital Incubator: how to break into the industry.</p><time datetime="2026-02-11">February</time></li></ol></div><details class="ev-old"><summary class="btn btn-line"><span class="ev-more">Show 2025 and 2024</span><span class="ev-less">Hide 2025 and 2024</span></summary><div class="ev-y"><h3>2025</h3><ol><li><h4>Inveready</h4><p>Private Debt for Startups.</p><time datetime="2025-10">October</time></li>
+<li><h4>baby vc</h4><p>Venture Capital Incubator: how to break into the industry.</p><time datetime="2026-02-11">February</time></li></ol></div><div class="ev-y" data-year="2025"><h3>2025</h3><ol><li><h4>Inveready</h4><p>Private Debt for Startups.</p><time datetime="2025-10">October</time></li>
 <li><h4>MCH Private Equity and Spainsif</h4><p>Sustainable Investing in Private Equity.</p><time datetime="2025-03">March</time></li>
 <li><h4>Alantra Private Equity</h4><p>2025 Private Equity Outlook, with its CEO.</p><time datetime="2025-03">March</time></li>
-<li><h4>ICADE and Alastria</h4><p>Workshop: ChatGPT for Finance.</p><time datetime="2025-02">February</time></li></ol></div><div class="ev-y"><h3>2024</h3><ol><li><h4>Seaya, Kibo Ventures and Mundi Ventures</h4><p>VC Round Table, with Start Emprendedores Comillas.</p><time datetime="2024-11">November</time></li>
+<li><h4>ICADE and Alastria</h4><p>Workshop: ChatGPT for Finance.</p><time datetime="2025-02">February</time></li></ol></div><div class="ev-y" data-year="2024"><h3>2024</h3><ol><li><h4>Seaya, Kibo Ventures and Mundi Ventures</h4><p>VC Round Table, with Start Emprendedores Comillas.</p><time datetime="2024-11">November</time></li>
 <li><h4>baby vc</h4><p>PE&amp;VC through the lens of a VC analyst.</p><time datetime="2024-11">November</time></li>
-<li><h4>PE&amp;VC through the lens of a legal advisor</h4><p>The legal side of private equity deals, from due diligence to the transaction documents.</p><time datetime="2024-10">October</time></li></ol></div></details><!-- /GEN:events -->
+<li><h4>PE&amp;VC through the lens of a legal advisor</h4><p>The legal side of private equity deals, from due diligence to the transaction documents.</p><time datetime="2024-10">October</time></li></ol></div></div><!-- /GEN:events --></div>
     </section>
 
-    <!-- 5. WHAT OUR ANALYSTS HAVE WRITTEN -->
-    <section class="wrap work" aria-labelledby="work-h">
-      <div class="sec-head"><h2 id="work-h" class="h-sec">Recent reports by our analysts.</h2><a class="tlink" href="/resources/analyst_insights/" data-view="analyst-insights">All <!-- GEN:n-reports -->11<!-- /GEN:n-reports --> reports</a></div>
-      <!-- GEN:latest --><ul class="work-l"><li><a class="work-p" data-photo="adolfo-dominguez" href="/resources/analyst_insights/adolfo-dominguez/" tabindex="-1" aria-hidden="true"><img src="assets/reports/adolfo-dominguez.webp" srcset="assets/reports/adolfo-dominguez.webp 1x, assets/reports/adolfo-dominguez@2x.webp 2x" width="336" height="480" alt="" loading="lazy" decoding="async" draggable="false"></a><h3><a href="/resources/analyst_insights/adolfo-dominguez/">Adolfo Domínguez: The <span class="nb">Take-Private</span> Case</a></h3><p class="acts"><a class="tlink" href="resources/Analyst%20Insights/Adolfo%20Dominguez%20Take-Private.pdf" target="_blank" rel="noopener" aria-label="View Adolfo Domínguez: The Take-Private Case">View</a><a class="tlink" href="resources/Analyst%20Insights/Adolfo%20Dominguez%20Take-Private.pdf" download aria-label="Download Adolfo Domínguez: The Take-Private Case (PDF)">Download</a></p></li>
-<li><a class="work-p" data-photo="lipton" href="/resources/analyst_insights/lipton/" tabindex="-1" aria-hidden="true"><img src="assets/reports/lipton.webp" srcset="assets/reports/lipton.webp 1x, assets/reports/lipton@2x.webp 2x" width="672" height="480" alt="" loading="lazy" decoding="async" draggable="false"></a><h3><a href="/resources/analyst_insights/lipton/">Lipton: CVC’s €4.5bn <span class="nb">Carve-Out</span></a></h3><p class="acts"><a class="tlink" href="resources/Analyst%20Insights/Lipton%20CVC%20Carve-Out.pdf" target="_blank" rel="noopener" aria-label="View Lipton: CVC’s €4.5bn Carve-Out">View</a><a class="tlink" href="resources/Analyst%20Insights/Lipton%20CVC%20Carve-Out.pdf" download aria-label="Download Lipton: CVC’s €4.5bn Carve-Out (PDF)">Download</a></p></li>
-<li><a class="work-p" data-photo="microsoft-activision" href="/resources/analyst_insights/microsoft-activision/" tabindex="-1" aria-hidden="true"><img src="assets/reports/microsoft-activision.webp" srcset="assets/reports/microsoft-activision.webp 1x, assets/reports/microsoft-activision@2x.webp 2x" width="480" height="480" alt="" loading="lazy" decoding="async" draggable="false"></a><h3><a href="/resources/analyst_insights/microsoft-activision/">Microsoft &amp; Activision Blizzard: From Announcement to Close</a></h3><p class="acts"><a class="tlink" href="resources/Analyst%20Insights/Microsoft%20Activision%20Blizzard%20Deal.pdf" target="_blank" rel="noopener" aria-label="View Microsoft &amp; Activision Blizzard: From Announcement to Close">View</a><a class="tlink" href="resources/Analyst%20Insights/Microsoft%20Activision%20Blizzard%20Deal.pdf" download aria-label="Download Microsoft &amp; Activision Blizzard: From Announcement to Close (PDF)">Download</a></p></li></ul><!-- /GEN:latest -->
-    </section>
-
-    <!-- 6. INTAKE STATUS -->
-    <!-- GEN:intake-home --><section class="intake" aria-labelledby="intake-home-h"><div class="wrap"><h2 id="intake-home-h">The next intake opens in <em>January&nbsp;2027.</em></h2><p>Applications for Q1 2026/27 are closed. We announce the next window in our WhatsApp group.</p><div class="intake-a"><a class="btn btn-w" href="https://chat.whatsapp.com/HLazwxHRJiKKeSJCA5w662?s=cl&p=i&ilr=0" target="_blank" rel="noopener noreferrer">Get notified on WhatsApp</a><a class="tlink" href="/deal-analyst/" data-view="deal-analyst" data-to="da-application-section">How to apply</a></div></div></section><!-- /GEN:intake-home -->
+    <!-- 5. INTAKE STATUS -->
+    <!-- GEN:intake-home --><section class="intake" aria-labelledby="intake-home-h" data-stop><div class="wrap"><h2 id="intake-home-h">The next intake opens in <em>January&nbsp;2027.</em></h2><p>Applications for Q1 2026/27 are closed. We announce the next window in our WhatsApp group.</p><div class="intake-a"><a class="btn btn-w" href="https://chat.whatsapp.com/HLazwxHRJiKKeSJCA5w662?s=cl&p=i&ilr=0" target="_blank" rel="noopener noreferrer">Get notified on WhatsApp</a><a class="tlink" href="/deal-analyst/" data-view="deal-analyst" data-to="da-application-section">How to apply</a></div></div></section><!-- /GEN:intake-home -->
   </div>
 </div>
 
@@ -286,31 +273,49 @@
   <!-- ========================================================================= -->
   <div id="view-deal-analyst" class="view-container da">
 
-    <!-- 1. ONE DEAL, FROM PRICE TO TEAM (drawn on a canvas while the reader scrolls; see "Deal Analyst: the scene" in the script) -->
-    <div id="da-pinned-wrapper" class="da-run">
-      <div class="da-stage">
-        <canvas id="da-draw" aria-hidden="true"></canvas>
-        <div class="da-head"><h1>Deal Analyst Program: <br><em>Hands-on</em> Dealmaking.</h1></div>
-        <div class="da-say">
-          <h2 class="da-verbs"><span>Analyze.</span> <span>Model.</span> <span>Pitch.</span> <span>In&nbsp;Teams.</span></h2>
-          <div class="da-caps">
-            <p>This company makes €50m of EBITDA a year. The price is ten times that.</p>
-            <p>Borrow part of it and plan five years: profits grow, the debt is paid down.</p>
-            <p id="da-q" aria-live="polite">Would you invest? Defend your answer.</p>
-            <p>Four or five analysts and a mentor on every project.</p>
+    <!-- 1. OPENING: what an analyst does, beside the slide to defend. It fills in once, by itself; see "Deal Analyst: the slide" in the script -->
+    <section class="wrap da-top" aria-labelledby="da-h">
+      <h1 id="da-h">Deal Analyst Program: <em>Hands&#8209;on</em> Dealmaking.</h1>
+      <div class="da-g">
+        <div class="da-l">
+          <ol class="da-verbs">
+            <li><b>Analyze.</b><p>This company makes €50m of EBITDA a year. The price is ten times that.</p></li>
+            <li><b>Model.</b><p>Borrow part of it and plan five years: profits grow, the debt is paid down.</p></li>
+            <li><b>Pitch.</b><p>Take a recommendation to the investment committee and defend it.</p></li>
+            <li><b>In&nbsp;Teams.</b><p>Four or five analysts and a mentor on every project.</p></li>
+          </ol>
+          <a class="btn" href="/deal-analyst/#da-application-section" data-jump="da-application-section">How to apply</a>
+        </div>
+        <div class="da-r">
+          <div class="memo" id="da-memo">
+            <p class="memo-h">Investment recommendation</p>
+            <img class="memo-i" src="assets/club-logo-96.png" width="96" height="96" alt="">
+            <div class="memo-c" role="img" aria-label="Bought for €500m, €265m of it borrowed. Sold after five years for €718m, with €142m of net debt left.">
+              <div class="memo-b">
+                <div style="--v:69.65%;--d:53%"><b>€500m</b><i></i></div>
+                <div style="--v:74.96%;--d:46.11%"><i></i></div>
+                <div style="--v:80.62%;--d:39.32%"><i></i></div>
+                <div style="--v:86.67%;--d:32.66%"><i></i></div>
+                <div style="--v:93.12%;--d:26.16%"><i></i></div>
+                <div style="--v:100%;--d:19.81%"><b>€718m</b><i></i></div>
+              </div>
+              <p class="memo-y"><span>Buy</span><span>1</span><span>2</span><span>3</span><span>4</span><span>Sell</span></p>
+              <p class="memo-k"><span>Net debt</span><span>Equity value</span></p>
+            </div>
+            <div class="memo-n">
+              <p><b>17.9%</b>annual return (IRR)</p>
+              <p><b>2.3x</b>money multiple</p>
+              <p class="memo-io">€253m in, fees included.<br>€576m out, five years later.</p>
+            </div>
+            <div class="memo-q">
+              <p id="da-q" aria-live="polite">Would you invest? Defend your answer.</p>
+              <div class="memo-a"><button type="button" class="btn">Invest</button><button type="button" class="btn btn-line">Pass</button></div>
+            </div>
           </div>
+          <p class="da-note">Illustrative deal. <a class="tlink" href="tools/debt-simulator/#lbo" target="_blank" rel="noopener noreferrer">Change its numbers</a></p>
         </div>
-        <div class="da-price" aria-hidden="true"><b>€500m</b><span><i>10</i> times €50m of EBITDA</span></div>
-        <div class="da-res" aria-hidden="true">
-          <p><b>17.9%</b><span>annual return (IRR)</span></p>
-          <p><b>2.3x</b><span>money multiple</span></p>
-          <p class="da-io">€253m in, fees included.<br>€576m out, five years later.</p>
-        </div>
-        <div class="da-ask"><button type="button" class="btn">Invest</button><button type="button" class="btn btn-line">Pass</button></div>
-        <p class="da-note">Illustrative deal. <a class="tlink" href="tools/debt-simulator/#lbo" target="_blank" rel="noopener noreferrer">Change its numbers</a></p>
-        <p class="da-hint" aria-hidden="true"><span>Scroll</span></p>
       </div>
-    </div>
+    </section>
 
     <!-- 2. THE SPRINTS -->
     <section class="wrap da-how" data-rv aria-labelledby="da-how-h">
@@ -775,10 +780,11 @@
         <li><span>Instagram</span><a class="way" href="https://www.instagram.com/comillaspevcclub" target="_blank" rel="noopener noreferrer">@comillaspevcclub</a></li>
         <li><span>WhatsApp</span><a class="way" href="https://chat.whatsapp.com/HLazwxHRJiKKeSJCA5w662?s=cl&p=i&ilr=0" target="_blank" rel="noopener noreferrer">Community group</a></li>
       </ul>
-      <figure class="icade" id="icade" data-rv>
+      <figure class="icade" id="icade">
         <div class="icade-p">
           <img src="assets/icade_architectural_trace.webp" width="960" height="540" alt="The ICADE building of Universidad Pontificia Comillas in Madrid" decoding="async">
-          <img class="ph" src="assets/icade_building.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
+          <div class="ph"><img src="assets/icade_building.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></div>
+          <span class="cut" role="slider" tabindex="0" aria-label="How much of the photograph is shown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46"><i></i></span>
         </div>
         <figcaption>
           <p>C/ de Alberto Aguilera, 23, Chamberí<br>28015 Madrid, Spain</p>
@@ -849,10 +855,10 @@
 
         <div id="legacy-login-block" class="gate-f">
           <form onsubmit="handlePortalLogin(event)">
-            <label for="portal-passcode">Access code</label>
+            <label for="portal-passcode" class="sr-only">Access code</label>
             <div class="gate-r">
-              <input type="password" id="portal-passcode" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="portal-login-error">
-              <button type="submit" class="btn btn-w">Enter</button>
+              <input type="password" id="portal-passcode" placeholder="Access code" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="portal-login-error">
+              <button type="submit">Enter</button>
             </div>
             <p id="portal-login-error" class="hidden gate-e" role="alert">Invalid access code. Check it and try again.</p>
           </form>
@@ -1130,6 +1136,7 @@
       if (updateHistory) keepPlace();
 
       document.querySelectorAll('.view-container').forEach(v => v.classList.remove('active'));
+      document.documentElement.classList.toggle('at-home', viewName === 'home');   // first: with the screens of Home still snapping, a phone opens the new page at its foot
       const view = document.getElementById('view-' + viewName);
       const back = restoreY !== null;
       if (view) {
@@ -1137,6 +1144,7 @@
         window.scrollTo({ top: back ? restoreY : 0, behavior: 'instant' });
       }
       restoreY = null;
+      homeShown();
 
       document.title = (window.PEVC_TITLES || {})[viewName] || 'Page not found | Comillas PE&VC Club';
 
@@ -1161,7 +1169,6 @@
       const title = window.PEVC_READY && view && view.querySelector('h1');
       if (title && title.offsetParent) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
 
-      if (viewName === 'deal-analyst') setTimeout(handleDealAnalystScroll, 50);
       if (viewName === 'analyst-portal') setTimeout(initAnalystPortalView, 50);
 
       const part = targetElementId && !back && document.getElementById(targetElementId);
@@ -1180,17 +1187,6 @@
       e.preventDefault();
       switchView(link.dataset.view, link.dataset.to || null);
     });
-
-    // Navigate directly to Deal Analyst Program Application & Forms section
-    function goToDealAnalystApplication() {
-      const isAlreadyOnDa = document.getElementById('view-deal-analyst')?.classList.contains('active');
-      if (isAlreadyOnDa) {
-        const el = document.getElementById('da-application-section');
-        if (el) glideToElement(el);
-      } else {
-        switchView('deal-analyst', 'da-application-section');
-      }
-    }
 
     // =========================================================================
     // ANALYST PORTAL: PASSCODE AUTH & DEAL SPRINTS CATALOG ENGINE
@@ -1602,8 +1598,9 @@
       if (CALM.matches || Math.abs(to - from) < 2) { set(to); if (done) done(); return; }
       const t0 = performance.now();
       let id = 0;
-      const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
-      const end = () => { cancelAnimationFrame(id); events.forEach(n => window.removeEventListener(n, end)); stopGlide = null; if (done) done(); };
+      const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'], root = document.documentElement;
+      root.style.scrollSnapType = 'none';   // Home, on a phone: the browser would pull at every frame
+      const end = () => { cancelAnimationFrame(id); events.forEach(n => window.removeEventListener(n, end)); root.style.scrollSnapType = ''; stopGlide = null; if (done) done(); };
       const step = (t) => {
         const p = clamp((t - t0) / ms, 0, 1);
         set(from + (to - from) * (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2));
@@ -1621,7 +1618,7 @@
       const from = window.scrollY, to = goal();
       if (!isFar(to - from) || CALM.matches) { glide(from, to, set, clamp(600 + Math.abs(to - from) * .35, 800, 1700)); return; }
       if (stopGlide) stopGlide();
-      const jump = () => set(clamp(to + (to > from ? -CLOSE : CLOSE), 0, max())), arrive = () => glide(window.scrollY, goal(), set, 900);
+      const jump = () => { document.documentElement.style.scrollSnapType = 'none'; set(clamp(to + (to > from ? -CLOSE : CLOSE), 0, max())); }, arrive = () => glide(window.scrollY, goal(), set, 900);
       if (document.hidden) { jump(); arrive(); return; }
       const parts = all('.view-container.active, .foot'), out = parts.map(p => p.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-in', fill: 'forwards' }));
       const stop = stopGlide = () => { out.forEach(a => a.cancel()); stopGlide = null; };
@@ -1634,8 +1631,177 @@
       }, () => {});
     }
     const glidePage = y => glideTo(() => y);
-    const placeOf = el => el.getBoundingClientRect().top + window.scrollY - (document.getElementById('navbar') ? document.getElementById('navbar').offsetHeight : 64) - (el.dataset.air ? +el.dataset.air : 8);
+    const placeOf = el => el.getBoundingClientRect().top + window.scrollY - (el.hasAttribute('data-stop') ? 0 : (document.getElementById('navbar') ? document.getElementById('navbar').offsetHeight : 64) + (el.dataset.air ? +el.dataset.air : 8));
     const glideToElement = el => glideTo(() => placeOf(el));
+
+    // ---- Home: one screen at a time --------------------------------------------------
+    // [data-stop] marks where the page rests. One small push of the wheel, the trackpad or the keyboard goes to the next one.
+    // With a finger the browser does it by itself (scroll-snap, in the styles). Every other page scrolls as usual.
+    let homeShown = () => {};
+    (function() {
+      const home = document.getElementById('view-home'), root = document.documentElement;
+      if (!home) return;
+      const marks = all('[data-stop]', home), foot = document.querySelector('.foot'), hand = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const parts = all('.hero, .does, .nums, .ev', home).map(p => [p, p]), intake = home.querySelector('.intake');
+      parts.push([intake.querySelector('.wrap'), intake]);   // [what fades, whose place counts]: the marble does not fade
+      let live = false, to = null, raf = 0, rest = null, timer = 0, seenY = 0, way = 0, held = false, aim = null, loose = -1e4, brake = 0;
+      let armed = true, fresh = true, sum = 0, fired = -1e4, last = { t: -1e4, s: 0 }, log = [];
+      const zoomed = () => window.visualViewport && window.visualViewport.scale > 1.01;
+
+      // the places to rest: [first position, last position, mark]. They differ only in a section taller than the window, which scrolls inside
+      function places() {
+        const vh = window.innerHeight, y = window.scrollY, max = root.scrollHeight - vh, R = [];
+        for (const m of marks) {
+          const r = m.getBoundingClientRect();
+          if (!r.height) continue;
+          const a = Math.min(Math.round(r.top + y), max), b = Math.min(a + Math.round(r.height) - vh, max);
+          R.push([a, b - a > 8 ? b : a, m]);
+        }
+        const end = R[R.length - 1][1];
+        if (max - end > 8) R.push([clamp(Math.round(foot.getBoundingClientRect().top + y) - 68, end + 8, max), max, foot]);
+        return R;
+      }
+      const within = (R, y) => R.find(r => y >= r[0] - 2 && y <= r[1] + 2);
+      function halt() { cancelAnimationFrame(raf); to = null; if (stopGlide === halt) stopGlide = null; }
+      function go(goal, ms) {
+        if (stopGlide) stopGlide();
+        const from = window.scrollY, t0 = performance.now();
+        if (Math.abs(goal - from) < 2) return;
+        to = goal; stopGlide = halt;
+        const f = t => {
+          const p = Math.pow(clamp((t - t0) / ms, 0, 1), .76);
+          window.scrollTo({ top: from + (goal - from) * (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2), behavior: 'instant' });
+          if (p < 1) raf = requestAnimationFrame(f); else halt();
+        };
+        raf = requestAnimationFrame(f);
+      }
+      function step(dir, alone) {
+        const R = places(), last = alone && to === null && R.find(r => r[2] === rest);   // if the browser moved the page, one screen from where it was resting
+        const y = to !== null ? to : last ? clamp(window.scrollY, last[0], last[1]) : window.scrollY, here = within(R, y);
+        if (here && here[1] > here[0] && (dir > 0 ? y < here[1] - 4 : y > here[0] + 4)) { go(clamp(y + dir * window.innerHeight * .7, here[0], here[1]), 600); return; }
+        const next = dir > 0 ? R.find(r => r[0] > y + 4) : R.reverse().find(r => r[1] < y - 4);
+        aim = null;
+        if (!next) return;
+        const same = here && here[2] !== next[2] && here[2].tagName === 'I' && here[2].parentElement === next[2].parentElement;   // the numbers: the page stays, only the drawing moves
+        rest = next[2];
+        go(dir > 0 ? next[0] : next[1], same ? 600 : 950);
+      }
+      function wheel(e) {
+        if (e.ctrlKey || e.metaKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || zoomed() || root.classList.contains('menu-open')) return;
+        const alone = !e.cancelable;
+        if (!alone) e.preventDefault();
+        else {   // the page was busy and Safari did not wait: it is moving the page by itself. With the overflow hidden it stops at once
+          if (!brake) root.style.overflowY = 'hidden';
+          clearTimeout(brake);
+          brake = setTimeout(() => { brake = 0; root.style.overflowY = ''; }, 260);
+        }
+        const clock = performance.now(), t = Math.abs(clock - e.timeStamp) < 1000 ? e.timeStamp : clock;
+        const d = e.deltaY * (e.deltaMode === 1 ? 20 : e.deltaMode === 2 ? window.innerHeight : 1), s = Math.sign(d), m = Math.abs(d), since = t - fired;
+        if (!d) return;
+        // inertia only slows down: a pause, a change of direction or a new acceleration is a new push
+        if (s !== last.s || t - last.t > 130) { fresh = true; log = []; }
+        log.push([t, m]); log = log.filter(x => t - x[0] < 260);
+        const speed = (a, b) => log.reduce((v, x) => t - x[0] >= a && t - x[0] < b ? v + x[1] : v, 0) / (b - a);
+        if (since > 800 && t - log[0][0] > 150 && speed(0, 90) > speed(90, 250) * 1.8 + .3) fresh = true;
+        last = { t, s };
+        if (fresh && since > 380) { armed = true; fresh = false; sum = 0; }
+        if (to === null) {   // a section taller than the window moves with the wheel until its end
+          const y = window.scrollY, r = within(places(), y);
+          if (r && r[1] > r[0] && (s > 0 ? y < r[1] - 1 : y > r[0] + 1)) {
+            const goal = clamp(y + d, r[0], r[1]), end = s > 0 ? r[1] : r[0];
+            if (m > 60) go(Math.abs(end - goal) < 48 ? end : goal, 180); else window.scrollTo({ top: goal, behavior: 'instant' });
+            armed = fresh = false; fired = t - 500;
+            return;
+          }
+        }
+        sum += m;
+        if (!armed || sum < 6) return;
+        armed = false; fired = t;
+        step(s, alone);
+      }
+      function key(e) {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || zoomed() || root.classList.contains('menu-open')) return;
+        const on = e.target.closest ? e.target : document.body, space = e.key === ' ';
+        if (on.closest('input, textarea, select') || (space && on.closest('button, summary'))) return;
+        const dir = ['ArrowDown', 'PageDown'].includes(e.key) || (space && !e.shiftKey) ? 1 : ['ArrowUp', 'PageUp'].includes(e.key) || space ? -1 : 0;
+        if (!dir && e.key !== 'Home' && e.key !== 'End') return;
+        e.preventDefault();
+        if (dir) { if (to === null || !e.repeat && performance.now() - fired > 380) { fired = performance.now(); step(dir); } return; }
+        const R = places(), r = e.key === 'Home' ? R[0] : R[R.length - 1];
+        rest = r[2]; glidePage(r[0]);
+      }
+      // half way, both screens are almost gone: the eye does not have to follow a text that runs
+      function paint() {
+        const vh = window.innerHeight;
+        for (const [p, whose] of parts) {
+          const r = whose.getBoundingClientRect(), d = r.top > 0 ? r.top / vh : whose !== p ? Math.max(0, 66 - p.getBoundingClientRect().top) / 160 : r.bottom < vh ? r.bottom / vh - 1 : 0;
+          const o = clamp(1.3 - Math.abs(d) * 2.4, 0, 1).toFixed(3);
+          if (p.dataset.o !== o) { p.dataset.o = o; p.style.opacity = o === '1.000' ? '' : o; }
+        }
+      }
+      // whatever else moves the page (the scroll bar, the Tab key, a search in the page), it ends on a whole screen: the one with the link in focus, or the nearest
+      function settle() {
+        if (!live || to !== null || zoomed()) return;
+        if (held || stopGlide) { timer = setTimeout(settle, 150); return; }
+        const y = window.scrollY, R = places(), here = within(R, y);
+        if (aim) {
+          const p = aim.getBoundingClientRect().top + y, r = R.filter(x => x[0] <= p).pop();
+          aim = null;
+          if (r) { rest = r[2]; go(clamp(y, r[0], r[1]), 700); return; }
+        }
+        if (here) { rest = here[2]; return; }
+        const down = R.find(r => r[0] > y), up = R.reverse().find(r => r[1] < y);
+        if (!up || !down) return;
+        const k = (y - up[1]) / (down[0] - up[1]), next = k > (performance.now() - loose > 2500 ? .5 : way > 0 ? .08 : .92) ? down : up;
+        rest = next[2];
+        go(next === down ? down[0] : up[1], 700);
+      }
+      function moved() {
+        const y = window.scrollY;
+        if (y !== seenY) way = Math.sign(y - seenY);
+        seenY = y;
+        paint();
+        clearTimeout(timer);
+        if (to === null) timer = setTimeout(settle, 150);
+      }
+      const hold = e => { held = e.type === 'pointerdown' && e.pointerType === 'mouse'; };
+      const finger = e => { held = e.type === 'touchstart' || e.type === 'touchmove'; loose = performance.now(); if (e.type === 'touchstart' && to !== null) halt(); };   // a laptop with a touch screen
+      const focused = e => { if (to === null && (home.contains(e.target) || foot.contains(e.target)) && e.target.matches(':focus-visible')) { aim = e.target; clearTimeout(timer); timer = setTimeout(settle, 30); } };
+      function set() {
+        const here = home.classList.contains('active'), on = here && hand.matches && !CALM.matches && window.innerHeight >= 540;
+        root.classList.toggle('at-home', here);
+        if (on !== live) {
+          live = on;
+          const f = on ? 'addEventListener' : 'removeEventListener';
+          window[f]('wheel', wheel, { passive: false });
+          window[f]('keydown', key);
+          window[f]('scroll', moved, { passive: true });
+          window[f]('focusin', focused);
+          ['pointerdown', 'pointerup', 'pointercancel'].forEach(n => window[f](n, hold));
+          ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(n => window[f](n, finger, { passive: true }));
+          if (!on) { halt(); clearTimeout(timer); parts.forEach(([p]) => { p.style.opacity = ''; delete p.dataset.o; }); }
+        }
+        return on;
+      }
+      // the same screen stays in front when the window changes its size
+      function size() {
+        if (!set()) return;
+        halt();
+        const R = places(), r = R.find(x => x[2] === rest) || within(R, window.scrollY) || R[0];
+        window.scrollTo({ top: clamp(window.scrollY, r[0], r[1]), behavior: 'instant' });
+        rest = r[2]; paint();
+      }
+      window.addEventListener('resize', size);
+      hand.addEventListener('change', size);
+      CALM.addEventListener('change', size);
+      homeShown = () => {
+        if (!set()) return;
+        const R = places(), y = window.scrollY, r = within(R, y) || R.reduce((a, b) => Math.abs(b[0] - y) < Math.abs(a[0] - y) ? b : a);
+        rest = r[2]; seenY = y;
+        if (y < r[0] - 2 || y > r[1] + 2) window.scrollTo({ top: r[0], behavior: 'instant' });
+        paint();
+      };
+    })();
 
     // ---- Analyst Portal: the sprints, the top three and the Board's panel -------
     // The Board writes plain text. Paragraphs and bullets are kept as written; everything is escaped.
@@ -2131,23 +2297,24 @@
       ask(false);
     })();
 
-    // ---- The crowd: people drawn on a canvas who rearrange themselves ---------
-    // scenes: name -> { people(G) -> [x, y, size, kind, lean, more] for each person, props(c, G, k) -> what stands behind them }
-    // kind 0 = purple, 1 = plum, 2 = pale, 3 = not there. lean = where they look, from -1 (left) to 1 (right).
-    // more = extra length at the feet, for people who stand behind another row.
+    // ---- The crowd: small people drawn on a canvas who rearrange themselves ---------
+    // scenes: name -> { people(G, of) -> one list per person, props(c, G, k) -> what stands behind them, front(c, G, k) -> and in front }
+    // a person: [x, y, size, kind, lean, more, sit]. kind 0 = purple, 1 = plum, 2 = pale, 3 = not there. lean = where they look, from -1 (left) to 1 (right).
+    // more = extra length at the feet (less than 0: behind a table). sit = 1 seated facing right, -1 seated facing left.
+    const LILAC_FILL = '#ddd1e2', INK_LINE = '#1b1220', CHAIR = '#b7a5bf';
+    const chance = i => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
     function crowd(cv, n, scenes) {
       const c = cv.getContext('2d');
-      const BODY = [[56, 5, 56], [120, 28, 120], [228, 219, 232], [228, 219, 232]], HEAD = [[206, 188, 214], [206, 188, 214], [240, 234, 242], [240, 234, 242]];
-      const rnd = i => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+      const BODY = [[56, 5, 56], [120, 28, 120], [228, 219, 232], [228, 219, 232]], HEAD = [[190, 168, 199], [190, 168, 199], [240, 234, 242], [240, 234, 242]];
       const inOut = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, step = (t, a, b) => inOut(clamp((t - a) / (b - a), 0, 1));
-      const P = Array.from({ length: n }, (_, i) => ({ tall: .9 + rnd(i) * .2, lag: rnd(i + 900) }));
-      let G = null, name = '', prev = '', raf = 0, t0 = 0, last = 0, seen = false, eye = 0, eyeTo = 0, px = 0;
-      const MOVE = 1.25, SPREAD = .75, TOTAL = MOVE + SPREAD + .15;
+      const P = Array.from({ length: n }, (_, i) => ({ tall: .9 + chance(i) * .2, lag: chance(i + 900) }));
+      let G = null, name = '', prev = '', raf = 0, t0 = 0, seen = false;
+      const MOVE = 1.2, SPREAD = .6, TOTAL = MOVE + SPREAD + .15;
 
       function measure() {
         const W = cv.clientWidth, H = cv.clientHeight;
         if (!W || !H) return false;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
         cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
         c.setTransform(dpr, 0, 0, dpr, 0, 0);
         G = { W, H, small: W < 700, base: H - 3, of: {} };
@@ -2157,47 +2324,60 @@
       function aim(instant) {
         people(name).forEach((q, i) => {
           const p = P[i];
-          const to = [q[0], q[1], q[2], ...BODY[q[3]], ...HEAD[q[3]], q[3] === 3 ? 0 : 1, q[4] || 0, q[5] || 0];
+          const to = [q[0], q[1], q[2], ...BODY[q[3]], ...HEAD[q[3]], q[3] === 3 ? 0 : 1, q[4] || 0, q[5] || 0, q[6] || 0];
           p.a = p.b && !instant ? now(p) : to;
           p.b = to;
           p.d = (p.b[0] / G.W * .8 + p.lag * .2) * SPREAD;
-          p.steps = Math.min(7, Math.round(Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]) / (p.b[2] * 2.2 || 1)));
+          p.steps = Math.min(7, Math.round(Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]) / (p.b[2] * 3 || 1)));
         });
       }
       const time = () => (performance.now() - t0) / 1000;
       function now(p, t = time()) {
         const k = step(t, p.d, p.d + MOVE), v = p.a.map((a, i) => a + (p.b[i] - a) * k);
-        if (k > 0 && k < 1 && p.steps) v[1] -= Math.abs(Math.sin(k * Math.PI * p.steps)) * v[2] * .2;   // they walk
+        if (k > 0 && k < 1 && p.steps) {   // they get up, walk and sit down again
+          v[1] -= Math.abs(Math.sin(k * Math.PI * p.steps)) * v[2] * .2;
+          v[12] = k < .15 ? p.a[12] * (1 - k / .15) : k > .85 ? p.b[12] * (k - .85) / .15 : 0;
+        }
         return v;
       }
       const rgb = (v, i) => 'rgb(' + (v[i] | 0) + ',' + (v[i + 1] | 0) + ',' + (v[i + 2] | 0) + ')';
-      function draw(ts) {
+      function draw() {
         raf = 0;
         if (!G) return;
-        const t = time(), dt = Math.min(64, ts - last || 16);
-        last = ts;
-        eye += (eyeTo - eye) * (1 - Math.exp(-dt / 170));
+        const t = time();
         c.clearRect(0, 0, G.W, G.H);
-        const out = prev ? 1 - step(t, 0, .7) : 0, inn = prev === name ? 1 : step(t, .5, TOTAL - .1);
-        if (out > 0 && prev !== name && scenes[prev].props) scenes[prev].props(c, G, out, true);
-        if (scenes[name].props) scenes[name].props(c, G, inn, false);
+        const out = prev ? 1 - step(t, 0, .6) : 0, inn = prev === name ? 1 : step(t, .45, TOTAL - .1), was = prev !== name && scenes[prev];
+        if (out > 0 && was && was.props) was.props(c, G, out);
+        if (scenes[name].props) scenes[name].props(c, G, inn);
         c.strokeStyle = '#fff';
         const V = P.map(p => { const v = now(p, t); v.tall = p.tall; return v; }).sort((a, b) => a[1] - b[1]);
         for (const v of V) {
-          const [x, y, s] = v, al = v[9];
+          const [x, y, s] = v, al = v[9], q = Math.abs(v[12]);
           if (al < .02) continue;
-          const h = s * 3.05 * v.tall, r = s * .34, lean = v[10] + (clamp((px - x) / (G.W * .22), -1, 1) - v[10]) * eye;
-          c.globalAlpha = al; c.lineWidth = Math.max(1.2, s * .11);   // a white edge keeps people apart, like paper figures
+          const to = v[12] < 0 ? -1 : 1, h = s * 3.05 * v.tall, r = s * .36, up = s * 1.02 * q, tall = h + (s * 1.72 - h) * q, top = y - up - tall;
+          c.globalAlpha = al; c.lineWidth = Math.max(1.1, s * .12);   // a white edge keeps people apart, like paper figures
           c.fillStyle = rgb(v, 3);
-          c.beginPath(); c.roundRect(x - s / 2, y - h, s, h + v[11], [s * .46, s * .46, 0, 0]); c.stroke(); c.fill();
+          c.beginPath();
+          c.roundRect(x - s / 2, top, s, tall + v[11], [s * .46, s * .46, 0, 0]);
+          if (q > .02) {   // seated: the thigh and the leg
+            const lap = s * .95 * q, x0 = to > 0 ? x : x - s / 2 - lap, x1 = to > 0 ? x + s / 2 + lap - s * .48 : x - s / 2 - lap;
+            c.rect(x0, y - up - s * .56, s / 2 + lap, s * .56);
+            c.rect(x1, y - up - s * .3, s * .48, up + s * .3);
+          }
+          c.stroke(); c.fill();
           c.fillStyle = rgb(v, 6);
-          c.beginPath(); c.arc(x + lean * r * .62, y - h - r - s * .1, r, 0, 7); c.stroke(); c.fill();
+          c.beginPath(); c.arc(x + v[10] * r * .55, top - r - s * .1, r, 0, 7); c.stroke(); c.fill();
         }
         c.globalAlpha = 1;
-        if (seen && (t < TOTAL || Math.abs(eyeTo - eye) > .004 || (eye > .01 && eyeTo && cv.dataset.moving))) { delete cv.dataset.moving; wake(); }
+        if (out > 0 && was && was.front) { c.globalAlpha = out; was.front(c, G, out); }
+        if (scenes[name].front) { c.globalAlpha = inn; scenes[name].front(c, G, inn); }
+        c.globalAlpha = 1;
+        if (seen && t < TOTAL) wake();
       }
       const wake = () => { if (!raf) raf = requestAnimationFrame(draw); };
-      const api = {
+      new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) wake(); }, { rootMargin: '80px' }).observe(cv);
+      new ResizeObserver(() => { if (cv.clientWidth && (!G || cv.clientWidth !== G.W || cv.clientHeight !== G.H) && measure() && name) { P.forEach(p => { p.b = null; }); prev = name; aim(true); t0 = -1e6; wake(); } }).observe(cv);
+      return {
         go(to, instant) {
           if (!scenes[to] || (to === name && !instant)) return;
           if (!G && !measure()) { name = to; prev = to; return; }
@@ -2206,91 +2386,142 @@
           aim(instant || first);
           t0 = instant || first ? -1e6 : performance.now();
           wake();
-        },
-        get scene() { return name; }
+        }
       };
-      new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) wake(); }, { rootMargin: '80px' }).observe(cv);
-      new ResizeObserver(() => { if (cv.clientWidth && (!G || cv.clientWidth !== G.W || cv.clientHeight !== G.H) && measure() && name) { P.forEach(p => { p.b = null; }); prev = name; aim(true); t0 = -1e6; wake(); } }).observe(cv);
-      const host = cv.parentElement;
-      host.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || CALM.matches) return; px = e.clientX - cv.getBoundingClientRect().left; eyeTo = 1; cv.dataset.moving = 1; wake(); });
-      host.addEventListener('pointerleave', () => { eyeTo = 0; wake(); });
-      return api;
     }
-    const LILAC_FILL = '#ddd1e2', INK_LINE = '#1b1220';
     const ground = (c, G) => { c.fillStyle = INK_LINE; c.fillRect(0, G.H - 2, G.W, 1); };
+    const chair = (c, x, y, s, to) => { c.fillStyle = CHAIR; c.fillRect(x - to * s * .74 - s * .09, y - s * 2.2, s * .18, s * 2.2); c.fillRect(to > 0 ? x - s * .74 : x - s * .5, y - s * 1.02, s * 1.24, s * .17); };
+    const table = (c, a, b, y, s) => { c.fillStyle = '#fff'; c.fillRect(a - 1.5, y - s * 1.62 - 1.5, b - a + 3, s * 1.62 + 1.5); c.fillStyle = '#c9b8d0'; c.fillRect(a, y - s * 1.62, b - a, s * 1.62); c.fillStyle = 'rgb(56,5,56)'; c.fillRect(a, y - s * 1.62, b - a, Math.max(1.2, s * .17)); };
+
+    // A part of the page that stays while its steps go by. The step changes as soon as the page starts to move towards it
+    function steps(run, n, show) {
+      const sec = run.querySelector('section');
+      let at = -1, way = 0, far = 0;
+      function look() {
+        if (!run.offsetParent) return;
+        if (getComputedStyle(sec).position !== 'sticky') { if (at !== -2) { at = -2; show(-1); } return; }
+        const r = run.getBoundingClientRect(), p = clamp(-r.top / sec.offsetHeight, 0, n - 1);
+        if (r.top > window.innerHeight * 1.2 || r.bottom < -100) return;
+        if (!way || (p - far) * way > 0) { way = way || Math.sign(p - far); far = p; }
+        else if ((far - p) * way > .05) { way = -way; far = p; }
+        const to = at < 0 ? Math.round(p) : way < 0 ? Math.floor(p + .1) : Math.ceil(p - .1);
+        if (to !== at) { show(to, at); at = to; }
+      }
+      window.addEventListener('scroll', look, { passive: true });
+      new ResizeObserver(look).observe(run);
+    }
 
     // ---- Home: what we do --------------------------------------------------------
     (function() {
       const cv = document.getElementById('does-c');
       if (!cv) return;
       const items = all('.does-l li'), box = cv.closest('.does-b');
-      const N = 48;
-      const towers = G => { const per = G.small ? 4 : 8, w = G.W / per; return Array.from({ length: 8 }, (_, i) => ({ x: w * (i % per + .5), y: G.base - (G.small && i < 4 ? G.H * .4 : 0), w, f: [5, 8, 6, 10, 7, 9, 4, 8][i] })); };
+      const N = 48, size = G => Math.min(G.small ? clamp(G.W / 50, 6, 8) : clamp(G.W / 140, 7, 9.6), G.H / 14);
+      const towers = G => { const per = G.small ? 4 : 8, w = G.W / per; return Array.from({ length: 8 }, (_, i) => ({ x: w * (i % per + .5), y: G.base - (G.small && i < 4 ? G.H * .52 : 0), w, f: [6, 8, 7, 10, 7, 9, 5, 8][i] })); };
+      const team = G => Math.min(size(G), towers(G)[0].w / 10.4);
       const show = crowd(cv, N, {
-        // a talk: one speaker, forty-seven listeners
+        // a lecture hall with four people in conversation, the foyer, and a visit to an office (on a phone, the office is upstairs)
         talk: {
-          size: G => G.small ? 12.5 : Math.min(27, G.H / 13.5),
+          plan(G) {
+            const s = size(G), S = G.small, W = G.W, b = G.base, rows = S ? 13 : 19, x1 = W * (S ? .57 : .385);
+            return { s, b, rows, x1, up: S ? b - G.H * .54 : b, dx: (x1 - W * .012) / rows, rise: G.H * (S ? .15 : .4) / rows, deck: s * .9,
+              stage: (S ? [.635, .99] : [.43, .592]).map(v => v * W), desk: (S ? [.075, .6] : [.792, .938]).map(v => v * W),
+              wins: (S ? [.02, .66] : [.768, .998]).map(v => v * W), groups: S ? [[.755, 2], [.905, 3]] : [[.638, 3], [.686, 3], [.734, 3], [.978, 2]] };
+          },
           people(G) {
-            const s = this.size(G), rows = G.small ? 4 : 3, per = Math.ceil(47 / rows), w = G.W * (G.small ? .74 : .72) / per;
-            return Array.from({ length: N }, (_, i) => {
-              if (!i) return [G.W * .895, G.base - G.H * .2, s * 1.12, 1, -1];
-              const r = (i - 1) % rows, k = Math.floor((i - 1) / rows);
-              const up = (rows - 1 - r) * s * 1.55;
-              return [w * (k + .5 + (r % 2 ? .42 : 0)), G.base - up, s * (1 - (rows - 1 - r) * .07), 0, 1, up];
-            });
+            const p = this.plan(G), { s, b, up } = p, out = [], [a, z] = p.stage, [d0, d1] = p.desk;
+            for (let i = 0; i < p.rows; i++) out.push([p.x1 - (i + .5) * p.dx, b - i * p.rise, s, 0, .7, 0, 1]);
+            for (const [k, to] of [[.12, 1], [.32, 1], [.68, -1], [.88, -1]]) out.push([a + (z - a) * k, b - p.deck, s, 1, to * .7, 0, to]);
+            for (let i = 0; i < 8; i++) out.push([d0 + (d1 - d0) * (i + .5) / 8, up + s * .5, s, i % 4 === 2 ? 1 : 0, [.7, -.7, .4, -.7, .7, -.4, .7, -.7][i], -s * .5]);
+            out.push([d0 - s * .95, up, s, 0, .7, 0, 1], [d1 + s * .95, up, s, 0, -.7, 0, -1]);
+            for (const [x, m] of p.groups) for (let j = 0; j < m; j++) out.push([G.W * x + (j - (m - 1) / 2) * s * 1.75, up, s, (j + m) % 4 === 3 ? 1 : 0, j < m / 2 ? .8 : -.8]);
+            while (out.length < N) out.push([G.W * .5, b, s, 3]);
+            return out;
           },
           props(c, G, k) {
-            const h = G.H * .2 * k, x = G.W * .82, w = G.W * .15, s = this.size(G);
-            c.fillStyle = LILAC_FILL; c.fillRect(x, G.base - h, w, h);
-            c.fillStyle = 'rgb(56,5,56)'; c.fillRect(G.W * .895 - s * 1.9, G.base - h - s * 1.9 * k, s * .9, s * 1.9 * k);
+            const p = this.plan(G), { s, b, up } = p, [a, z] = p.stage, w = z - a, [w0, w1] = p.wins;
+            // the hall: one step for each row of seats
+            c.fillStyle = LILAC_FILL;
+            for (let i = 0; i < p.rows; i++) { const h = i * p.rise * clamp(k * 1.6 - i / p.rows * .6, 0, 1); if (h > 0) c.fillRect(p.x1 - (i + 1) * p.dx - .3, b - h, p.dx + .6, h); }
+            // the stage and its screen
+            c.fillRect(a - s, b - p.deck * k, w + 2 * s, p.deck);
+            const sh = G.H * (G.small ? .2 : .42), sy = b - p.deck - s * 4.4 - sh, sw = w * .74, sx = a + w * .13;
+            c.globalAlpha = k; c.fillRect(sx, sy, sw, sh);
+            c.fillStyle = '#fff'; for (let i = 0; i < 6; i++) { const h = sh * .62 * (.34 + i * .13) * k; c.fillRect(sx + sw * (.16 + i * .12), sy + sh * .82 - h, sw * .08, h); }
+            // the windows of the office, level with the screen
+            c.fillStyle = LILAC_FILL;
+            const m = G.small ? 6 : 5, ww = (w1 - w0) / m, wb = G.small ? up - s * 4.6 : sy + sh, wh = G.small ? Math.min(sh, wb - 4) : sh;
+            for (let i = 0; i < m; i++) c.fillRect(w0 + ww * i + 1.5, wb - wh, ww - 3, wh);
+            for (const q of this.people(G)) if (q[6]) chair(c, q[0], q[1], s, q[6]);
+            const t = a + w * .5; c.fillStyle = CHAIR; c.fillRect(t - s * .9, b - p.deck - s * .95, s * 1.8, s * .18); c.fillRect(t - s * .09, b - p.deck - s * .95, s * .18, s * .95);
+            c.globalAlpha = 1;
+            if (G.small) { c.fillStyle = INK_LINE; c.fillRect(0, up + 1, G.W * k, 1); }
             ground(c, G);
-          }
+          },
+          front(c, G) { const p = this.plan(G); table(c, ...p.desk, p.up, p.s); }
         },
-        // eight teams, each with five analysts and a mentor, in front of their deal
+        // eight teams at work, each with five analysts and a mentor, in front of their deal
         teams: {
           people(G) {
-            const T = towers(G), s = Math.min(T[0].w / 8.6, G.H / 17);
-            return Array.from({ length: N }, (_, i) => { const q = T[i % 8], j = Math.floor(i / 8); return [q.x + (j - 2.5) * s * 1.24, q.y, s, j ? 0 : 1, j < 3 ? .8 : -.8]; });
+            const T = towers(G), s = team(G);
+            return Array.from({ length: N }, (_, i) => {
+              const q = T[i % 8], j = i >> 3, x = q.x - s * .6;
+              return !j ? [x + s * 5.3, q.y, s, 1, -.8] : j < 4 ? [x + (j - 2) * s * 1.5, q.y + s * .5, s, 0, [.7, -.5, -.7][j - 1], -s * .5] : [x + (j < 5 ? -1 : 1) * s * 3.4, q.y, s, 0, j < 5 ? .7 : -.7, 0, j < 5 ? 1 : -1];
+            });
           },
           props(c, G, k) {
-            const T = towers(G), fh = G.H * (G.small ? .044 : .088);
+            const T = towers(G), s = team(G), fh = G.H * (G.small ? .042 : .088);
             T.forEach((q, i) => {
-              const n = q.f * clamp(k * 1.5 - i * .06, 0, 1);
+              const n = q.f * clamp(k * 1.5 - i * .06, 0, 1), w = Math.min(q.w * .42, 64);
               c.fillStyle = LILAC_FILL;
-              for (let f = 0; f < n; f++) { const part = Math.min(1, n - f); c.fillRect(q.x - q.w * .22, q.y - (f + part) * fh + 2, q.w * .44, fh * part - 2); }
+              for (let f = 0; f < n; f++) { const part = Math.min(1, n - f); c.fillRect(q.x - s * .6 - w / 2, q.y - (f + part) * fh + 1.5, w, fh * part - 1.5); }
+              c.globalAlpha = k;
+              for (const d of [-1, 1]) chair(c, q.x - s * .6 + d * s * 3.4, q.y, s, -d);
+              c.globalAlpha = 1;
             });
+            if (G.small) { c.fillStyle = INK_LINE; c.fillRect(0, T[0].y + 1, G.W * k, 1); }
             ground(c, G);
-          }
+          },
+          front(c, G) { const s = team(G); for (const q of towers(G)) table(c, q.x - s * 3.1, q.x + s * 1.9, q.y, s); }
         },
-        // ten sessions, ten steps
+        // ten sessions, ten steps: some go up, some sit down for a while
         steps: {
           people(G) {
-            const w = G.W / 10, s = Math.min(w / (G.small ? 3.5 : 6.6), G.H / 15);
-            return Array.from({ length: N }, (_, i) => { const st = i % 10, j = Math.floor(i / 10), rows = G.small ? 2 : 1, per = Math.ceil(5 / rows);
-              const col = G.small ? j % per : j, r = G.small ? Math.floor(j / per) : 0;
-              return [w * (st + .5) + (col - (per - 1) / 2) * s * 1.24 + (r ? s * .6 : 0), G.base - (st + 1) * G.H * .058 + r * 0, s * (r ? .92 : 1), (st + j) % 6 ? 0 : 1, 1]; });
+            const w = G.W / 10, s = Math.min(size(G), w / 4.4), h = G.H * .068, few = G.small;
+            return Array.from({ length: N }, (_, i) => {
+              const st = i % 10, j = Math.floor(i / 10), y = G.base - (st + 1) * h, x = w * st;
+              if (few && j > 2) return [x + w / 2, y, s, 3];
+              if (!((st * 3 + 1) % 4) && !j) return [x + s * .62, y + s * 1.02, s, 1, -.8, 0, -1];
+              return [x + w * (few ? .3 + j * .25 : .2 + j * .165) + (chance(i) - .5) * w * .07, y, s, (st + j) % 7 ? 0 : 1, chance(i + 40) > .3 ? .8 : -.8];
+            });
           },
           props(c, G, k) {
             const w = G.W / 10;
             c.fillStyle = LILAC_FILL;
-            for (let i = 0; i < 10; i++) { const h = (i + 1) * G.H * .058 * clamp(k * 1.7 - i * .07, 0, 1); c.fillRect(w * i, G.base - h, w + .6, h); }
+            for (let i = 0; i < 10; i++) { const h = (i + 1) * G.H * .068 * clamp(k * 1.7 - i * .07, 0, 1); c.fillRect(w * i, G.base - h, w + .6, h); }
             ground(c, G);
           }
         },
-        // engineers and business students, in pairs, all connected
+        // engineers and business students, in pairs, and the links between them (on a phone, on two floors)
         network: {
-          spot(G, i) { const rows = G.small ? 3 : 2, pairs = 24 / rows, p = Math.floor(i / 2), r = p % rows, k = Math.floor(p / rows), w = G.W / pairs, s = Math.min(w / 3.7, G.H / (G.small ? 14 : 11.5));
-            return [w * (k + .5) + (i % 2 ? 1 : -1) * s * .74, G.base - (rows - 1 - r) * G.H * (G.small ? .27 : .36), s, i % 2, i % 2 ? -1 : 1]; },
-          people(G) { return Array.from({ length: N }, (_, i) => this.spot(G, i)); },
+          plan(G) {
+            const S = G.small, per = S ? 9 : N / 2, w = G.W / per, s = Math.min(size(G), w / 4), top = (S ? G.H * .5 : G.H) - s * 5.4;
+            return { per, w, s, floors: S ? 2 : 1, top, y: f => G.base - (S && f ? G.H * .52 : 0) };
+          },
+          people(G) {
+            const p = this.plan(G);
+            return Array.from({ length: N }, (_, i) => { const q = i >> 1, f = Math.floor(q / p.per); return f < p.floors ? [p.w * (q % p.per + .5) + (i % 2 ? 1 : -1) * p.s * .85, p.y(f), p.s, i % 2, i % 2 ? -.8 : .8] : [p.w * (q % p.per + .5), G.base, p.s, 3]; });
+          },
           props(c, G, k) {
+            const p = this.plan(G), far = p.per > 12 ? 13 : 6, spans = p.per > 12 ? [3, 8, 2, 5, 13, 4, 6, 2, 10] : [2, 4, 1, 3, 6, 2, 5];
             if (k < .02) return;
-            c.strokeStyle = 'rgba(120,28,120,.42)'; c.lineWidth = 1.2;
-            for (let i = 0; i < N - 2; i++) {
-              const j = i + 3 + (i * 7) % 5; if (j >= N) continue;
-              const a = this.spot(G, i), b = this.spot(G, j), ya = a[1] - a[2] * 3.6, yb = b[1] - b[2] * 3.6, len = Math.hypot(b[0] - a[0], yb - ya) * 1.35;
-              c.setLineDash([len * k, len]); c.beginPath(); c.moveTo(a[0], ya); c.quadraticCurveTo((a[0] + b[0]) / 2, Math.min(ya, yb) - G.H * .13, b[0], yb); c.stroke();
+            c.strokeStyle = 'rgba(120,28,120,.5)'; c.lineWidth = 1;
+            for (let f = 0; f < p.floors; f++) for (let i = 0; i < p.per; i++) for (const d of [spans[(i + f * 3) % spans.length], i % 3 ? 0 : 2 + i % 4]) {
+              if (!d || i + d >= p.per) continue;
+              const r = p.w * d / 2, h = p.top * (.16 + .8 * Math.min(1, d / far)), x = p.w * (i + .5) + r, y = p.y(f) - p.s * 4.7, go = clamp(k * 1.5 - i / p.per * .5, 0, 1);
+              c.beginPath(); c.ellipse(x, y, r, h, 0, Math.PI, Math.PI * (1 + go)); c.stroke();
             }
-            c.setLineDash([]);
+            if (G.small) { c.fillStyle = INK_LINE; c.fillRect(0, p.y(1) + 1, G.W * k, 1); }
             ground(c, G);
           }
         }
@@ -2304,140 +2535,111 @@
         li.addEventListener('focusin', () => pick(li));
         li.addEventListener('animationend', e => { if (e.animationName === 'does-turn' && wide.matches) pick(items[(i + 1) % items.length]); });
       });
-      // on wide screens it goes round by itself until somebody points at it; on a phone, reading moves it
+      // on wide screens it goes round by itself until somebody points at it; on a phone there is one activity per screen
       const play = () => box.classList.toggle('play', near && !hold && wide.matches && !CALM.matches);
       const list = box.querySelector('.does-l');
       list.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hold = true; play(); } });
       list.addEventListener('pointerleave', () => { hold = false; play(); });
       list.addEventListener('focusin', () => { hold = true; play(); });
       list.addEventListener('focusout', () => { hold = false; play(); });
-      new IntersectionObserver(es => { near = es[es.length - 1].isIntersecting; play(); }, { threshold: .35 }).observe(cv);
-      const reading = new IntersectionObserver(es => { if (!wide.matches) es.forEach(x => { if (x.isIntersecting) pick(x.target); }); }, { rootMargin: '-62% 0px -30% 0px' });
-      items.forEach(li => reading.observe(li));
+      new IntersectionObserver(es => { near = es[es.length - 1].isIntersecting; play(); }, { threshold: .5 }).observe(cv);
+      steps(box.closest('.does-run'), items.length, i => { if (i >= 0) pick(items[i]); });
     })();
 
     // ---- Home: the Club in numbers -------------------------------------------------
     (function() {
       const cv = document.getElementById('nums-c'), run = document.getElementById('numbers');
       if (!cv) return;
-      const sec = run.querySelector('.nums'), items = all('.nums-l li', run), out = all('.counter', run), num = out.map(x => +x.dataset.target);
-      const [ALL, IN, DEALS, FIRMS] = num, PALE = ALL - IN;
-      const byX = (list, ids) => ids.slice().sort((a, b) => list[a][0] - list[b][0]);
-      const ids = Array.from({ length: ALL }, (_, i) => i);
-      // n people in rows, the back rows smaller and half hidden, as in a full room
-      const room = (G, n, rows, top, bottom) => {
-        const s = Math.min(G.W / (n / rows) * .8, (bottom - top) / 2.6), y0 = top + s * .74 * 4.1;
-        return i => {
-          const r = Math.floor((i + .5) / n * rows), a = Math.ceil(r * n / rows - .5), b = Math.ceil((r + 1) * n / rows - .5), f = rows > 1 ? r / (rows - 1) : 1, w = G.W / (b - a + .5);
-          const y = y0 + (bottom - y0) * Math.pow(f, 1.12);
-          return [w * (i - a + .5 + (r % 2 ? .5 : 0)) + Math.sin(i * 12.9) * w * .13, y, s * (.74 + f * .34), Math.min(bottom - y, s * 2)];
-        };
+      const items = all('.nums-l li', run), out = all('.counter', run), num = out.map(x => +x.dataset.target);
+      const [ALL, IN, DEALS] = num, PALE = ALL - IN, ids = Array.from({ length: ALL }, (_, i) => i);
+      // n people standing about, in twos and threes; the ones at the back are smaller
+      const about = (G, n, rows, deep, foot, s0, s1) => i => {
+        const r = Math.floor((i + .5) / n * rows), a = Math.ceil(r * n / rows - .5), b = Math.ceil((r + 1) * n / rows - .5), f = rows > 1 ? r / (rows - 1) : 1, w = G.W / (b - a), s = s0 + (s1 - s0) * f;
+        const three = (i - a) % 3, x = w * (i - a + .5 + (1 - three) * .2) + (chance(i) - .5) * w * .5 + Math.sin(i * .11 + r * 1.7) * w * .6;
+        return [clamp(x, s, G.W - s), Math.min(foot, foot - deep * (1 - f) + (chance(i + 300) - .5) * deep / rows * 1.1), s, 0, [.9, chance(i + 77) * 2 - 1, -.9][three]];
       };
-      const doors = G => { const rows = G.small ? 2 : 1, per = Math.ceil(FIRMS / rows), w = G.W / per, cell = G.base / rows; return Array.from({ length: FIRMS }, (_, i) => { const r = Math.floor(i / per), foot = cell * (r + 1); return { x: w * (i % per + .5), w, h: cell * (G.small ? .5 : .56), y: foot - cell * (G.small ? .33 : .35), foot: foot - (r + 1 < rows ? cell * .06 : 0) }; }); };
-      const deals = G => { const rows = G.small ? 2 : 1, per = Math.ceil(DEALS / rows), w = G.W / per; return Array.from({ length: DEALS }, (_, i) => { const r = Math.floor(i / per); return { x: w * (i % per + .5), y: G.base - (rows - 1 - r) * G.H * .52, w, h: G.H * (rows > 1 ? .38 : .86) * (.45 + .55 * Math.abs(Math.sin(i * 2.4 + .8))) }; }); };
+      const deals = G => { const rows = G.small ? 3 : G.W < 1100 ? 2 : 1, per = Math.ceil(DEALS / rows), w = G.W / per; return Array.from({ length: DEALS }, (_, i) => { const r = Math.floor(i / per); return { row: G.H / rows, x: w * (i % per + .5), y: G.base - (rows - 1 - r) * G.H * .98 / rows, w, h: Math.min(G.H, 380) / rows * (rows > 1 ? .84 : .96) * (.38 + .62 * Math.abs(Math.sin(i * 2.4 + .8))) }; }); };
       const show = crowd(cv, ALL, {
-        members: { people(G) {
-          const at = room(G, ALL, G.small ? 20 : 12, G.H * .05, G.base);
-          return ids.map(i => { const [x, y, s, more] = at(i); return [x, y, s, 0, 0, more]; });
-        } },
+        members: { people(G) { return ids.map(about(G, ALL, G.small ? 15 : 9, G.small ? Math.min(170, G.H - 40) : clamp(G.H * .42, 110, 170), G.base, G.small ? 4 : 6.2, G.small ? 6 : 8.8)); }, props: ground },
         // the analysts step forward
-        analysts: { people(G, of) {
-          const back = room(G, PALE, G.small ? 14 : 8, G.H * .05, G.base - G.H * (G.small ? .3 : .34)), front = room(G, IN, G.small ? 6 : 3, G.base - G.H * (G.small ? .3 : .42), G.base);
-          return ids.map(i => { const [x, y, s, more] = i < PALE ? back(i) : front(i - PALE); return [x, y, s, i < PALE ? 2 : 0, 0, more]; });
-        } },
+        analysts: { people(G) {
+          const back = about(G, PALE, G.small ? 11 : 7, G.small ? Math.min(110, G.H - 86) : clamp(G.H * .34, 86, 140), G.base - (G.small ? 46 : 40), G.small ? 4 : 6.2, G.small ? 5.4 : 8), front = about(G, IN, G.small ? 5 : 3, G.small ? 34 : 24, G.base, G.small ? 5.6 : 8.2, G.small ? 6 : 8.8);
+          return ids.map(i => { if (i >= PALE) return front(i - PALE); const q = back(i); q[3] = 2; return q; });
+        }, props: ground },
+        // thirty deals, a team of five for each
         deals: { people(G, of) {
-          const a = of('analysts'), D = deals(G), who = byX(a, ids.slice(PALE)), each = IN / DEALS, s = Math.min(D[0].w / 6.4, G.H / (G.small ? 24 : 11));
+          const a = of('analysts'), D = deals(G), who = ids.slice(PALE).sort((i, j) => a[i][0] - a[j][0]), each = IN / DEALS, s = Math.min(D[0].w / 6.7, 8.6, D[0].row / 8);
           const res = a.map(q => [q[0], q[1], q[2], 3, 0]);
-          who.forEach((i, o) => { const d = Math.min(DEALS - 1, Math.floor(o / each)), j = o - Math.floor(d * each), back = j > 4, m = back ? j - 5 : j, q = D[d];
-            res[i] = [q.x + (m - (back ? 1.5 : 2)) * s * 1.18, q.y - (back ? s * 1.5 : 0), s * (back ? .92 : 1), 0, m < 2 ? .7 : -.7, back ? s * 1.5 : 0]; });
+          who.forEach((i, o) => { const d = Math.min(DEALS - 1, Math.floor(o / each)), j = o - Math.floor(d * each), q = D[d]; res[i] = [q.x + (j - (each - 1) / 2) * s * 1.2, q.y, s, 0, j < 2 ? .8 : -.8]; });
           return res;
         }, props(c, G, k) {
+          const D = deals(G);
+          D.forEach((q, i) => { const h = q.h * clamp(k * 1.6 - i / DEALS * .6, 0, 1), fh = q.h / Math.round(q.h / (G.small ? 9 : 17)); c.fillStyle = LILAC_FILL; for (let y = 0; y < h - 1; y += fh) c.fillRect(q.x - q.w * .3, q.y - Math.min(h, y + fh) + 1.5, q.w * .6, Math.max(0, Math.min(fh, h - y) - 1.5)); });
+          c.fillStyle = INK_LINE; new Set(D.map(q => q.y)).forEach(y => { if (y < G.base) c.fillRect(0, y + 1, G.W * k, 1); });
           ground(c, G);
-          deals(G).forEach((q, i) => { const h = q.h * clamp(k * 1.6 - i / DEALS * .6, 0, 1), fh = q.h / 9; c.fillStyle = LILAC_FILL; for (let y = 0; y < h; y += fh) c.fillRect(q.x - q.w * .3, q.y - Math.min(h, y + fh) + 2, q.w * .6, Math.max(0, Math.min(fh, h - y) - 2)); });
-        } },
-        // ten doors, and the whole Club walking towards them
-        firms: { people(G, of) {
-          const a = of('deals'), D = doors(G), who = byX(a, ids.slice(PALE)), each = IN / FIRMS, res = a.map(q => q.slice());
-          const deep = Math.floor((Math.sqrt(8 * (each - 1) + 1) - 1) / 2) || 1, big = Math.min(D[0].w / (deep + 1) / 1.7, (D[0].foot - D[0].y) / 5.6);
-          who.forEach((i, o) => { const d = Math.min(FIRMS - 1, Math.floor(o / each)), q = D[d], j = o - Math.ceil(d * each), r = Math.floor((Math.sqrt(8 * j + 1) - 1) / 2), f = r / deep, s = big * (.56 + f * .44);
-            res[i] = [q.x + (j - r * (r + 1) / 2 - r / 2) * s * 1.62, q.y + 2 + (q.foot - q.y - 2) * Math.pow(f, 1.15), s, 0, 0]; });
-          return res;
-        }, props(c, G, k) {
-          if (k < .02) return;
-          const arch = (q, w, h) => { const r = Math.min(w / 2, h); c.beginPath(); c.roundRect(q.x - w / 2, q.y - h, w, h, [r, r, 0, 0]); };
-          doors(G).forEach((q, i) => {
-            const m = clamp(k * 1.5 - i / FIRMS * .5, 0, 1), w = Math.min(q.w * .46, q.h * .5), e = Math.max(3, w * .09);
-            c.fillStyle = LILAC_FILL; arch(q, w, q.h * m); c.fill();
-            c.strokeStyle = 'rgba(56,5,56,.55)'; c.lineWidth = 1; arch(q, w + e * 2, (q.h + e) * m); c.stroke();
-          });
         } }
       });
-      const NAMES = ['members', 'analysts', 'deals', 'firms'];
-      let at = -1, tick = 0;
+      const NAMES = ['members', 'analysts', 'deals'];
+      let tick = 0;
       function count(i, from) {
         cancelAnimationFrame(tick);
         const el = out[i], t = performance.now(), to = num[i];
-        const go = ts => { const k = clamp((ts - t) / 1500, 0, 1), v = 1 - Math.pow(1 - k, 4); el.textContent = Math.round(from + (to - from) * v); if (k < 1) tick = requestAnimationFrame(go); };
+        const go = ts => { const k = clamp((ts - t) / 1300, 0, 1), v = 1 - Math.pow(1 - k, 4); el.textContent = Math.round(from + (to - from) * v); if (k < 1) tick = requestAnimationFrame(go); };
         tick = requestAnimationFrame(go);
       }
-      function place() {
-        if (!sec.offsetParent) return;
-        const live = getComputedStyle(sec).position === 'sticky', r = run.getBoundingClientRect(), len = run.offsetHeight - window.innerHeight;
-        if (!live) { if (at !== 9) { at = 9; cancelAnimationFrame(tick); out.forEach((x, i) => { x.textContent = num[i]; }); show.go('analysts', true); } return; }
-        if (r.top > window.innerHeight * 1.2 || r.bottom < -100) return;
-        const to = clamp(Math.floor(-r.top / len * NAMES.length), 0, NAMES.length - 1);
-        if (to === at) return;
-        const from = at < 0 || at > 3 ? 0 : num[at];
-        items.forEach((x, i) => x.classList.toggle('on', i === to));
-        show.go(NAMES[to], at < 0 && to > 0);
-        out.forEach((x, i) => { if (i !== to) x.textContent = num[i]; });
-        if (at >= 0 || to === 0) count(to, from);
-        at = to;
-      }
       show.go('members', true);
-      window.addEventListener('scroll', place, { passive: true });
-      new ResizeObserver(place).observe(run);
+      steps(run, NAMES.length, (to, was) => {
+        if (to < 0) { cancelAnimationFrame(tick); out.forEach((x, i) => { x.textContent = num[i]; }); show.go('analysts', true); return; }   // everything on one screen
+        items.forEach((x, i) => x.classList.toggle('on', i === to));
+        show.go(NAMES[to], was < 0);
+        out.forEach((x, i) => { if (i !== to) x.textContent = num[i]; });
+        if (was >= 0 || !to) count(to, was >= 0 ? num[was] : 0);
+      });
     })();
 
-    // The names of the firms go round without a gap
+    // ---- Home: one year of events at a time -----------------------------------------
     (function() {
-      const u = document.querySelector('.firms-r ul');
-      if (!u) return;
-      const two = u.cloneNode(true);
-      two.setAttribute('aria-hidden', 'true');
-      u.after(two);
+      const buttons = all('.ev-p button'), lists = all('.ev-l .ev-y');
+      buttons.forEach(b => b.addEventListener('click', () => {
+        buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+        lists.forEach(l => l.classList.toggle('on', l.dataset.year === b.dataset.year));
+      }));
     })();
 
     // ---- Home: the building. It draws itself, and the pointer shows the real one ------
+    // A round window moves over the drawing and the photograph moves the other way inside it, so nothing has to be painted again.
     (function() {
       const hero = document.getElementById('hero');
       if (!hero) return;
-      const pic = hero.querySelector('.hero-p'), ph = pic.querySelector('.ph');
-      let x = 0, y = 0, r = 0, tx = 0, ty = 0, tr = 0, raf = 0, last = 0, tour = 0, inside = false;
+      const pic = hero.querySelector('.hero-p'), lens = pic.querySelector('.lens'), ph = lens.querySelector('img');
+      let x = 0, y = 0, o = 0, tx = 0, ty = 0, to = 0, raf = 0, last = 0, tour = 0, inside = false;
       const load = () => { if (ph.dataset.src) { ph.src = ph.dataset.src; delete ph.dataset.src; } };
       const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
+      const fit = () => { const w = pic.clientWidth, h = pic.clientHeight; if (w) { lens.style.setProperty('--w', w + 'px'); lens.style.setProperty('--h', h + 'px'); lens.style.setProperty('--r', Math.round(Math.min(w * .25, 280)) + 'px'); } };
+      new ResizeObserver(fit).observe(pic);
       function frame(ts) {
         const dt = Math.min(64, ts - last || 16); last = ts;
-        if (tour) {   // once, by itself: the light walks along the façade
-          const k = (ts - tour) / 5200, b = pic.getBoundingClientRect();
-          if (k >= 1 || inside) { tour = 0; if (!inside) tr = 0; }
-          else if (k >= 0) { tx = b.width * (.1 + .78 * k); ty = b.height * (.66 - .3 * k + Math.sin(k * 6) * .04); tr = Math.min(b.width * .17, 200) * Math.sin(Math.PI * Math.min(1, k * 1.02)); if (r < 2) { x = tx; y = ty; } }
+        if (tour) {   // once, by itself: the window goes along the façade
+          const k = (ts - tour) / 5200;
+          if (k >= 1 || inside) { tour = 0; if (!inside) to = 0; }
+          else if (k >= 0) { tx = pic.clientWidth * (.2 + .7 * k); ty = pic.clientHeight * (.62 - .3 * k + Math.sin(k * 6) * .04); to = Math.min(1, Math.sin(Math.PI * k) * 1.7); if (o < .02) { x = tx; y = ty; } }
         }
-        const f = 1 - Math.exp(-dt / 95), g = 1 - Math.exp(-dt / 260);
-        x += (tx - x) * f; y += (ty - y) * f; r += (tr - r) * g;
-        ph.style.setProperty('--x', x.toFixed(1) + 'px'); ph.style.setProperty('--y', y.toFixed(1) + 'px'); ph.style.setProperty('--r', Math.max(0, r).toFixed(1) + 'px');
-        ph.style.visibility = r > 1 ? 'visible' : 'hidden';
-        raf = tour || Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tr - r) > .4 ? requestAnimationFrame(frame) : 0;
+        const f = 1 - Math.exp(-dt / 90), g = 1 - Math.exp(-dt / 200);
+        x += (tx - x) * f; y += (ty - y) * f; o += (to - o) * g;
+        lens.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
+        ph.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,' + (-y).toFixed(2) + 'px,0)';
+        lens.style.opacity = o < .01 ? 0 : o.toFixed(3);
+        raf = tour || Math.abs(tx - x) + Math.abs(ty - y) > .1 || Math.abs(to - o) > .004 ? requestAnimationFrame(frame) : 0;
       }
       hero.addEventListener('pointermove', e => {
         if (e.pointerType !== 'mouse') return;
         load();
         const b = pic.getBoundingClientRect();
-        tx = e.clientX - b.left; ty = e.clientY - b.top; tr = Math.min(b.width * .24, 270);
-        if (r < 2) { x = tx; y = ty; }
+        tx = e.clientX - b.left; ty = e.clientY - b.top; to = 1;
+        if (o < .02) { x = tx; y = ty; }
         inside = true; wake();
       });
-      hero.addEventListener('pointerleave', () => { inside = false; tr = 0; wake(); });
+      hero.addEventListener('pointerleave', () => { inside = false; to = 0; wake(); });
       window.addEventListener('load', () => {
         if (!hero.offsetParent) return;
         setTimeout(load, 600);
@@ -2445,17 +2647,11 @@
       });
     })();
 
-    // ---- Deal Analyst: the scene --------------------------------------------
-    // A team turns into the price of a company, the price into five years of an LBO,
-    // the LBO into the slide you defend, and the slide back into the team.
-    // On the slide the reader answers "Would you invest?" and the committee asks back.
-    let handleDealAnalystScroll = () => {};
+    // ---- Deal Analyst: the slide -----------------------------------------------
+    // The reader answers "Would you invest?" and the committee asks back. The first time it fills in by itself (in the styles).
     (function() {
-      const run = document.getElementById('da-pinned-wrapper');
-      if (!run) return;
-      const stage = run.querySelector('.da-stage'), cv = document.getElementById('da-draw'), c = cv.getContext('2d');
-      const title = stage.querySelector('.da-head h1'), say = stage.querySelector('.da-say'), verbs = all('.da-verbs span', stage), caps = all('.da-caps p', stage);
-      const price = stage.querySelector('.da-price'), res = stage.querySelector('.da-res'), note = stage.querySelector('.da-note'), hint = stage.querySelector('.da-hint');
+      const deck = document.getElementById('da-memo');
+      if (!deck) return;
       // Default case of the Debt Structure Simulator, in €m (tools/debt-simulator/test/site.test.js checks these figures against its engine)
       const DEAL = { ev: [500, 538.1, 578.8, 622.2, 668.5, 717.9], netDebt: [265, 248.1, 227.6, 203.2, 174.9, 142.2], irr: 17.9, moic: 2.3, equityIn: 253, equityOut: 576 };
       // What the committee asks, worked out with the same engine and checked by the same test
@@ -2477,293 +2673,45 @@
         nine: { say: 'Buy and sell at 9x: 20.0% a year. Now convince the seller.', deal: CASES.nine, a: ['How to apply', 'apply'], b: ['Start again', 'start'] },
         eight: { say: 'Buy and sell at 8x: 23.4% a year. Now convince the seller.', deal: CASES.eight, a: ['How to apply', 'apply'], b: ['Start again', 'start'] }
       };
-      const PURPLE = [56, 5, 56], PLUM = [108, 20, 108], LILAC = [206, 188, 214], INK = '#1b1220', INK3 = '#6f6376', LINE = '#c9bdcd';
-      const mix = (a, b, k) => a + (b - a) * k;
-      const rgb = (a, b, k) => 'rgb(' + a.map((v, i) => Math.round(mix(v, b[i], k))).join(',') + ')';
-      const seg = (t, a, b) => { const k = clamp((t - a) / (b - a), 0, 1); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
-      const crest = new Image();
-      crest.src = 'assets/club-logo-192.png';
-      crest.onload = () => wake();
-
-      const quiz = document.getElementById('da-q'), ask = stage.querySelector('.da-ask'), [yes, no] = all('button', ask);
-      const [bIrr, bMoic] = all('b', res), io = res.querySelector('.da-io'), change = note.querySelector('a');
-      let shown = DEAL, was = DEAL, will = DEAL, since = 0, step = 'start';
-      function report() {
-        bIrr.textContent = shown.irr.toFixed(1) + '%';
-        bMoic.textContent = shown.moic.toFixed(1) + 'x';
-        io.innerHTML = '€' + Math.round(shown.equityIn) + 'm in, fees included.<br>€' + Math.round(shown.equityOut) + 'm out, five years later.';
+      const bars = all('.memo-b > div', deck), values = all('.memo-b b', deck), chart = deck.querySelector('.memo-c'), quiz = document.getElementById('da-q'), [yes, no] = all('button', deck);
+      const [irr, moic] = all('.memo-n b', deck), io = deck.querySelector('.memo-io'), change = deck.parentElement.querySelector('.da-note a'), KEYS = ['irr', 'moic', 'equityIn', 'equityOut'];
+      let shown = DEAL, step = 'start', id = 0;
+      function figures(x) {
+        irr.textContent = x.irr.toFixed(1) + '%';
+        moic.textContent = x.moic.toFixed(1) + 'x';
+        io.innerHTML = '€' + Math.round(x.equityIn) + 'm in, fees included.<br>€' + Math.round(x.equityOut) + 'm out, five years later.';
+        values.forEach((b, i) => { b.textContent = '€' + Math.round(x.ends[i]) + 'm'; });
       }
-      function turn(id, quietly) {
-        const s = TALK[id];
-        step = id;
-        quiz.innerHTML = s.say + (quietly ? '' : '<span class="sr-only"> The plan returns ' + s.deal.irr.toFixed(1) + '% a year, ' + s.deal.moic.toFixed(1) + ' times the money.</span>');
+      const ends = x => [x.ev[0], x.ev[5]];
+      function turn(to) {
+        const s = TALK[to], d = s.deal, was = { ...shown, ends: shown.ends || ends(shown) }, will = { ...d, ends: ends(d) }, t0 = performance.now();
+        step = to;
+        quiz.innerHTML = s.say + '<span class="sr-only"> The plan returns ' + d.irr.toFixed(1) + '% a year, ' + d.moic.toFixed(1) + ' times the money.</span>';
+        if (quiz.animate && !CALM.matches) quiz.animate({ opacity: [0, 1] }, { duration: 600, easing: 'ease' });
         yes.textContent = s.a[0]; no.textContent = s.b[0];
         no.classList.toggle('btn-line', !s.even);
-        change.href = simLink(s.deal.set || {}, 5.5);
-        was = shown; will = s.deal; since = performance.now();
-        if (quietly) { shown = will; since = 0; report(); }
-        else { if (quiz.animate) quiz.animate({ opacity: [0, 1] }, { duration: 600, easing: 'ease' }); wake(); }
+        change.href = simLink(d.set || {}, 5.5);
+        bars.forEach((b, i) => {
+          b.style.setProperty('--v', (d.ev[i] / DEAL.ev[5] * 100).toFixed(2) + '%');
+          b.style.setProperty('--d', (d.netDebt[i] / d.ev[i] * 100).toFixed(2) + '%');
+          b.style.setProperty('--p', (DEAL.ev[i] / DEAL.ev[5] * 100).toFixed(2) + '%');   // the plan you defended, still there as a line
+          b.classList.toggle('lost', DEAL.ev[i] - d.ev[i] > 8);
+        });
+        chart.setAttribute('aria-label', 'Bought for €' + Math.round(d.ev[0]) + 'm, €' + Math.round(d.netDebt[0]) + 'm of it borrowed. Sold after five years for €' + Math.round(d.ev[5]) + 'm, with €' + Math.round(d.netDebt[5]) + 'm of net debt left.');
+        cancelAnimationFrame(id);
+        const f = t => {
+          const k = CALM.matches ? 1 : clamp((t - t0) / 900, 0, 1), e = 1 - Math.pow(1 - k, 3), mix = (a, b) => a + (b - a) * e;
+          shown = k === 1 ? will : { ...will, ends: was.ends.map((v, i) => mix(v, will.ends[i])) };
+          if (k < 1) for (const n of KEYS) shown[n] = mix(was[n], will[n]);
+          figures(shown);
+          if (k < 1) id = requestAnimationFrame(f);
+        };
+        id = requestAnimationFrame(f);
       }
       const reply = k => { const to = TALK[step][k][1]; to === 'apply' ? glideToElement(document.getElementById('da-application-section')) : turn(to); };
       yes.addEventListener('click', () => reply('a'));
       no.addEventListener('click', () => reply('b'));
       change.href = simLink({}, 5.5);
-
-      let live = false, W = 0, H = 0, G = null, now = 0, goal = 0, raf = 0, last = 0, born = 0, counted = 0, look = 0, lookGoal = 0;
-
-      function measure() {
-        const r = stage.getBoundingClientRect();
-        if (!r.width) return false;
-        live = getComputedStyle(stage).position === 'sticky';
-        stage.classList.toggle('still', !live);
-        if (!live) [say, price, res, note, hint, ask].forEach(el => el.removeAttribute('style'));
-        W = cv.clientWidth; H = cv.clientHeight;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-        c.setTransform(dpr, 0, 0, dpr, 0, 0);
-        title.style.transform = 'none';
-        const nav = document.getElementById('navbar').offsetHeight, small = W < 760, low = !small && H < 680;   // low: the title makes room, as on a phone
-        const pad = title.getBoundingClientRect().left - r.left;
-        const tb = title.getBoundingClientRect(), size = parseFloat(getComputedStyle(title).fontSize);
-        const sayTop = nav + (small ? 28 : low ? 24 : clamp(H * .105, 78, 104));
-        const words = say.firstElementChild;
-        words.style.fontSize = note.style.top = '';
-        if (live) {
-          say.style.top = sayTop + 'px';
-          if (low) {   // the link to the simulator shares the line with the big words
-            const fs = Math.min(parseFloat(getComputedStyle(words).fontSize), (W - 2 * pad - 290) / 13.8);
-            words.style.fontSize = fs.toFixed(1) + 'px';
-            note.style.top = (sayTop + fs * .86 - 18).toFixed(1) + 'px';
-          }
-        }
-        const base = H - (small ? 84 : clamp(H * .085, 54, 84));
-        const top = live ? sayTop + say.offsetHeight + (small ? 18 : 30) : nav + 200;
-        const R = { x: pad, w: W - 2 * pad, top, base, h: base - top };
-        // the tower
-        const tw = small ? R.w * .5 : Math.min(R.w * .3, 400), tx = small ? pad + 34 : pad + R.w * .3;
-        const sA = Math.min(small ? R.h - 104 : R.h, small ? 420 : 480) / 500;
-        // five years
-        const cw = small ? R.w * .115 : Math.min(R.w * .088, 118), gap = (R.w - 6 * cw) / 5, sB = (R.h - 30) / 718;
-        // the slide
-        const sh = Math.min(R.h, small ? R.w * 1.32 : R.w * .5), sw = small ? R.w : Math.min(R.w, Math.max(sh * 1.9, 720));
-        const S = { x: pad + (R.w - sw) / 2, y: base - sh - (small ? 0 : (R.h - sh) * .55), w: sw, h: sh };
-        const q = small ? 18 : clamp(Math.min(sw * .045, sh * .085), 18, 46), chartW = small ? sw - 2 * q : sw * .5 - q;
-        const tight = small && sh < 400;
-        const chartH = small ? sh * (tight ? .36 : .4) : Math.min(sh * .6, sh - 2 * q - 68), sBase = small ? S.y + sh * (tight ? .62 : .58) : S.y + sh - q - 22;
-        res.classList.toggle('tight', tight);
-        // the team
-        const step = small ? R.w / 6 : Math.min(R.w / 7.4, 128), bw = step * (small ? .6 : .52), hr = bw * .33;
-        const teamW = step * 6 + step * .5, teamX = small ? pad + (R.w - step * 6) / 2 : W - pad - teamW + step * .1;
-        G = { small, fade: small || low, pad, R, S, tw, tx, sA, cw, gap, sB, q, chartW, chartH, sBase, sC: chartH / 718, step, bw, hr, teamX,
-          title: { y: tb.top - r.top, k: (small ? 17 : 26) / size, to: nav + (small ? 20 : clamp(H * .035, 24, 34)) } };
-        // results sit on the right of the slide (below the chart on a phone)
-        if (!live) return true;
-        res.style.left = (small ? S.x + q : S.x + sw * .57) + 'px';
-        res.style.top = (small ? sBase + (tight ? 25 : 34) : S.y + q + (sh * .1)) + 'px';
-        res.style.width = (small ? sw - 2 * q : sw * .43 - q) + 'px';
-        // the answer: at the foot of the slide (under it on a phone, next to the thumb)
-        ask.style.left = small ? pad + 'px' : res.style.left;
-        ask.style.width = small ? R.w + 'px' : res.style.width;
-        ask.style.top = (small ? base + 15 : S.y + sh - q - 46) + 'px';
-        // on a low screen the figures shrink until everything fits
-        res.style.removeProperty('--n');
-        bIrr.textContent = '20.0%';   // the widest of them all
-        const most = parseFloat(getComputedStyle(bIrr).fontSize), rows = small ? 1.02 : 2.04;
-        const room = (small ? S.y + sh - 14 : S.y + sh - q - 62) - parseFloat(res.style.top), over = res.offsetHeight - room;
-        let n = most;
-        if (over > 0) {
-          n -= over / rows;
-          if (n < (small ? 32 : 42)) { res.classList.add('tight'); n = small ? n : room / rows; }
-        }
-        n = Math.min(n, most - Math.max(0, res.scrollWidth - res.clientWidth) / 1.95);
-        if (n < most) res.style.setProperty('--n', Math.max(small ? 30 : 38, n).toFixed(1) + 'px');
-        bIrr.textContent = shown.irr.toFixed(1) + '%';
-        price.style.left = (small ? pad : tx + tw + 44) + 'px';
-        price.style.top = (base - 500 * sA - (small ? 96 : 0)) + 'px';
-        return true;
-      }
-
-      // heights of the six people: the mentor first, then five analysts
-      const TALL = [1.02, .9, 1.04, .84, .97, .91];
-      function person(i) {
-        const g = G, cx = g.teamX + g.step * (i + .5) + (g.small || !i ? 0 : g.step * .42), bh = Math.min(g.bw * 3.05, g.R.base * .3) * TALL[i];
-        const eye = clamp((look * W - cx) / W * 22, -g.hr * .28, g.hr * .28);
-        return { body: [cx - g.bw / 2, g.R.base - bh, g.bw, bh, g.bw * .46], head: [cx - g.hr + eye, g.R.base - bh - g.hr * 2 - g.bw * .1, g.hr * 2, g.hr * 2, g.hr] };
-      }
-      const between = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
-      function block(b, fill, foot) {   // foot: square feet, round shoulders
-        const w = Math.max(0, b[2]), h = Math.max(0, b[3]);
-        if (w < .3 || h < .3) return;
-        const r = Math.min(b[4] || 0, w / 2, h / 2);
-        c.fillStyle = fill;
-        c.beginPath();
-        if (r < .4) c.rect(b[0], b[1], w, h);
-        else c.roundRect(b[0], b[1], w, h, foot ? [r, r, 0, 0] : r);
-        c.fill();
-      }
-      function word(t, x, y, o = {}) {
-        if ((o.a ?? 1) <= .01) return;
-        c.globalAlpha = o.a ?? 1;
-        c.font = (o.w || 600) + ' ' + (o.s || 15) + 'px "Plus Jakarta Sans", sans-serif';
-        c.fillStyle = o.c || INK3;
-        c.textAlign = o.al || 'center';
-        c.fillText(t, x, y);
-        c.globalAlpha = 1;
-      }
-
-      function draw(t, intro) {
-        const g = G, R = g.R, base = R.base;
-        c.clearRect(0, 0, W, H);
-        // the slide behind everything
-        const sheet = seg(t, 2.78, 3.12) * (1 - seg(t, 4.32, 4.55));
-        if (sheet > .01) {
-          const s = g.S;
-          c.save();
-          c.globalAlpha = sheet;
-          c.fillStyle = '#fff';
-          c.save();   // the shadow only around the paper, or it would show through while it fades
-          c.beginPath(); c.rect(0, 0, W, H); c.rect(s.x, s.y, s.w, s.h); c.clip('evenodd');
-          c.shadowColor = 'rgba(38,2,38,.28)'; c.shadowBlur = 44; c.shadowOffsetY = 22;
-          c.fillRect(s.x, s.y, s.w, s.h);
-          c.restore();
-          c.fillRect(s.x, s.y, s.w, s.h);
-          c.strokeStyle = LINE; c.lineWidth = 1; c.strokeRect(s.x + .5, s.y + .5, s.w - 1, s.h - 1);
-          c.fillStyle = INK; c.textAlign = 'left';
-          c.font = '400 ' + (g.small ? Math.min(19, (s.w - 2 * g.q - 34) / 13) : clamp(s.w * .027, 18, 27)) + 'px "Playfair Display", serif';
-          c.fillText('Investment recommendation', s.x + g.q, s.y + g.q + (g.small ? 10 : 12));
-          const k = g.small ? 30 : clamp(s.w * .05, 34, 50);
-          if (crest.complete && crest.naturalWidth) c.drawImage(crest, s.x + s.w - g.q - k + 6, s.y + g.q - k * .42, k, k);
-          c.restore();
-        }
-        // the ground
-        const ground = 1 - sheet;
-        if (ground > .01) { c.globalAlpha = ground; c.fillStyle = INK; c.fillRect(R.x, base, R.w, 1); c.globalAlpha = 1; }
-
-        if (t < 1.8) {
-          // 1. people -> ten floors, €50m each
-          const fh = 50 * g.sA, gp = mix(Math.max(3, fh * .1), 0, seg(t, 1.42, 1.62));
-          const m = person(0), gone = seg(t, .1, .5);
-          if (gone < 1) {
-            const up = intro ? seg(intro, 0, .7) : 1, k = (1 - gone) * up;
-            block([m.body[0], mix(base, m.body[1], k), m.body[2], (base - m.body[1]) * k, m.body[4]], rgb(PLUM, PLUM, 0), true);
-            c.globalAlpha = k; block([m.head[0], mix(base, m.head[1], k), m.head[2], m.head[3], m.head[4]], rgb(LILAC, LILAC, 0)); c.globalAlpha = 1;
-          }
-          let landed = 0;
-          if (t > 1.62) block([g.tx, base - 500 * g.sA, g.tw, 500 * g.sA, 0], rgb(PURPLE, PURPLE, 0));   // one solid block once the floors have closed up
-          else for (let f = 0; f < 10; f++) {
-            const isHead = f > 4, p = person(isHead ? 10 - f : f + 1), from = isHead ? p.head : p.body;
-            const a = .14 + f * .062, k = seg(t, a, a + .5);
-            const to = [g.tx, base - (f + 1) * fh + gp, g.tw, fh - gp, 0];
-            let b = between(from, to, k);
-            if (intro && k === 0) { const who = isHead ? 10 - f : f + 1, up = seg(intro, who * .1, .7 + who * .1); b = isHead ? [b[0], mix(base, b[1], up), b[2], b[3], b[4]] : [b[0], mix(base, b[1], up), b[2], b[3] * up, b[4]]; c.globalAlpha = isHead ? clamp(up * 1.6 - .5, 0, 1) : 1; }
-            block(b, rgb(isHead ? LILAC : PURPLE, PURPLE, k), !isHead && k < .98);
-            c.globalAlpha = 1;
-            if (k > .985) landed++;
-            word((f + 1) + 'x', g.tx - (g.small ? 10 : 16), base - f * fh - fh / 2 + 5, { al: 'right', s: g.small ? 12 : 14, a: seg(t, a + .4, a + .55) * (1 - seg(t, 1.42, 1.56)) });
-          }
-          const n = t > 1.62 ? 10 : Math.max(1, landed);
-          if (n !== counted) { counted = n; price.firstElementChild.textContent = '€' + n * 50 + 'm'; price.querySelector('i').textContent = n; }
-          // the part that is borrowed comes down from the top
-          const d = seg(t, 1.46, 1.74) * DEAL.netDebt[0] * g.sA;
-          if (d > 0) block([g.tx, base - 500 * g.sA + gp, g.tw, Math.max(0, d - gp), 0], rgb(LILAC, LILAC, 0));
-        } else {
-          // 2. five years, 3. the slide, 4. people again
-          const kC = seg(t, 2.78, 3.2), teamK = i => seg(t, 4.34 + i * .035, 4.9 + i * .035), kQ = seg(t, 2.86, 3.06);
-          for (let i = 0; i < 6; i++) {
-            const grow = i ? seg(t, 1.92 + i * .1, 2.34 + i * .1) : 1, k0 = seg(t, 1.8, 2.2);
-            const ev = mix(DEAL.ev[i], shown.ev[i], kQ), nd = mix(DEAL.netDebt[i], shown.netDebt[i], kQ);
-            const xB = R.x + i * (g.cw + g.gap), hB = ev * g.sB * grow, dB = nd * g.sB * grow;
-            let x = xB, w = g.cw, h = hB, d = dB, y0 = base;
-            if (!i) { x = mix(g.tx, xB, k0); w = mix(g.tw, g.cw, k0); h = mix(500 * g.sA, hB, k0); d = mix(nd * g.sA, dB, k0); }
-            // into the slide
-            const cc = g.chartW / 6, bx = g.S.x + g.q + cc * i;
-            x = mix(x, bx, kC); w = mix(w, cc * .68, kC); h = mix(h, ev * g.sC, kC); d = mix(d, nd * g.sC, kC); y0 = mix(y0, g.sBase, kC);
-            const kD = teamK(i), p = person(i);
-            block(between([x, y0 - h + d, w, h - d, 0], p.body, kD), rgb(PURPLE, i ? PURPLE : PLUM, kD), true);
-            block(between([x, y0 - h, w, d, 0], p.head, kD), rgb(LILAC, LILAC, 0));
-            const lost = (DEAL.ev[i] - ev) * g.sC;   // the plan you defended, still there as a line
-            if (kC > .99 && lost > 5) { c.globalAlpha = sheet * clamp((lost - 5) / 14, 0, 1); c.fillStyle = '#a58fae'; c.fillRect(x, y0 - DEAL.ev[i] * g.sC, w, 1.5); c.globalAlpha = 1; }
-            const la = grow * (i ? 1 : k0) * (1 - seg(t, 4.3, 4.46)), fs = g.small ? 12 : 15;
-            if (!g.small || !i || i === 5) word('€' + Math.round(ev) + 'm', x + w / 2, y0 - h - (g.small ? 8 : 11), { a: la * (kC > .02 && !g.small ? 1 - seg(t, 2.8, 2.95) + ((!i || i === 5) ? seg(t, 3.05, 3.2) : 0) : 1), s: fs, c: INK });
-            word(i ? (i === 5 ? 'Sell' : g.small || kC > .5 ? String(i) : 'Year ' + i) : 'Buy', x + w / 2, y0 + (g.small ? 19 : 24), { a: la, s: g.small ? 12 : 14 });
-          }
-          if (sheet > .01) { c.globalAlpha = sheet; c.fillStyle = INK; c.fillRect(g.S.x + g.q, g.sBase, g.chartW - g.chartW / 6 * .32, 1); c.globalAlpha = 1; }
-          // people get their names
-          const nm = seg(t, 4.9, 5.12), P = [0, 1, 5].map(i => { const b = person(i).body; return b[0] + b[2] / 2; });
-          word('Mentor', P[0], base + (g.small ? 20 : 28), { a: nm, s: g.small ? 13 : 15 });
-          word('Analysts', (P[1] + P[2]) / 2, base + (g.small ? 20 : 28), { a: nm, s: g.small ? 13 : 15 });
-        }
-        // what each color means
-        const key = seg(t, 1.62, 1.78) * (1 - seg(t, 2.74, 2.86));
-        if (key > .01) {
-          const onTower = 1 - seg(t, 1.8, 1.95), after = seg(t, 2.1, 2.25), x = g.tx + g.tw + (g.small ? 14 : 32), s = g.small ? 13 : 16;
-          word('Net debt, €265m', x, base - 500 * g.sA + DEAL.netDebt[0] * g.sA / 2 + 5, { al: 'left', a: key * onTower, s, c: INK });
-          word('Equity, €235m', x, base - 235 * g.sA / 2 + 5, { al: 'left', a: key * onTower, s, c: INK });
-          if (after > .01) {
-            c.globalAlpha = key * after;
-            const y = R.top + (g.small ? 2 : 8);
-            c.fillStyle = rgb(LILAC, LILAC, 0); c.fillRect(R.x, y, 11, 11);
-            c.fillStyle = rgb(PURPLE, PURPLE, 0); c.fillRect(R.x + 96, y, 11, 11);
-            word('Net debt', R.x + 18, y + 10, { al: 'left', a: key * after, s: 14 });
-            word('Equity value', R.x + 114, y + 10, { al: 'left', a: key * after, s: 14 });
-          }
-        }
-        c.globalAlpha = 1;
-
-        // words
-        if (!live) return;
-        const k = seg(t, 0, .5), T = g.title;
-        title.style.opacity = g.fade ? 1 - seg(t, .1, .38) : 1;
-        title.style.transform = 'translate3d(0,' + mix(0, T.to - T.y, k).toFixed(2) + 'px,0) scale(' + mix(1, T.k, k).toFixed(4) + ')';
-        const on = t < 1.42 ? 0 : t < 2.76 ? 1 : t < 4.34 ? 2 : 3;
-        say.style.opacity = seg(t, .34, .6);
-        verbs.forEach((v, i) => v.classList.toggle('on', i === on));
-        caps.forEach((v, i) => v.classList.toggle('on', i === on));
-        price.style.opacity = seg(t, .3, .55) * (1 - seg(t, 1.42, 1.56));
-        res.style.opacity = seg(t, 3.08, 3.3) * (1 - seg(t, 4.26, 4.4));
-        const at = seg(t, 3.12, 3.34) * (1 - seg(t, 4.24, 4.36));
-        ask.style.opacity = at; ask.style.visibility = at > .05 ? 'visible' : 'hidden';
-        const nt = seg(t, 1.8, 2) * (1 - (g.small ? seg(t, 2.78, 2.94) : seg(t, 4.26, 4.4)));
-        note.style.opacity = nt; note.style.visibility = nt > .05 ? 'visible' : 'hidden';
-        hint.style.opacity = 1 - seg(t, .02, .16);
-      }
-
-      const END = 5.35;
-      function tick(ts) {
-        raf = 0;
-        if (!G && !measure()) return;
-        const dt = Math.min(64, ts - last || 16);
-        last = ts;
-        now += (goal - now) * (1 - Math.exp(-dt / 120));
-        if (since) {
-          const k = clamp((ts - since) / 950, 0, 1), e = seg(k, 0, 1);
-          shown = k === 1 ? will : { ev: was.ev.map((v, i) => mix(v, will.ev[i], e)), netDebt: was.netDebt.map((v, i) => mix(v, will.netDebt[i], e)) };
-          if (k === 1) since = 0;
-          else for (const n of ['irr', 'moic', 'equityIn', 'equityOut']) shown[n] = mix(was[n], will[n], e);
-          report();
-        }
-        if (step !== 'start' && (now < 2.6 || now > 5.05)) turn('start', true);   // gone from the slide: next time the question is open again
-        look += (lookGoal - look) * (1 - Math.exp(-dt / 160));
-        const intro = born ? (ts - born) / 1000 : 0, opening = born && intro < 1.4;
-        draw(now, opening ? intro : 0);
-        if (Math.abs(goal - now) > .0006 || opening || since || Math.abs(lookGoal - look) > .002) raf = requestAnimationFrame(tick);
-        else { now = goal; last = 0; }
-      }
-      const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
-      function place(first) {
-        if (!stage.offsetParent) return;
-        const r = run.getBoundingClientRect(), len = run.offsetHeight - window.innerHeight;
-        if (r.bottom < -200 && !first) return;
-        goal = live ? clamp(-r.top / len, 0, 1) * END : 0;
-        if (first || !live) now = goal;
-        wake();
-      }
-      handleDealAnalystScroll = () => { if (measure()) { place(true); born = goal < .05 && !CALM.matches && window.scrollY < 40 ? performance.now() : 0; } };
-      window.addEventListener('scroll', () => place(false), { passive: true });
-      new ResizeObserver(() => { if (stage.offsetParent && (cv.clientWidth !== W || cv.clientHeight !== H) && measure()) place(true); }).observe(stage);
-      if (document.fonts) document.fonts.ready.then(() => { if (measure()) wake(); });
-      stage.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { lookGoal = e.clientX / W; if (now < .3 || now > 4.8) wake(); } });
-      look = lookGoal = .3;
     })();
 
     // ---- Resources: look a term up -------------------------------------------
@@ -3146,26 +3094,9 @@
     (function() {
       const who = document.getElementById('say-who'), what = document.getElementById('say-what');
       if (!who) return;
-      const line = who.closest('.say-s'), box = document.createElement('span');
-      box.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;left:0;top:0';
-      box.className = 'pick';
-      line.style.position = 'relative';
-      line.append(box);
       const text = s => s.options[s.selectedIndex].text;
-      function fit() {
-        [who, what].forEach(s => {
-          const f = getComputedStyle(s);
-          box.style.font = f.font;
-          box.style.letterSpacing = f.letterSpacing;
-          box.textContent = text(s);
-          const w = box.getBoundingClientRect().width;
-          if (w) s.style.width = Math.ceil(w + parseFloat(f.paddingRight) + 4) + 'px';
-        });
-        box.textContent = '';
-      }
       const mail = document.getElementById('say-mail'), wa = document.getElementById('say-wa'), da = document.getElementById('say-da');
       function write() {
-        fit();
         const k = what.selectedIndex;   // 0 join, 1 become an analyst
         mail.href = 'mailto:comillaspevcclub@comillas.edu?subject=' + encodeURIComponent(what.value) +
           '&body=' + encodeURIComponent('Hello,\n\nI am ' + text(who) + ' and I would like to ' + text(what) + '.\n\n');
@@ -3175,10 +3106,79 @@
         da.classList.toggle('btn-line', k !== 1);
         mail.classList.toggle('btn-line', k < 2);
       }
-      who.addEventListener('change', write);
-      what.addEventListener('change', write);
-      new ResizeObserver(fit).observe(line);
-      if (document.fonts) document.fonts.ready.then(fit);
+
+      // The list of the browser takes the size of the sentence, so the page has its own. The <select> stays underneath and keeps the answer.
+      [who, what].forEach((s, n) => {
+        const pick = s.parentElement, b = document.createElement('button'), list = document.createElement('ul'), name = s.getAttribute('aria-label');
+        let on = -1, open = false, typed = '', timer = 0;
+        b.type = 'button'; b.className = 'pick-b'; list.className = 'pick-l';
+        b.setAttribute('aria-haspopup', 'listbox'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'pick-' + n);
+        list.id = 'pick-' + n; list.tabIndex = -1; list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', name);
+        const items = [...s.options].map((o, i) => {
+          const li = document.createElement('li');
+          li.id = 'pick-' + n + '-' + i; li.textContent = o.text; li.setAttribute('role', 'option');
+          list.append(li);
+          return li;
+        });
+        s.classList.add('pick-s'); s.tabIndex = -1; s.setAttribute('aria-hidden', 'true');
+        pick.append(b, list);
+        const show = () => { b.textContent = text(s); b.setAttribute('aria-label', name + ': ' + text(s)); items.forEach((li, i) => li.setAttribute('aria-selected', i === s.selectedIndex)); };
+        const mark = i => { on = (i + items.length) % items.length; items.forEach((li, j) => li.classList.toggle('on', j === on)); list.setAttribute('aria-activedescendant', items[on].id); };
+        function close(back) {
+          if (!open) return;
+          open = false;
+          pick.classList.remove('open');
+          b.setAttribute('aria-expanded', 'false');
+          document.removeEventListener('pointerdown', outside);
+          if (back) b.focus({ preventScroll: true });
+        }
+        const outside = e => { if (!pick.contains(e.target)) close(); };
+        function start() {
+          open = true;
+          pick.classList.add('open');
+          list.style.left = '0';
+          const r = pick.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, nav = document.getElementById('navbar').offsetHeight;
+          list.style.maxHeight = Math.max(180, vh - nav - r.height - 36) + 'px';
+          list.style.left = Math.round(Math.min(0, vw - 16 - list.offsetWidth - r.left)) + 'px';
+          const over = Math.min(r.bottom + 10 + list.offsetHeight + 14 - vh, r.top - nav - 10);   // no room below: the page makes it
+          if (over > 0) glidePage(window.scrollY + over);
+          b.setAttribute('aria-expanded', 'true');
+          mark(s.selectedIndex);
+          list.focus({ preventScroll: true });
+          document.addEventListener('pointerdown', outside);
+        }
+        function choose(i) {
+          const w = b.offsetWidth;
+          if (i !== s.selectedIndex) {
+            s.selectedIndex = i;
+            show();
+            s.dispatchEvent(new Event('change', { bubbles: true }));
+            if (b.animate && !CALM.matches) b.animate({ width: [w + 'px', b.offsetWidth + 'px'] }, { duration: 500, easing: 'cubic-bezier(.22,.7,.12,1)' });
+          }
+          close(true);
+        }
+        b.addEventListener('click', () => open ? close(true) : start());
+        b.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); start(); } });
+        list.addEventListener('pointermove', e => { const i = items.indexOf(e.target.closest('li')); if (i >= 0 && i !== on) mark(i); });
+        list.addEventListener('click', e => { const i = items.indexOf(e.target.closest('li')); if (i >= 0) choose(i); });
+        list.addEventListener('focusout', () => setTimeout(() => { if (open && !pick.contains(document.activeElement)) close(); }));
+        list.addEventListener('keydown', e => {
+          const go = { ArrowDown: on + 1, ArrowUp: on - 1, Home: 0, End: items.length - 1 }[e.key];
+          if (go !== undefined) mark(go);
+          else if (e.key === 'Enter' || e.key === ' ') choose(on);
+          else if (e.key === 'Escape') { close(true); e.stopPropagation(); }
+          else if (e.key === 'Tab') { close(true); return; }
+          else if (e.key.length === 1 && !e.metaKey && !e.ctrlKey) {   // by its first letters
+            clearTimeout(timer); timer = setTimeout(() => { typed = ''; }, 700);
+            typed += e.key.toLowerCase();
+            const i = items.findIndex(li => li.textContent.toLowerCase().replace(/^an? /, '').startsWith(typed.replace(/^an? /, '')));
+            if (i >= 0) mark(i);
+          } else return;
+          e.preventDefault();
+        });
+        s.addEventListener('change', () => { show(); write(); });
+        show();
+      });
       write();
 
       const copy = document.getElementById('copy-mail');
@@ -3187,15 +3187,45 @@
         const done = t => { copy.textContent = t; setTimeout(() => { copy.textContent = 'Copy'; }, 2200); };
         copyText('comillaspevcclub@comillas.edu').then(() => done('Copied'), () => done('Not copied'));
       });
+    })();
 
-      // the photograph takes over from the drawing where the pointer goes
-      const pic = document.querySelector('#icade .icade-p'), ph = pic.querySelector('.ph');
-      pic.addEventListener('pointermove', e => {
-        const r = pic.getBoundingClientRect();
-        pic.classList.add('on');
-        ph.style.clipPath = 'inset(0 0 0 ' + clamp((e.clientX - r.left) / r.width * 100, 0, 100).toFixed(1) + '%)';
+    // ---- Contact: the drawing on one side, the photograph on the other -----------
+    // The border follows the pointer (or a finger, or the arrow keys). Only three layers move, so nothing is painted again.
+    (function() {
+      const box = document.getElementById('icade');
+      if (!box) return;
+      const pic = box.querySelector('.icade-p'), ph = pic.querySelector('.ph'), img = ph.querySelector('img'), cut = pic.querySelector('.cut');
+      let at = 1, to = 1, slow = 420, raf = 0, last = 0, W = 0, held = false, met = false;
+      function put() {
+        const d = window.devicePixelRatio || 1, x = Math.round(at * W * d) / d;
+        ph.style.transform = cut.style.transform = 'translate3d(' + x + 'px,0,0)';
+        img.style.transform = 'translate3d(' + -x + 'px,0,0)';
+      }
+      function frame(ts) {
+        const dt = Math.min(48, ts - last || 16); last = ts;
+        at += (to - at) * (1 - Math.exp(-dt / slow));
+        if (Math.abs(to - at) * W < .3) at = to;
+        put();
+        raf = at === to ? 0 : requestAnimationFrame(frame);
+      }
+      function move(k, ms) {
+        to = clamp(k, .06, .94); slow = CALM.matches ? 1 : ms;
+        cut.setAttribute('aria-valuenow', Math.round((1 - to) * 100));
+        if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+      }
+      const follow = e => { met = true; const r = pic.getBoundingClientRect(); move((e.clientX - r.left) / r.width, held ? 28 : 70); };
+      pic.addEventListener('pointerdown', e => { if (e.button) return; held = true; if (pic.setPointerCapture) pic.setPointerCapture(e.pointerId); follow(e); });
+      pic.addEventListener('pointermove', e => { if (held || e.pointerType === 'mouse') follow(e); });
+      ['pointerup', 'pointercancel'].forEach(n => pic.addEventListener(n, () => { held = false; }));
+      cut.addEventListener('keydown', e => {
+        const d = { ArrowLeft: -.06, ArrowDown: -.06, ArrowRight: .06, ArrowUp: .06 }[e.key], end = { Home: .06, End: .94 }[e.key];
+        if (d === undefined && end === undefined) return;
+        e.preventDefault(); met = true;
+        move(end === undefined ? to + d : end, 90);
       });
-      pic.addEventListener('pointerleave', () => { pic.classList.remove('on'); ph.style.clipPath = ''; });
+      new ResizeObserver(() => { if (pic.clientWidth) { W = pic.clientWidth; put(); } }).observe(pic);
+      // the first time it comes into view, the photograph arrives by itself
+      new IntersectionObserver((es, o) => { if (es[es.length - 1].isIntersecting) { o.disconnect(); if (!met) move(.54, 520); } }, { threshold: .35 }).observe(pic);
     })();
 
     // Pick up a Comillas SSO sign-in result (if any) before routing

@@ -44,7 +44,13 @@ node --test tools/*/test/*.test.js
 
 **Open the applications.** In `content/club.json`, `intake`: set `"open": true`, put the form's address in `form` and one sentence with the deadline in `note`. To close them again: `"open": false`, the next window in `next` and the one just closed in `last`. Home and Deal Analyst Program change together.
 
-**Add an event.** One line in `events`: `date` (YYYY-MM-DD), `who` (the firm), `what` (one sentence). Role and firm only, no personal names.
+**Add an event.** One line in `events`: `date` (YYYY-MM-DD), `who` (the firm), `what` (one sentence). Role and firm only, no personal names. Home shows one year at a time; the first event of a new year adds its button.
+
+**Change a number of the Club.** In `index.html`, `data-target` of the three `.counter` in `#numbers`. The drawing follows the numbers: one person for each member, the analysts step forward, one tower for each deal.
+
+**Change a screen of Home.** Home moves one screen per push. `data-stop` marks where the page rests: a new section needs that attribute and the height of the window. Wheel, trackpad and keyboard are in "Home: one screen at a time" in the script; with a finger the browser does it (`scroll-snap`, in the styles). The small people are drawn in "The crowd": one function per scene, all with the same 48 people.
+
+**Change the options of Contact.** The `<option>` of `#say-who` and `#say-what`. The page draws its own lists from them and writes the email with the ones chosen.
 
 **Add a deal report.**
 1. PDF in `resources/Analyst Insights/`, with the Club's legal notice as its last page.
@@ -74,9 +80,9 @@ node --test tools/*/test/*.test.js
 
 **Change the picture shown when a page is shared.** Open `/scripts/og.html?k=resources` (or another page) at 1200 by 630, capture it and save it in `assets/og/`. Home uses `assets/og-image.jpg`.
 
-## Opening scene of the Deal Analyst Program
+## Opening of the Deal Analyst Program
 
-Its figures are the default case of the simulator (`const DEAL` in `index.html`), and the committee's questions are variations of it (`const CASES`). `tools/debt-simulator/test/site.test.js` recalculates all of them with the simulator's engine: if the engine or a figure changes, the test says which one is wrong.
+The slide "Investment recommendation" is plain HTML and CSS. Its figures are the default case of the simulator (`const DEAL` in `index.html`), and the committee's questions are variations of it (`const CASES`). `tools/debt-simulator/test/site.test.js` recalculates all of them with the simulator's engine: if the engine or a figure changes, the test says which one is wrong.
 
 ## Analyst Portal
 

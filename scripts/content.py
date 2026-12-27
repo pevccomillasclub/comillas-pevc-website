@@ -139,31 +139,22 @@ def topics(L):
             '</div><div class="list-side"><div class="plates" aria-hidden="true">' + "\n".join(plates) + "</div></div></div>")
 
 
-def latest(L):
-    """The three most recent reports, on the Home page."""
-    out = []
-    for r in L["reports"][:3]:
-        u = page_of(r)
-        out.append(f'<li><a class="work-p" data-photo="{r["id"]}" href="{u}" tabindex="-1" aria-hidden="true">{photo(r)}</a>'
-                   f'<h3><a href="{u}">{title(r)}</a></h3>{links(r["file"], r["title"])}</li>')
-    return '<ul class="work-l">' + "\n".join(out) + "</ul>"
-
-
 MONTHS = "January February March April May June July August September October November December".split()
 
 
 def events(C):
+    """The events of the Home page: one list per year, and one button for each. Without the script all the years are shown."""
     years = {}
     for v in C["events"]:
         years.setdefault(v["date"][:4], []).append(v)
-    out = []
-    for i, (y, vs) in enumerate(years.items()):
+    first = next(iter(years))
+    pick = "".join(f'<button type="button" class="btn btn-line" aria-pressed="{str(y == first).lower()}" data-year="{y}">{y}</button>' for y in years)
+    lists = []
+    for y, vs in years.items():
         rows = "\n".join(f'<li><h4>{e(v["who"]).replace("J.P. ", "J.P.&nbsp;")}</h4><p>{e(v["what"])}</p><time datetime="{e(v["date"])}">{MONTHS[int(v["date"][5:7]) - 1]}</time></li>' for v in vs)
-        out.append(f'<div class="ev-y"><h3>{y}</h3><ol>{rows}</ol></div>')
-    old = "".join(out[1:])
-    ys = list(years)[1:]
-    label = " and ".join([", ".join(ys[:-1]), ys[-1]]) if len(ys) > 1 else "".join(ys)
-    return out[0] + (f'<details class="ev-old"><summary class="btn btn-line"><span class="ev-more">Show {label}</span><span class="ev-less">Hide {label}</span></summary>{old}</details>' if old else "")
+        lists.append(f'<div class="ev-y{" on" if y == first else ""}" data-year="{y}"><h3>{y}</h3><ol>{rows}</ol></div>')
+    return ('<div class="ev-h"><h2 id="ev-h" class="h-sec">Events and office visits.</h2>'
+            f'<div class="ev-p" role="group" aria-label="Year">{pick}</div></div><div class="ev-l">' + "".join(lists) + "</div>")
 
 
 WHATSAPP = "https://chat.whatsapp.com/HLazwxHRJiKKeSJCA5w662?s=cl&p=i&ilr=0"
@@ -181,7 +172,7 @@ def intake(C, id, home=False):
         text = f'Applications for {e(k["last"])} are closed. We announce the next window in our WhatsApp group.'
         main = f'<a class="btn btn-w" href="{WHATSAPP}" target="_blank" rel="noopener noreferrer">Get notified on WhatsApp</a>'
     more = '<a class="tlink" href="/deal-analyst/" data-view="deal-analyst" data-to="da-application-section">How to apply</a>' if home else ""
-    return (f'<section class="intake" aria-labelledby="{id}"><div class="wrap"><h2 id="{id}">{head}</h2><p>{text}</p>'
+    return (f'<section class="intake" aria-labelledby="{id}"{" data-stop" if home else ""}><div class="wrap"><h2 id="{id}">{head}</h2><p>{text}</p>'
             f'<div class="intake-a">{main}{more}</div></div></section>')
 
 
@@ -356,7 +347,7 @@ def blocks():
     pages = lambda c: sum(s["pages"][0] for s in L["courses"][c])
     models = lambda c: sum(f.endswith(".xlsx") for s in L["courses"][c] for f in s["files"])
     return {
-        "strip": strip(L), "reports": reports(L), "paid": paid(L), "topics": topics(L), "latest": latest(L), "events": events(C),
+        "strip": strip(L), "reports": reports(L), "paid": paid(L), "topics": topics(L), "events": events(C),
         "intake": intake(C, "intake-h"), "intake-home": intake(C, "intake-home-h", home=True), "pm101": course(L, "pm101"), "vc201": course(L, "vc201"),
         "terms": term_index(D), "term": term_card(D), "n-terms": str(len(D["terms"])), "n-pages": str(sum(len(d["pages"]) for d in P.values())), "quiz": quiz(L), "industry": shelf(L["industry"]), "specialized": shelf(L["specialized"]),
         "folder-industry": folder(L["industry"], ["private-credit-bcg", "pe-report-2025-mckinsey", "pe-report-2026-bain", "pe-report-2026-mckinsey"]),
