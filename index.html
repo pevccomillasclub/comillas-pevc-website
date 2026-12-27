@@ -8,6 +8,7 @@
   <meta name="description" content="The official student-led Private Equity and Venture Capital Club at Universidad Pontificia Comillas (ICAI &amp; ICADE)." />
   <link rel="canonical" href="https://comillaspevcclub.es/" />
   
+  <link rel="preload" as="image" href="assets/icade_architectural_trace.webp" imagesrcset="assets/icade_architectural_trace.webp 960w, assets/icade_architectural_trace@2x.webp 1920w" imagesizes="(max-width: 760px) 190vw, 80vw" type="image/webp" />
   <meta name="google-site-verification" content="oKUuUKO0DH4FAHe-8sJFSZnWGYOCClfM0xWOyoXJWb0" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Comillas PE&amp;VC Club" />
@@ -74,7 +75,6 @@
   <!-- Compiled Tailwind CSS (built by scripts/build.py from tailwind.config.js) -->
   <link rel="stylesheet" href="assets/site.css?v=b0c1dee8d8" />
 
-  <link rel="preload" as="image" href="assets/icade_architectural_trace.webp" imagesrcset="assets/icade_architectural_trace.webp 960w, assets/icade_architectural_trace@2x.webp 1920w" imagesizes="(max-width: 760px) 190vw, 80vw" type="image/webp" />
 
   <style>
     html, body {
@@ -341,10 +341,10 @@
     <section id="courses" class="wrap courses" aria-label="Courses">
       <article class="course" data-rv>
         <a class="deck" href="/resources/private_markets_101/" data-view="pm101" tabindex="-1" aria-hidden="true">
-          <img style="--i:3" src="assets/slides/pm101-03-4.webp" width="1120" height="630" alt="" decoding="async">
-          <img style="--i:2" src="assets/slides/pm101-04-7.webp" width="1120" height="630" alt="" decoding="async">
-          <img style="--i:1" src="assets/slides/pm101-21-8.webp" width="1120" height="630" alt="" decoding="async">
-          <img style="--i:0" src="assets/slides/pm101-intro-1.webp" width="1120" height="630" alt="" decoding="async">
+          <img loading="lazy" style="--i:3" src="assets/slides/pm101-03-4.webp" width="1120" height="630" alt="" decoding="async">
+          <img loading="lazy" style="--i:2" src="assets/slides/pm101-04-7.webp" width="1120" height="630" alt="" decoding="async">
+          <img loading="lazy" style="--i:1" src="assets/slides/pm101-21-8.webp" width="1120" height="630" alt="" decoding="async">
+          <img loading="lazy" style="--i:0" src="assets/slides/pm101-intro-1.webp" width="1120" height="630" alt="" decoding="async">
         </a>
         <h2><a href="/resources/private_markets_101/" data-view="pm101">Private Markets 101</a></h2>
         <p>The complete foundational program: private equity, venture capital, private credit, real estate and infrastructure.</p>
@@ -353,10 +353,10 @@
       </article>
       <article class="course" data-rv style="--rv:.18s">
         <a class="deck" href="/resources/venture_capital_201/" data-view="vc201" tabindex="-1" aria-hidden="true">
-          <img style="--i:3" src="assets/slides/vc201-07-10.webp" width="1120" height="630" alt="" decoding="async">
-          <img style="--i:2" src="assets/slides/vc201-04-7.webp" width="1120" height="630" alt="" decoding="async">
-          <img style="--i:1" src="assets/slides/vc201-05-10.webp" width="1120" height="630" alt="" decoding="async">
-          <img style="--i:0" src="assets/slides/vc201-intro-1.webp" width="1120" height="630" alt="" decoding="async">
+          <img loading="lazy" style="--i:3" src="assets/slides/vc201-07-10.webp" width="1120" height="630" alt="" decoding="async">
+          <img loading="lazy" style="--i:2" src="assets/slides/vc201-04-7.webp" width="1120" height="630" alt="" decoding="async">
+          <img loading="lazy" style="--i:1" src="assets/slides/vc201-05-10.webp" width="1120" height="630" alt="" decoding="async">
+          <img loading="lazy" style="--i:0" src="assets/slides/vc201-intro-1.webp" width="1120" height="630" alt="" decoding="async">
         </a>
         <h2><a href="/resources/venture_capital_201/" data-view="vc201">Venture Capital 201: <em>The Deal Room</em></a></h2>
         <p>A case-method course in the seat of a VC: one startup, seven decisions, from the first check to the exit and the fund model.</p>
@@ -1402,6 +1402,11 @@
       box.remove(); if (back) back.focus({ preventScroll: true });
       if (!done) throw new Error('not copied');
     });
+
+    // Once the page is ready and the browser idle, bring what Resources shows first
+    window.addEventListener('load', () => setTimeout(() => {
+      if (!(navigator.connection && navigator.connection.saveData)) all('#courses img').forEach(i => { i.loading = 'eager'; });
+    }, 2500));
 
     // The first press of Tab offers to jump over the menu
     document.getElementById('skip').addEventListener('click', () => {

@@ -123,6 +123,10 @@ def head_tags(view):
     path, title, desc = ROUTES[view]
     url = SITE + path
     robots = '<meta name="robots" content="noindex" />' if view in NOINDEX else ""
+    if view == "home":  # its first picture, asked for before the browser finds it in the page
+        robots += ('\n  <link rel="preload" as="image" href="assets/icade_architectural_trace.webp" '
+                   'imagesrcset="assets/icade_architectural_trace.webp 960w, assets/icade_architectural_trace@2x.webp 1920w" '
+                   'imagesizes="(max-width: 760px) 190vw, 80vw" type="image/webp" />')
     if GSC_VERIFICATION:
         robots += f'\n  <meta name="google-site-verification" content="{esc(GSC_VERIFICATION)}" />'
     return (
