@@ -1,0 +1,28 @@
+{
+ "intake": {
+  "open": false,
+  "next": "January 2027",
+  "last": "Q1 2026/27",
+  "form": "",
+  "note": ""
+ },
+ "events": [
+  { "date": "2026-11-11", "who": "Goldman Sachs", "what": "Office visit to Goldman Sachs Alternatives." },
+  { "date": "2026-10-06", "who": "Arcano", "what": "Office visit, with a Q&A on private equity and investment banking." },
+  { "date": "2026-09-23", "who": "Santander, J.P. Morgan and BBVA Asset Management", "what": "Panel on longevity and long-term investing at the III Jornada de Asset Management, moderated by the Club." },
+  { "date": "2026-04-15", "who": "Alantra", "what": "Office visit, hosted by the CEO of Alantra Private Equity." },
+  { "date": "2026-03-18", "who": "Crescenta", "what": "Office visit, hosted by its CEO." },
+  { "date": "2026-03-12", "who": "AltamarCAM Partners and Oquendo Capital", "what": "Private Equity & Level 20, with a Partner from each firm." },
+  { "date": "2026-03-11", "who": "Roland Berger", "what": "Sports as an Asset Class: The Next Wave of PE Investing." },
+  { "date": "2026-03-02", "who": "Cinven", "what": "Off the Script: Managing a Global Large-Cap Fund, with a Co-Managing Partner." },
+  { "date": "2026-02-18", "who": "LIFT Asset Management", "what": "New Perspective in Private Equity, with an Investment Director." },
+  { "date": "2026-02-11", "who": "baby vc", "what": "Venture Capital Incubator: how to break into the industry." },
+  { "date": "2025-10", "who": "Inveready", "what": "Private Debt for Startups." },
+  { "date": "2025-03", "who": "MCH Private Equity and Spainsif", "what": "Sustainable Investing in Private Equity." },
+  { "date": "2025-03", "who": "Alantra Private Equity", "what": "2025 Private Equity Outlook, with its CEO." },
+  { "date": "2025-02", "who": "ICADE and Alastria", "what": "Workshop: ChatGPT for Finance." },
+  { "date": "2024-11", "who": "Seaya, Kibo Ventures and Mundi Ventures", "what": "VC Round Table, with Start Emprendedores Comillas." },
+  { "date": "2024-11", "who": "baby vc", "what": "PE&VC through the lens of a VC analyst." },
+  { "date": "2024-10", "who": "PE&VC through the lens of a legal advisor", "what": "The legal side of private equity deals, from due diligence to the transaction documents." }
+ ]
+}

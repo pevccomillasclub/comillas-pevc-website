@@ -1,9 +1,10 @@
-"""Turns content/library.json into the lists of the site (reports, courses, external documents).
+"""Turns content/library.json (reports, courses, external documents) and content/club.json (events, intake) into the lists of the site.
 
 index.html holds <!-- GEN:name --> ... <!-- /GEN:name --> blocks; build.py replaces what is
 between the marks. To add a report: put the PDF in resources/, its photo in assets/reports/
 (<id>.webp, 480 px high, and <id>@2x.webp, 960 px high), add one entry to content/library.json
-and run python3 scripts/build.py. Counts update by themselves.
+and run python3 scripts/build.py. Counts update by themselves. To add an event, or to open or
+close the applications, edit content/club.json and run the same command.
 """
 import hashlib
 import html
@@ -102,6 +103,52 @@ def topics(L):
             '</div><div class="list-side"><div class="plates" aria-hidden="true">' + "\n".join(plates) + "</div></div></div>")
 
 
+def latest(L):
+    """The three most recent reports, on the Home page."""
+    out = []
+    for r in L["reports"][:3]:
+        u = url(r["file"])
+        out.append(f'<li><a class="work-p" href="{u}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{photo(r)}</a>'
+                   f'<h3>{e(r["title"])}</h3>{links(r["file"], r["title"])}</li>')
+    return '<ul class="work-l">' + "\n".join(out) + "</ul>"
+
+
+MONTHS = "January February March April May June July August September October November December".split()
+
+
+def events(C):
+    years = {}
+    for v in C["events"]:
+        years.setdefault(v["date"][:4], []).append(v)
+    out = []
+    for i, (y, vs) in enumerate(years.items()):
+        rows = "\n".join(f'<li><h4>{e(v["who"])}</h4><p>{e(v["what"])}</p><time datetime="{e(v["date"])}">{MONTHS[int(v["date"][5:7]) - 1]}</time></li>' for v in vs)
+        out.append(f'<div class="ev-y"><h3>{y}</h3><ol>{rows}</ol></div>')
+    old = "".join(out[1:])
+    ys = list(years)[1:]
+    label = " and ".join([", ".join(ys[:-1]), ys[-1]]) if len(ys) > 1 else "".join(ys)
+    return out[0] + (f'<details class="ev-old"><summary class="btn btn-line"><span class="ev-more">Show {label}</span><span class="ev-less">Hide {label}</span></summary>{old}</details>' if old else "")
+
+
+WHATSAPP = "https://chat.whatsapp.com/HLazwxHRJiKKeSJCA5w662?s=cl&p=i&ilr=0"
+
+
+def intake(C, id, home=False):
+    """When applications open: set "open" to true, and give the form's address and a note with the deadline."""
+    k = C["intake"]
+    if k["open"]:
+        head = "Applications are <em>open.</em>"
+        text = e(k["note"])
+        main = f'<a class="btn btn-w" href="{e(k["form"])}" target="_blank" rel="noopener noreferrer">Apply now</a>'
+    else:
+        head = f'The next intake opens in <em>{e(k["next"]).replace(" ", "&nbsp;")}.</em>'
+        text = f'Applications for {e(k["last"])} are closed. We announce the next window in our WhatsApp group.'
+        main = f'<a class="btn btn-w" href="{WHATSAPP}" target="_blank" rel="noopener noreferrer">Get notified on WhatsApp</a>'
+    more = '<a class="tlink" href="/deal-analyst/" data-view="deal-analyst" data-to="da-application-section">How to apply</a>' if home else ""
+    return (f'<section class="intake" aria-labelledby="{id}"><div class="wrap"><h2 id="{id}">{head}</h2><p>{text}</p>'
+            f'<div class="intake-a">{main}{more}</div></div></section>')
+
+
 def shelf(groups):
     out = []
     for g in groups:
@@ -138,6 +185,7 @@ def quiz(L):
 
 def blocks():
     L = json.loads((ROOT / "content" / "library.json").read_text())
+    C = json.loads((ROOT / "content" / "club.json").read_text())
     n = lambda gs: sum(len(g["items"]) for g in gs)
     words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
              "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
@@ -145,7 +193,8 @@ def blocks():
     pages = lambda c: sum(s["pages"][0] for s in L["courses"][c])
     models = lambda c: sum(f.endswith(".xlsx") for s in L["courses"][c] for f in s["files"])
     return {
-        "strip": strip(L), "reports": reports(L), "topics": topics(L), "pm101": course(L, "pm101"), "vc201": course(L, "vc201"),
+        "strip": strip(L), "reports": reports(L), "topics": topics(L), "latest": latest(L), "events": events(C),
+        "intake": intake(C, "intake-h"), "intake-home": intake(C, "intake-home-h", home=True), "pm101": course(L, "pm101"), "vc201": course(L, "vc201"),
         "quiz": quiz(L), "industry": shelf(L["industry"]), "specialized": shelf(L["specialized"]),
         "folder-industry": folder(L["industry"], ["private-credit-bcg", "pe-report-2025-mckinsey", "pe-report-2026-bain", "pe-report-2026-mckinsey"]),
         "folder-specialized": folder(L["specialized"], ["pe-private-equity-101", "vc-corporate-venture-capital", "vc-raising-funding", "vc-how-venture-capital-works"]),

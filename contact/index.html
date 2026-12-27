@@ -73,12 +73,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Compiled Tailwind CSS (built by scripts/build.py from tailwind.config.js) -->
-  <link rel="stylesheet" href="assets/site.css?v=01bfa233d1" />
+  <link rel="stylesheet" href="assets/site.css?v=15ee6b195e" />
 
-  <!-- Lucide icons: local subset (built by scripts/build.py) -->
-  <script src="assets/icons.js?v=46993d80d8"></script>
-
-  <link rel="preload" as="image" href="assets/icade_architectural_trace.webp" type="image/webp" />
+  <link rel="preload" as="image" href="assets/icade_architectural_trace.webp" imagesrcset="assets/icade_architectural_trace.webp 960w, assets/icade_architectural_trace@2x.webp 1920w" imagesizes="(max-width: 760px) 190vw, 80vw" type="image/webp" />
 
   <style>
     html, body {
@@ -88,59 +85,6 @@
       background-color: #FFFFFF;
       color: #111827;
       font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-        #scroll-container {
-      height: 100vh;
-      height: 100dvh;
-      width: 100vw;
-      overflow-y: scroll;
-      scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    #scroll-container::-webkit-scrollbar {
-      display: none;
-    }
-
-    .snap-screen {
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-      height: 100vh;
-      height: 100dvh;
-      width: 100vw;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background-color: #FFFFFF;
-    }
-
-    .card-clean {
-      background-color: #FFFFFF;
-      border: 1px solid #ECE4EC;
-      box-shadow: 0 4px 20px -2px rgba(56, 5, 56, 0.04);
-      transition: all 0.25s ease;
-    }
-
-    .card-clean-interactive {
-      background-color: #FFFFFF;
-      border: 1px solid #ECE4EC;
-      box-shadow: 0 4px 20px -2px rgba(56, 5, 56, 0.04);
-      transition: all 0.25s ease;
-    }
-    .card-clean-interactive:hover {
-      border-color: #380538;
-      box-shadow: 0 10px 25px -4px rgba(56, 5, 56, 0.08);
-      transform: translateY(-2px);
-    }
-
-    .ribbon-arrow {
-      clip-path: polygon(0% 0%, 85% 0%, 100% 50%, 85% 100%, 0% 100%);
     }
 
     .view-container {
@@ -156,17 +100,8 @@
       outline-offset: 2px;
     }
 
-    /* Short screens (landscape phones, small laptops): fixed 100vh screens would clip
-       content because of overflow:hidden, so let sections grow and drop mandatory snap. */
-    @media (max-height: 640px) {
-      #scroll-container { scroll-snap-type: none; }
-      .snap-screen { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
-    }
-
     /* Respect the OS "reduce motion" setting */
     @media (prefers-reduced-motion: reduce) {
-      html, #scroll-container { scroll-behavior: auto !important; }
-      .animate-marquee, .animate-bounce { animation: none !important; }
       *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
@@ -203,279 +138,105 @@
   </header>
 
   <!-- ========================================================================= -->
-  <!-- VIEW 1: HOME PAGE (WITH INTERNAL SECTION-BY-SECTION SCROLL-SNAP) -->
+  <!-- VIEW 1: HOME PAGE -->
   <!-- ========================================================================= -->
   <div id="view-home" class="view-container">
-    
-    <!-- SIDE FLOATING SNAP DOTS (HOME PAGE ONLY) -->
-    <div class="fixed right-8 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col space-y-4">
-      <button type="button" aria-label="Go to section: Hero" onclick="scrollToHomeScreen(0)" class="snap-dot group relative flex items-center justify-end" data-index="0">
-        <span class="dot-tooltip absolute right-6 px-2.5 py-1 rounded-md text-[11px] font-medium bg-white border border-slate-200 text-slate-800 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Hero</span>
-        <div class="w-2 h-2 rounded-full border border-club-purple bg-club-purple transition-all duration-300 dot-active"></div>
-      </button>
-      <button type="button" aria-label="Go to section: What we do" onclick="scrollToHomeScreen(1)" class="snap-dot group relative flex items-center justify-end" data-index="1">
-        <span class="dot-tooltip absolute right-6 px-2.5 py-1 rounded-md text-[11px] font-medium bg-white border border-slate-200 text-slate-800 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">What We Do</span>
-        <div class="w-2 h-2 rounded-full border border-slate-300 bg-transparent transition-all duration-300"></div>
-      </button>
-      <button type="button" aria-label="Go to section: Impact" onclick="scrollToHomeScreen(2)" class="snap-dot group relative flex items-center justify-end" data-index="2">
-        <span class="dot-tooltip absolute right-6 px-2.5 py-1 rounded-md text-[11px] font-medium bg-white border border-slate-200 text-slate-800 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Track Record</span>
-        <div class="w-2 h-2 rounded-full border border-slate-300 bg-transparent transition-all duration-300"></div>
-      </button>
+  <div class="home">
+
+    <!-- 1. HERO: the ICADE building draws itself; the pointer shows the real one -->
+    <section class="hero" id="hero">
+      <div class="hero-p" aria-hidden="true">
+        <img class="tr" src="assets/icade_architectural_trace.webp" srcset="assets/icade_architectural_trace.webp 960w, assets/icade_architectural_trace@2x.webp 1920w" sizes="(max-width: 760px) 190vw, 80vw" width="960" height="540" fetchpriority="high" alt="">
+        <img class="ph" data-src="assets/icade_building.webp" width="960" height="540" alt="">
+      </div>
+      <h1>Bridging top <br>academic talent <br>with <em>Private Markets.</em></h1>
+      <p class="hero-f"><span>Comillas Private Equity &amp; Venture Capital Club</span></p>
+    </section>
+
+    <!-- 2. WHAT WE DO: forty-eight people rearrange themselves for each activity (see "The crowd" in the script) -->
+    <section class="does" id="does" aria-labelledby="does-h">
+      <h2 id="does-h" class="wrap h-lead">Dedicated to helping university students <em>explore, learn, and build</em> careers in private markets.</h2>
+      <div class="wrap does-b">
+        <div class="crowd"><canvas id="does-c" aria-hidden="true"></canvas></div>
+        <ul class="does-l">
+          <li class="on" data-scene="talk">
+            <h3>Industry Events &amp; Office Visits</h3>
+            <p>Direct access and keynote discussions with senior investment leaders from top PE and VC firms, combined with closed-door corporate headquarters sessions.</p>
+            <a class="tlink" href="/#events" data-jump="events">See our events</a>
+          </li>
+          <li data-scene="teams">
+            <h3>Hands-on Deal Experience</h3>
+            <p>The Deal Analyst Program: small cohorts conducting end-to-end buyout and venture transaction analysis, financial modeling, and investment committee defense.</p>
+            <a class="tlink" href="/deal-analyst/" data-view="deal-analyst">Deal Analyst Program</a>
+          </li>
+          <li data-scene="steps">
+            <h3>Public Financial Education</h3>
+            <p>Open courses including <em>Private Markets 101</em> (10 sessions, 180+ slides) and <em>VC 201: The Deal Room</em>, technical study guides, and free learning resources.</p>
+            <a class="tlink" href="/resources/" data-view="resources">Courses and resources</a>
+          </li>
+          <li data-scene="network">
+            <h3>Networking &amp; Career Access</h3>
+            <p>Connecting ambitious students across engineering and business with motivated peers, alumni in high finance, and recruitment pipelines via partner platforms.</p>
+            <a class="tlink" href="/contact/" data-view="contact">Contact us</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. THE CLUB IN NUMBERS: one person drawn for each member. Change a number here and the drawing follows. -->
+    <div class="nums-run" id="numbers">
+      <section class="nums" aria-labelledby="nums-h">
+        <canvas id="nums-c" aria-hidden="true"></canvas>
+        <div class="wrap nums-t">
+          <h2 id="nums-h" class="h-sec">Our journey began in 2024. <br><em>And we are just getting started.</em></h2>
+          <ul class="nums-l">
+            <li class="on"><p class="nums-n"><span class="counter" data-target="500">500</span><i>+</i></p><div><h3>Community Members</h3><p>Passionate engineering and business students across ICAI and ICADE.</p></div></li>
+            <li><p class="nums-n"><span class="counter" data-target="150">150</span><i>+</i></p><div><h3>Trained Analysts</h3><p>Formed across 5 cohorts of the Deal Analyst Program.</p></div></li>
+            <li><p class="nums-n"><span class="counter" data-target="16">16</span><i>+</i></p><div><h3>Deals Analyzed</h3><p>Real-world buyout, venture, and growth transaction case studies.</p></div></li>
+            <li><p class="nums-n"><span class="counter" data-target="10">10</span><i>+</i></p><div><h3>Collaborating Firms</h3><p>Leading global PE, VC, and asset management partner institutions.</p></div></li>
+          </ul>
+        </div>
+      </section>
     </div>
 
-    <!-- HOME SCROLL CONTAINER -->
-    <div id="scroll-container">
+    <!-- 4. FIRMS AND EVENTS -->
+    <section class="firms" aria-labelledby="firms-h">
+      <h2 id="firms-h" class="sr-only">Industry network and collaborations</h2>
+      <div class="firms-r"><ul>
+        <li>Cinven</li><li>Alantra</li><li>Crescenta</li><li>AltamarCAM</li><li>Seaya Ventures</li><li>MCH Private Equity</li><li>Forged Finance</li><li>Oquendo Capital</li><li>Kibo Ventures</li><li>Mundi Ventures</li>
+      </ul></div>
+    </section>
+    <section class="wrap ev" id="events" aria-labelledby="ev-h">
+      <h2 id="ev-h" class="h-sec">Events and office visits.</h2>
+      <!-- GEN:events --><div class="ev-y"><h3>2026</h3><ol><li><h4>Goldman Sachs</h4><p>Office visit to Goldman Sachs Alternatives.</p><time datetime="2026-11-11">November</time></li>
+<li><h4>Arcano</h4><p>Office visit, with a Q&amp;A on private equity and investment banking.</p><time datetime="2026-10-06">October</time></li>
+<li><h4>Santander, J.P. Morgan and BBVA Asset Management</h4><p>Panel on longevity and long-term investing at the III Jornada de Asset Management, moderated by the Club.</p><time datetime="2026-09-23">September</time></li>
+<li><h4>Alantra</h4><p>Office visit, hosted by the CEO of Alantra Private Equity.</p><time datetime="2026-04-15">April</time></li>
+<li><h4>Crescenta</h4><p>Office visit, hosted by its CEO.</p><time datetime="2026-03-18">March</time></li>
+<li><h4>AltamarCAM Partners and Oquendo Capital</h4><p>Private Equity &amp; Level 20, with a Partner from each firm.</p><time datetime="2026-03-12">March</time></li>
+<li><h4>Roland Berger</h4><p>Sports as an Asset Class: The Next Wave of PE Investing.</p><time datetime="2026-03-11">March</time></li>
+<li><h4>Cinven</h4><p>Off the Script: Managing a Global Large-Cap Fund, with a Co-Managing Partner.</p><time datetime="2026-03-02">March</time></li>
+<li><h4>LIFT Asset Management</h4><p>New Perspective in Private Equity, with an Investment Director.</p><time datetime="2026-02-18">February</time></li>
+<li><h4>baby vc</h4><p>Venture Capital Incubator: how to break into the industry.</p><time datetime="2026-02-11">February</time></li></ol></div><details class="ev-old"><summary class="btn btn-line"><span class="ev-more">Show 2025 and 2024</span><span class="ev-less">Hide 2025 and 2024</span></summary><div class="ev-y"><h3>2025</h3><ol><li><h4>Inveready</h4><p>Private Debt for Startups.</p><time datetime="2025-10">October</time></li>
+<li><h4>MCH Private Equity and Spainsif</h4><p>Sustainable Investing in Private Equity.</p><time datetime="2025-03">March</time></li>
+<li><h4>Alantra Private Equity</h4><p>2025 Private Equity Outlook, with its CEO.</p><time datetime="2025-03">March</time></li>
+<li><h4>ICADE and Alastria</h4><p>Workshop: ChatGPT for Finance.</p><time datetime="2025-02">February</time></li></ol></div><div class="ev-y"><h3>2024</h3><ol><li><h4>Seaya, Kibo Ventures and Mundi Ventures</h4><p>VC Round Table, with Start Emprendedores Comillas.</p><time datetime="2024-11">November</time></li>
+<li><h4>baby vc</h4><p>PE&amp;VC through the lens of a VC analyst.</p><time datetime="2024-11">November</time></li>
+<li><h4>PE&amp;VC through the lens of a legal advisor</h4><p>The legal side of private equity deals, from due diligence to the transaction documents.</p><time datetime="2024-10">October</time></li></ol></div></details><!-- /GEN:events -->
+    </section>
 
-      <!-- HOME SCREEN 1: HERO STATEMENT (PURE, LEFT-ALIGNED WITH TRANSLUCENT ICADE ARCHITECTURAL TRACE) -->
-      <section class="snap-screen pt-32 pb-10 px-8 md:px-16 lg:px-24 justify-between relative overflow-hidden">
-        
-        <!-- Subtle Translucent Architectural Building Trace Watermark -->
-        <div class="absolute right-0 top-0 bottom-0 w-full md:w-3/5 pointer-events-none flex items-center justify-end z-0 opacity-50 select-none overflow-hidden">
-          <img src="assets/icade_architectural_trace.webp" width="960" height="540" fetchpriority="high" alt="" class="h-full max-h-[85vh] w-auto object-contain object-right-bottom" />
-        </div>
+    <!-- 5. WHAT OUR ANALYSTS HAVE WRITTEN -->
+    <section class="wrap work" aria-labelledby="work-h">
+      <div class="sec-head"><h2 id="work-h" class="h-sec">Recent reports by our analysts.</h2><a class="tlink" href="/resources/analyst_insights/" data-view="analyst-insights">All <!-- GEN:n-reports -->11<!-- /GEN:n-reports --> reports</a></div>
+      <!-- GEN:latest --><ul class="work-l"><li><a class="work-p" href="resources/Analyst%20Insights/Adolfo%20Dominguez%20Take-Private.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/reports/adolfo-dominguez.webp" srcset="assets/reports/adolfo-dominguez.webp 1x, assets/reports/adolfo-dominguez@2x.webp 2x" width="336" height="480" alt="" loading="lazy" decoding="async" draggable="false"></a><h3>Adolfo Domínguez: The Take-Private Case</h3><p class="acts"><a class="tlink" href="resources/Analyst%20Insights/Adolfo%20Dominguez%20Take-Private.pdf" target="_blank" rel="noopener" aria-label="View Adolfo Domínguez: The Take-Private Case">View</a><a class="tlink" href="resources/Analyst%20Insights/Adolfo%20Dominguez%20Take-Private.pdf" download aria-label="Download Adolfo Domínguez: The Take-Private Case (PDF)">Download</a></p></li>
+<li><a class="work-p" href="resources/Analyst%20Insights/Lipton%20CVC%20Carve-Out.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/reports/lipton.webp" srcset="assets/reports/lipton.webp 1x, assets/reports/lipton@2x.webp 2x" width="672" height="480" alt="" loading="lazy" decoding="async" draggable="false"></a><h3>Lipton: CVC&#x27;s €4.5bn Carve-Out</h3><p class="acts"><a class="tlink" href="resources/Analyst%20Insights/Lipton%20CVC%20Carve-Out.pdf" target="_blank" rel="noopener" aria-label="View Lipton: CVC&#x27;s €4.5bn Carve-Out">View</a><a class="tlink" href="resources/Analyst%20Insights/Lipton%20CVC%20Carve-Out.pdf" download aria-label="Download Lipton: CVC&#x27;s €4.5bn Carve-Out (PDF)">Download</a></p></li>
+<li><a class="work-p" href="resources/Analyst%20Insights/Microsoft%20Activision%20Blizzard%20Deal.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/reports/microsoft-activision.webp" srcset="assets/reports/microsoft-activision.webp 1x, assets/reports/microsoft-activision@2x.webp 2x" width="480" height="480" alt="" loading="lazy" decoding="async" draggable="false"></a><h3>Microsoft &amp; Activision Blizzard: From Announcement to Close</h3><p class="acts"><a class="tlink" href="resources/Analyst%20Insights/Microsoft%20Activision%20Blizzard%20Deal.pdf" target="_blank" rel="noopener" aria-label="View Microsoft &amp; Activision Blizzard: From Announcement to Close">View</a><a class="tlink" href="resources/Analyst%20Insights/Microsoft%20Activision%20Blizzard%20Deal.pdf" download aria-label="Download Microsoft &amp; Activision Blizzard: From Announcement to Close (PDF)">Download</a></p></li></ul><!-- /GEN:latest -->
+    </section>
 
-        <div></div>
-
-        <div class="max-w-4xl w-full my-auto text-left z-10 relative">
-          
-          <!-- Refined Left-Aligned Statement -->
-          <h1 class="font-serif font-normal text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-club-dark tracking-tight leading-[1.12]">
-            Bridging top <br />
-            academic talent <br />
-            with <span class="font-serif italic font-semibold text-club-purpleHighlight">Private Markets.</span>
-          </h1>
-
-        </div>
-
-        <!-- Bottom Left Scroll Indicator -->
-        <div class="flex items-center justify-between w-full max-w-6xl pb-4 border-t border-slate-100 pt-4 z-10 relative">
-          <div class="flex items-center gap-3 text-slate-400 cursor-pointer" onclick="scrollToHomeScreen(1)">
-            <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Scroll to explore</span>
-            <i data-lucide="arrow-down" class="w-4 h-4 text-club-purple animate-bounce"></i>
-          </div>
-          <div class="text-xs text-slate-400 font-medium hidden sm:block">
-            Comillas Private Equity & Venture Capital Club
-          </div>
-        </div>
-      </section>
-
-            <!-- HOME SCREEN 2: WHO WE ARE & OUR 4 VERTICALS -->
-      <section class="snap-screen pt-28 pb-10 px-8 md:px-14 lg:px-20 justify-between">
-        
-        <div class="max-w-7xl w-full mx-auto">
-          <span class="text-[11px] font-semibold text-club-purple uppercase tracking-widest block mb-1.5">Who We Are & What We Do</span>
-          <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl text-club-dark font-normal tracking-tight max-w-5xl leading-snug">
-            Dedicated to helping university students <span class="font-serif italic font-semibold text-club-purpleHighlight">explore, learn, and build</span> careers in private markets.
-          </h2>
-        </div>
-
-        <!-- 4 Verticals Grid: 2x2 Grid on Mobile, 4 Columns on Desktop -->
-        <div class="max-w-7xl w-full mx-auto my-auto grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6">
-          
-          <!-- Vertical 1: Events -->
-          <div class="card-clean-interactive p-3.5 sm:pt-6 sm:pb-8 sm:px-6 rounded-xl sm:rounded-2xl flex flex-col justify-between min-h-0 lg:min-h-[460px] text-left border-slate-200/90">
-            <div>
-              <div class="font-numeral text-2xl sm:text-5xl text-club-purpleHighlight font-light mb-1.5 sm:mb-4 tracking-tight">
-                01
-              </div>
-              <h3 class="font-serif font-medium sm:font-normal text-xs sm:text-2xl text-club-dark mb-1 sm:mb-4 leading-tight sm:leading-snug">
-                Industry Events & Office Visits
-              </h3>
-              <p class="text-[11px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed font-normal">
-                Direct access and keynote discussions with senior investment leaders from top PE and VC firms, combined with closed-door corporate headquarters sessions.
-              </p>
-            </div>
-          </div>
-
-          <!-- Vertical 2: Hands-on Experience -->
-          <div class="card-clean-interactive p-3.5 sm:pt-6 sm:pb-6 sm:px-6 rounded-xl sm:rounded-2xl flex flex-col justify-between min-h-0 lg:min-h-[460px] text-left border-slate-200/90 group">
-            <div>
-              <div class="flex items-center justify-between mb-1.5 sm:mb-4">
-                <div class="font-numeral text-2xl sm:text-5xl text-club-purpleHighlight font-light tracking-tight">
-                  02
-                </div>
-                <!-- Mobile Top-Right Action Arrow Button -->
-                <a href="/deal-analyst/" data-view="deal-analyst" class="sm:hidden w-7 h-7 rounded-lg bg-club-purple hover:bg-club-purpleDeep text-white flex items-center justify-center shadow-sm shrink-0" aria-label="Explore our Deal Analyst Program">
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-              </div>
-              <h3 class="font-serif font-medium sm:font-normal text-xs sm:text-2xl text-club-dark mb-1 sm:mb-4 leading-tight sm:leading-snug">
-                Hands-on Deal Experience
-              </h3>
-              <p class="text-[11px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed font-normal">
-                The Deal Analyst Program: small cohorts conducting end-to-end buyout and venture transaction analysis, financial modeling, and investment committee defense.
-              </p>
-            </div>
-            <!-- Desktop Bottom Button -->
-            <div class="hidden sm:block mt-6 pt-4 border-t border-slate-100">
-              <a href="/deal-analyst/" data-view="deal-analyst" class="w-full py-2.5 px-3.5 rounded-xl text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all flex items-center justify-center gap-1.5 shadow-sm" aria-label="Explore our Deal Analyst Program">
-                <span>Explore our Deal Analyst Program</span>
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Vertical 3: Open Education -->
-          <div class="card-clean-interactive p-3.5 sm:pt-6 sm:pb-6 sm:px-6 rounded-xl sm:rounded-2xl flex flex-col justify-between min-h-0 lg:min-h-[460px] text-left border-slate-200/90 group">
-            <div>
-              <div class="flex items-center justify-between mb-1.5 sm:mb-4">
-                <div class="font-numeral text-2xl sm:text-5xl text-club-purpleHighlight font-light tracking-tight">
-                  03
-                </div>
-                <!-- Mobile Top-Right Action Arrow Button -->
-                <a href="/resources/" data-view="resources" class="sm:hidden w-7 h-7 rounded-lg bg-club-purple hover:bg-club-purpleDeep text-white flex items-center justify-center shadow-sm shrink-0" aria-label="Explore our Resources and Courses">
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-              </div>
-              <h3 class="font-serif font-medium sm:font-normal text-xs sm:text-2xl text-club-dark mb-1 sm:mb-4 leading-tight sm:leading-snug">
-                Public Financial Education
-              </h3>
-              <p class="text-[11px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed font-normal">
-                Open courses including <em>Private Markets 101</em> (10 sessions, 180+ slides) and <em>VC 201: The Deal Room</em>, technical study guides, and free learning resources.
-              </p>
-            </div>
-            <!-- Desktop Bottom Button -->
-            <div class="hidden sm:block mt-6 pt-4 border-t border-slate-100">
-              <a href="/resources/" data-view="resources" class="w-full py-2.5 px-3.5 rounded-xl text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all flex items-center justify-center gap-1.5 shadow-sm" aria-label="Explore our Resources and Courses">
-                <span>Explore our Resources and Courses</span>
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Vertical 4: Networking & Community -->
-          <div class="card-clean-interactive p-3.5 sm:pt-6 sm:pb-6 sm:px-6 rounded-xl sm:rounded-2xl flex flex-col justify-between min-h-0 lg:min-h-[460px] text-left border-slate-200/90 group">
-            <div>
-              <div class="flex items-center justify-between mb-1.5 sm:mb-4">
-                <div class="font-numeral text-2xl sm:text-5xl text-club-purpleHighlight font-light tracking-tight">
-                  04
-                </div>
-                <!-- Mobile Top-Right Action Arrow Button -->
-                <a href="/contact/" data-view="contact" class="sm:hidden w-7 h-7 rounded-lg bg-club-purple hover:bg-club-purpleDeep text-white flex items-center justify-center shadow-sm shrink-0" aria-label="Contact us for Opportunities">
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-              </div>
-              <h3 class="font-serif font-medium sm:font-normal text-xs sm:text-2xl text-club-dark mb-1 sm:mb-4 leading-tight sm:leading-snug">
-                Networking & Career Access
-              </h3>
-              <p class="text-[11px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed font-normal">
-                Connecting ambitious students across engineering and business with motivated peers, alumni in high finance, and recruitment pipelines via partner platforms.
-              </p>
-            </div>
-            <!-- Desktop Bottom Button -->
-            <div class="hidden sm:block mt-6 pt-4 border-t border-slate-100">
-              <a href="/contact/" data-view="contact" class="w-full py-2.5 px-3.5 rounded-xl text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all flex items-center justify-center gap-1.5 shadow-sm" aria-label="Contact us for Opportunities">
-                <span>Contact us for Opportunities</span>
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </a>
-            </div>
-          </div>
-
-        </div>
-
-        <div></div>
-      </section>
-
-      <!-- HOME SCREEN 3: IMPACT & COMMUNITY NUMBERS (LAST SCREEN) -->
-      <section class="snap-screen pt-28 pb-8 px-8 md:px-14 lg:px-20 justify-between" id="screen-impact">
-        
-        <div class="max-w-7xl w-full mx-auto">
-          <span class="text-[11px] font-semibold text-club-purple uppercase tracking-widest block mb-1.5">Impact & Community</span>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-club-dark font-normal tracking-tight max-w-4xl leading-tight">
-            Our journey began in 2024. <br class="hidden sm:inline" />
-            <span class="font-serif italic font-semibold text-club-purpleHighlight">And we are just getting started.</span>
-          </h2>
-        </div>
-
-        <!-- Clean Metric Grid (No Boxes / Pure Minimalist Typography with Count-Up) -->
-        <div class="max-w-7xl w-full mx-auto my-auto">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 text-left py-4">
-            
-            <!-- Metric 1 -->
-            <div class="flex flex-col border-l-2 border-slate-100 pl-5 sm:pl-7">
-              <div class="font-numeral font-light text-6xl sm:text-7xl lg:text-8xl xl:text-9xl text-club-purpleHighlight tracking-tight leading-none mb-3">
-                <span class="counter" data-target="500">0</span><span class="font-numeral font-light text-4xl sm:text-5xl lg:text-6xl align-top ml-0.5">+</span>
-              </div>
-              <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-club-dark mb-1">
-                Community Members
-              </div>
-              <p class="text-xs text-slate-500 font-normal leading-relaxed">
-                Passionate engineering and business students across ICAI and ICADE.
-              </p>
-            </div>
-
-            <!-- Metric 2 -->
-            <div class="flex flex-col border-l-2 border-slate-100 pl-5 sm:pl-7">
-              <div class="font-numeral font-light text-6xl sm:text-7xl lg:text-8xl xl:text-9xl text-club-purpleHighlight tracking-tight leading-none mb-3">
-                <span class="counter" data-target="150">0</span><span class="font-numeral font-light text-4xl sm:text-5xl lg:text-6xl align-top ml-0.5">+</span>
-              </div>
-              <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-club-dark mb-1">
-                Trained Analysts
-              </div>
-              <p class="text-xs text-slate-500 font-normal leading-relaxed">
-                Formed across 4 completed cohorts of the Deal Analyst Program.
-              </p>
-            </div>
-
-            <!-- Metric 3 -->
-            <div class="flex flex-col border-l-2 border-slate-100 pl-5 sm:pl-7">
-              <div class="font-numeral font-light text-6xl sm:text-7xl lg:text-8xl xl:text-9xl text-club-purpleHighlight tracking-tight leading-none mb-3">
-                <span class="counter" data-target="16">0</span><span class="font-numeral font-light text-4xl sm:text-5xl lg:text-6xl align-top ml-0.5">+</span>
-              </div>
-              <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-club-dark mb-1">
-                Deals Analyzed
-              </div>
-              <p class="text-xs text-slate-500 font-normal leading-relaxed">
-                Real-world buyout, venture, and growth transaction case studies.
-              </p>
-            </div>
-
-            <!-- Metric 4 -->
-            <div class="flex flex-col border-l-2 border-slate-100 pl-5 sm:pl-7">
-              <div class="font-numeral font-light text-6xl sm:text-7xl lg:text-8xl xl:text-9xl text-club-purpleHighlight tracking-tight leading-none mb-3">
-                <span class="counter" data-target="10">0</span><span class="font-numeral font-light text-4xl sm:text-5xl lg:text-6xl align-top ml-0.5">+</span>
-              </div>
-              <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-club-dark mb-1">
-                Collaborating Firms
-              </div>
-              <p class="text-xs text-slate-500 font-normal leading-relaxed">
-                Leading global PE, VC, and asset management partner institutions.
-              </p>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Partners Marquee & Footer -->
-        <div class="max-w-7xl w-full mx-auto space-y-4">
-          
-          <div class="border-t border-slate-100 pt-3">
-            <div class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1.5 text-center">Industry Network & Collaborations</div>
-            <div class="overflow-hidden relative [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-              <div class="flex gap-8 whitespace-nowrap animate-marquee items-center text-xs font-semibold text-slate-600 tracking-wider">
-                <span>Cinven</span> • <span>Alantra</span> • <span>Crescenta</span> • <span>AltamarCAM</span> • <span>Seaya Ventures</span> • <span>MCH Private Equity</span> • <span>Forged Finance</span> • <span>Oquendo Capital</span> • <span>Kibo Ventures</span> • <span>Mundi Ventures</span> •
-                <span>Cinven</span> • <span>Alantra</span> • <span>Crescenta</span> • <span>AltamarCAM</span> • <span>Seaya Ventures</span> • <span>MCH Private Equity</span> • <span>Forged Finance</span> • <span>Oquendo Capital</span> • <span>Kibo Ventures</span> • <span>Mundi Ventures</span> •
-              </div>
-            </div>
-          </div>
-
-          <footer class="border-t border-slate-100 pt-3 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-2">
-            <div>© 2026 Comillas PE&VC Club · Universidad Pontificia Comillas.</div>
-            <div class="flex items-center space-x-4 text-slate-500 font-medium">
-              <a href="/legal/" data-view="legal" class="hover:text-club-purple transition-colors text-slate-500 hover:underline underline-offset-2">Legal Notice & Disclaimers</a>
-              <span>·</span>
-              <a href="https://www.linkedin.com/company/comillas-pe-vc-club/" target="_blank" rel="noopener noreferrer" class="hover:text-club-purple transition-colors">LinkedIn</a>
-              <a href="https://www.instagram.com/comillaspevcclub" target="_blank" rel="noopener noreferrer" class="hover:text-club-purple transition-colors">Instagram</a>
-              <a href="mailto:comillaspevcclub@comillas.edu" class="hover:text-club-purple transition-colors">Email</a>
-            </div>
-          </footer>
-
-        </div>
-
-      </section>
-
-    </div>
+    <!-- 6. INTAKE STATUS -->
+    <!-- GEN:intake-home --><section class="intake" aria-labelledby="intake-home-h"><div class="wrap"><h2 id="intake-home-h">The next intake opens in <em>January&nbsp;2027.</em></h2><p>Applications for Q1 2026/27 are closed. We announce the next window in our WhatsApp group.</p><div class="intake-a"><a class="btn btn-w" href="https://chat.whatsapp.com/HLazwxHRJiKKeSJCA5w662?s=cl&p=i&ilr=0" target="_blank" rel="noopener noreferrer">Get notified on WhatsApp</a><a class="tlink" href="/deal-analyst/" data-view="deal-analyst" data-to="da-application-section">How to apply</a></div></div></section><!-- /GEN:intake-home -->
   </div>
+</div>
 
   <!-- ========================================================================= -->
   <!-- VIEW 2: DEAL ANALYST PROGRAM VIEW (DYNAMIC PINNED SCROLLYTELLING) -->
@@ -558,13 +319,7 @@
     </section>
 
     <!-- 5. INTAKE STATUS -->
-    <section class="intake" aria-labelledby="intake-h">
-      <div class="wrap">
-        <h2 id="intake-h">The next intake opens in <em>January&nbsp;2027.</em></h2>
-        <p>Applications for Q1 2026/27 are closed. We announce the next window in our WhatsApp group.</p>
-        <a class="btn btn-w" href="https://chat.whatsapp.com/HLazwxHRJiKKeSJCA5w662?s=cl&p=i&ilr=0" target="_blank" rel="noopener noreferrer">Get notified on WhatsApp</a>
-      </div>
-    </section>
+    <!-- GEN:intake --><section class="intake" aria-labelledby="intake-h"><div class="wrap"><h2 id="intake-h">The next intake opens in <em>January&nbsp;2027.</em></h2><p>Applications for Q1 2026/27 are closed. We announce the next window in our WhatsApp group.</p><div class="intake-a"><a class="btn btn-w" href="https://chat.whatsapp.com/HLazwxHRJiKKeSJCA5w662?s=cl&p=i&ilr=0" target="_blank" rel="noopener noreferrer">Get notified on WhatsApp</a></div></div></section><!-- /GEN:intake -->
 </div>
 
   <!-- ========================================================================= -->
@@ -1050,13 +805,8 @@
     </div>
   </footer>
 
-  <!-- JAVASCRIPT: HOME SNAP SCROLL & VIEW ROUTER -->
+  <!-- JAVASCRIPT: ROUTER, PORTAL AND PAGE COMPONENTS -->
   <script>
-    // Initialize Lucide Icons
-    lucide.createIcons();
-
-    const scrollContainer = document.getElementById('scroll-container');
-    const snapDots = document.querySelectorAll('.snap-dot');
     const navItems = document.querySelectorAll('.nav-item');
 
     // Mobile Hamburger Menu Functions
@@ -1182,7 +932,7 @@
         const el = targetElementId && document.getElementById(targetElementId);
         closeMobileMenu();
         history.replaceState(history.state, '', viewToCanonicalPath(viewName) + (el ? '#' + targetElementId : ''));
-        if (el) glideToElement(el); else if (viewName === 'home') scrollToHomeScreen(0); else glidePage(0);
+        if (el) glideToElement(el); else glidePage(0);
         return;
       }
       if (window.PEVC_READY && document.startViewTransition && !CALM.matches && !document.hidden) {
@@ -1219,8 +969,6 @@
         window.pevcTrackEvent('view_change', viewName + (targetElementId ? ' #' + targetElementId : ''));
       }
 
-      if (viewName === 'home' && !back) scrollToHomeScreen(0);
-
       // Mark the current page in the menu
       const isResourceSubView = ['pm101', 'vc201', 'analyst-insights', 'industry-reports', 'specialized-reports'].includes(viewName);
       const current = 'nav-link-' + (isResourceSubView ? 'resources' : viewName);
@@ -1229,8 +977,6 @@
       // Keyboard and screen-reader users continue from the title of the new page
       const title = window.PEVC_READY && view && view.querySelector('h1');
       if (title && title.offsetParent) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
-
-      lucide.createIcons();
 
       if (viewName === 'deal-analyst') setTimeout(handleDealAnalystScroll, 50);
       if (viewName === 'analyst-portal') setTimeout(initAnalystPortalView, 50);
@@ -1257,123 +1003,6 @@
         if (el) glideToElement(el);
       } else {
         switchView('deal-analyst', 'da-application-section');
-      }
-    }
-
-    // Scroll within Home View section-by-section
-    function scrollToHomeScreen(index) {
-      if (scrollContainer) {
-        const height = window.innerHeight;
-        scrollContainer.scrollTo({ top: index * height, behavior: 'smooth' });
-      }
-    }
-
-    // Animated Counter Engine for Screen 3
-    let countersAnimated = false;
-    function animateCounters() {
-      if (countersAnimated) return;
-      countersAnimated = true;
-
-      document.querySelectorAll('.counter').forEach(counter => {
-        const target = +counter.getAttribute('data-target');
-        const duration = 1400; // ms
-        const startTime = performance.now();
-
-        function updateCounter(currentTime) {
-          const elapsed = currentTime - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          // Ease-out expo / cubic
-          const easeOut = 1 - Math.pow(1 - progress, 3);
-          const currentVal = Math.floor(easeOut * target);
-
-          counter.innerText = currentVal;
-
-          if (progress < 1) {
-            requestAnimationFrame(updateCounter);
-          } else {
-            counter.innerText = target;
-          }
-        }
-        requestAnimationFrame(updateCounter);
-      });
-    }
-
-    // Intersection Observer to reliably trigger counter on Screen 3
-    const impactScreen = document.getElementById('screen-impact');
-    if (impactScreen) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            animateCounters();
-          }
-        });
-      }, { threshold: 0.4 });
-      observer.observe(impactScreen);
-    }
-
-    
-    
-    
-
-    // Track active screen in Home and update dots
-    if (scrollContainer) {
-      scrollContainer.addEventListener('scroll', () => {
-        const scrollPos = scrollContainer.scrollTop;
-        const height = window.innerHeight;
-        const activeIndex = Math.round(scrollPos / height);
-
-        if (activeIndex === 2) {
-          animateCounters();
-        }
-
-        snapDots.forEach((dot, idx) => {
-          const circle = dot.querySelector('div');
-          if (idx === activeIndex) {
-            circle.classList.add('w-3.5', 'h-3.5', 'bg-club-purple', 'border-club-purple');
-            circle.classList.remove('w-2', 'h-2', 'bg-transparent', 'border-slate-300');
-          } else {
-            circle.classList.remove('w-3.5', 'h-3.5', 'bg-club-purple', 'border-club-purple');
-            circle.classList.add('w-2', 'h-2', 'bg-transparent', 'border-slate-300');
-          }
-        });
-      });
-
-      // Keyboard navigation for Home
-      window.addEventListener('keydown', (e) => {
-        const homeView = document.getElementById('view-home');
-        if (homeView && homeView.classList.contains('active')) {
-          const scrollPos = scrollContainer.scrollTop;
-          const height = window.innerHeight;
-          const activeIndex = Math.round(scrollPos / height);
-          if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
-            if (activeIndex < 2) { e.preventDefault(); scrollToHomeScreen(activeIndex + 1); }
-          } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-            if (activeIndex > 0) { e.preventDefault(); scrollToHomeScreen(activeIndex - 1); }
-          }
-        }
-      });
-    }
-
-    // Sub-tab switcher inside Deal Analyst view
-    function switchSubTab(tabId) {
-      document.querySelectorAll('.subtab-pane').forEach(el => el.classList.add('hidden'));
-      document.querySelectorAll('.subtab-pane').forEach(el => el.classList.remove('block'));
-      
-      const activeContent = document.getElementById('subtab-content-' + tabId);
-      if (activeContent) {
-        activeContent.classList.remove('hidden');
-        activeContent.classList.add('block');
-      }
-
-      document.querySelectorAll('.subtab-btn').forEach(btn => {
-        btn.classList.remove('bg-club-purple', 'text-white', 'shadow-sm');
-        btn.classList.add('text-slate-600');
-      });
-      
-      const activeBtn = document.getElementById('subtab-btn-' + tabId);
-      if (activeBtn) {
-        activeBtn.classList.add('bg-club-purple', 'text-white', 'shadow-sm');
-        activeBtn.classList.remove('text-slate-600');
       }
     }
 
@@ -2238,6 +1867,320 @@
         el.replaceChildren(mk('p', 'quiz-q', 'You got ' + right + ' out of ' + Q.length + '. There are 460 more questions inside.'), again);
       }
       ask(false);
+    })();
+
+    // ---- The crowd: people drawn on a canvas who rearrange themselves ---------
+    // scenes: name -> { people(G) -> [x, y, size, kind, lean, more] for each person, props(c, G, k) -> what stands behind them }
+    // kind 0 = purple, 1 = plum, 2 = pale, 3 = not there. lean = where they look, from -1 (left) to 1 (right).
+    // more = extra length at the feet, for people who stand behind another row.
+    function crowd(cv, n, scenes) {
+      const c = cv.getContext('2d');
+      const BODY = [[56, 5, 56], [120, 28, 120], [228, 219, 232], [228, 219, 232]], HEAD = [[206, 188, 214], [206, 188, 214], [240, 234, 242], [240, 234, 242]];
+      const rnd = i => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+      const inOut = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, step = (t, a, b) => inOut(clamp((t - a) / (b - a), 0, 1));
+      const P = Array.from({ length: n }, (_, i) => ({ tall: .9 + rnd(i) * .2, lag: rnd(i + 900) }));
+      let G = null, name = '', prev = '', raf = 0, t0 = 0, last = 0, seen = false, eye = 0, eyeTo = 0, px = 0;
+      const MOVE = 1.25, SPREAD = .75, TOTAL = MOVE + SPREAD + .15;
+
+      function measure() {
+        const W = cv.clientWidth, H = cv.clientHeight;
+        if (!W || !H) return false;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        G = { W, H, small: W < 700, base: H - 3, of: {} };
+        return true;
+      }
+      const people = who => G.of[who] || (G.of[who] = scenes[who].people(G, people));
+      function aim(instant) {
+        people(name).forEach((q, i) => {
+          const p = P[i];
+          const to = [q[0], q[1], q[2], ...BODY[q[3]], ...HEAD[q[3]], q[3] === 3 ? 0 : 1, q[4] || 0, q[5] || 0];
+          p.a = p.b && !instant ? now(p) : to;
+          p.b = to;
+          p.d = (p.b[0] / G.W * .8 + p.lag * .2) * SPREAD;
+          p.steps = Math.min(7, Math.round(Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]) / (p.b[2] * 2.2 || 1)));
+        });
+      }
+      const time = () => (performance.now() - t0) / 1000;
+      function now(p, t = time()) {
+        const k = step(t, p.d, p.d + MOVE), v = p.a.map((a, i) => a + (p.b[i] - a) * k);
+        if (k > 0 && k < 1 && p.steps) v[1] -= Math.abs(Math.sin(k * Math.PI * p.steps)) * v[2] * .2;   // they walk
+        return v;
+      }
+      const rgb = (v, i) => 'rgb(' + (v[i] | 0) + ',' + (v[i + 1] | 0) + ',' + (v[i + 2] | 0) + ')';
+      function draw(ts) {
+        raf = 0;
+        if (!G) return;
+        const t = time(), dt = Math.min(64, ts - last || 16);
+        last = ts;
+        eye += (eyeTo - eye) * (1 - Math.exp(-dt / 170));
+        c.clearRect(0, 0, G.W, G.H);
+        const out = prev ? 1 - step(t, 0, .7) : 0, inn = prev === name ? 1 : step(t, .5, TOTAL - .1);
+        if (out > 0 && prev !== name && scenes[prev].props) scenes[prev].props(c, G, out, true);
+        if (scenes[name].props) scenes[name].props(c, G, inn, false);
+        c.strokeStyle = '#fff';
+        const V = P.map(p => { const v = now(p, t); v.tall = p.tall; return v; }).sort((a, b) => a[1] - b[1]);
+        for (const v of V) {
+          const [x, y, s] = v, al = v[9];
+          if (al < .02) continue;
+          const h = s * 3.05 * v.tall, r = s * .34, lean = v[10] + (clamp((px - x) / (G.W * .22), -1, 1) - v[10]) * eye;
+          c.globalAlpha = al; c.lineWidth = Math.max(1.2, s * .11);   // a white edge keeps people apart, like paper figures
+          c.fillStyle = rgb(v, 3);
+          c.beginPath(); c.roundRect(x - s / 2, y - h, s, h + v[11], [s * .46, s * .46, 0, 0]); c.stroke(); c.fill();
+          c.fillStyle = rgb(v, 6);
+          c.beginPath(); c.arc(x + lean * r * .62, y - h - r - s * .1, r, 0, 7); c.stroke(); c.fill();
+        }
+        c.globalAlpha = 1;
+        if (seen && (t < TOTAL || Math.abs(eyeTo - eye) > .004 || (eye > .01 && eyeTo && cv.dataset.moving))) { delete cv.dataset.moving; wake(); }
+      }
+      const wake = () => { if (!raf) raf = requestAnimationFrame(draw); };
+      const api = {
+        go(to, instant) {
+          if (!scenes[to] || (to === name && !instant)) return;
+          if (!G && !measure()) { name = to; prev = to; return; }
+          const first = !P[0].b;
+          prev = instant || first ? to : name || to; name = to;
+          aim(instant || first);
+          t0 = instant || first ? -1e6 : performance.now();
+          wake();
+        },
+        get scene() { return name; }
+      };
+      new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) wake(); }, { rootMargin: '80px' }).observe(cv);
+      new ResizeObserver(() => { if (cv.clientWidth && (!G || cv.clientWidth !== G.W || cv.clientHeight !== G.H) && measure() && name) { P.forEach(p => { p.b = null; }); prev = name; aim(true); t0 = -1e6; wake(); } }).observe(cv);
+      const host = cv.parentElement;
+      host.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || CALM.matches) return; px = e.clientX - cv.getBoundingClientRect().left; eyeTo = 1; cv.dataset.moving = 1; wake(); });
+      host.addEventListener('pointerleave', () => { eyeTo = 0; wake(); });
+      return api;
+    }
+    const LILAC_FILL = '#ddd1e2', INK_LINE = '#1b1220';
+    const ground = (c, G) => { c.fillStyle = INK_LINE; c.fillRect(0, G.H - 2, G.W, 1); };
+
+    // ---- Home: what we do --------------------------------------------------------
+    (function() {
+      const cv = document.getElementById('does-c');
+      if (!cv) return;
+      const items = all('.does-l li'), box = cv.closest('.does-b');
+      const N = 48;
+      const towers = G => { const per = G.small ? 4 : 8, w = G.W / per; return Array.from({ length: 8 }, (_, i) => ({ x: w * (i % per + .5), y: G.base - (G.small && i < 4 ? G.H * .4 : 0), w, f: [5, 8, 6, 10, 7, 9, 4, 8][i] })); };
+      const show = crowd(cv, N, {
+        // a talk: one speaker, forty-seven listeners
+        talk: {
+          size: G => G.small ? 12.5 : Math.min(27, G.H / 13.5),
+          people(G) {
+            const s = this.size(G), rows = G.small ? 4 : 3, per = Math.ceil(47 / rows), w = G.W * (G.small ? .74 : .72) / per;
+            return Array.from({ length: N }, (_, i) => {
+              if (!i) return [G.W * .895, G.base - G.H * .2, s * 1.12, 1, -1];
+              const r = (i - 1) % rows, k = Math.floor((i - 1) / rows);
+              const up = (rows - 1 - r) * s * 1.55;
+              return [w * (k + .5 + (r % 2 ? .42 : 0)), G.base - up, s * (1 - (rows - 1 - r) * .07), 0, 1, up];
+            });
+          },
+          props(c, G, k) {
+            const h = G.H * .2 * k, x = G.W * .82, w = G.W * .15, s = this.size(G);
+            c.fillStyle = LILAC_FILL; c.fillRect(x, G.base - h, w, h);
+            c.fillStyle = 'rgb(56,5,56)'; c.fillRect(G.W * .895 - s * 1.9, G.base - h - s * 1.9 * k, s * .9, s * 1.9 * k);
+            ground(c, G);
+          }
+        },
+        // eight teams, each with five analysts and a mentor, in front of their deal
+        teams: {
+          people(G) {
+            const T = towers(G), s = Math.min(T[0].w / 8.6, G.H / 17);
+            return Array.from({ length: N }, (_, i) => { const q = T[i % 8], j = Math.floor(i / 8); return [q.x + (j - 2.5) * s * 1.24, q.y, s, j ? 0 : 1, j < 3 ? .8 : -.8]; });
+          },
+          props(c, G, k) {
+            const T = towers(G), fh = G.H * (G.small ? .044 : .088);
+            T.forEach((q, i) => {
+              const n = q.f * clamp(k * 1.5 - i * .06, 0, 1);
+              c.fillStyle = LILAC_FILL;
+              for (let f = 0; f < n; f++) { const part = Math.min(1, n - f); c.fillRect(q.x - q.w * .22, q.y - (f + part) * fh + 2, q.w * .44, fh * part - 2); }
+            });
+            ground(c, G);
+          }
+        },
+        // ten sessions, ten steps
+        steps: {
+          people(G) {
+            const w = G.W / 10, s = Math.min(w / (G.small ? 3.5 : 6.6), G.H / 15);
+            return Array.from({ length: N }, (_, i) => { const st = i % 10, j = Math.floor(i / 10), rows = G.small ? 2 : 1, per = Math.ceil(5 / rows);
+              const col = G.small ? j % per : j, r = G.small ? Math.floor(j / per) : 0;
+              return [w * (st + .5) + (col - (per - 1) / 2) * s * 1.24 + (r ? s * .6 : 0), G.base - (st + 1) * G.H * .058 + r * 0, s * (r ? .92 : 1), (st + j) % 6 ? 0 : 1, 1]; });
+          },
+          props(c, G, k) {
+            const w = G.W / 10;
+            c.fillStyle = LILAC_FILL;
+            for (let i = 0; i < 10; i++) { const h = (i + 1) * G.H * .058 * clamp(k * 1.7 - i * .07, 0, 1); c.fillRect(w * i, G.base - h, w + .6, h); }
+            ground(c, G);
+          }
+        },
+        // engineers and business students, in pairs, all connected
+        network: {
+          spot(G, i) { const rows = G.small ? 3 : 2, pairs = 24 / rows, p = Math.floor(i / 2), r = p % rows, k = Math.floor(p / rows), w = G.W / pairs, s = Math.min(w / 3.7, G.H / (G.small ? 14 : 11.5));
+            return [w * (k + .5) + (i % 2 ? 1 : -1) * s * .74, G.base - (rows - 1 - r) * G.H * (G.small ? .27 : .36), s, i % 2, i % 2 ? -1 : 1]; },
+          people(G) { return Array.from({ length: N }, (_, i) => this.spot(G, i)); },
+          props(c, G, k) {
+            if (k < .02) return;
+            c.strokeStyle = 'rgba(120,28,120,.42)'; c.lineWidth = 1.2;
+            for (let i = 0; i < N - 2; i++) {
+              const j = i + 3 + (i * 7) % 5; if (j >= N) continue;
+              const a = this.spot(G, i), b = this.spot(G, j), ya = a[1] - a[2] * 3.6, yb = b[1] - b[2] * 3.6, len = Math.hypot(b[0] - a[0], yb - ya) * 1.35;
+              c.setLineDash([len * k, len]); c.beginPath(); c.moveTo(a[0], ya); c.quadraticCurveTo((a[0] + b[0]) / 2, Math.min(ya, yb) - G.H * .13, b[0], yb); c.stroke();
+            }
+            c.setLineDash([]);
+            ground(c, G);
+          }
+        }
+      });
+      show.go('talk', true);
+      let hold = false, near = false;
+      const pick = li => { if (li.classList.contains('on')) return; items.forEach(x => x.classList.toggle('on', x === li)); show.go(li.dataset.scene, CALM.matches); };
+      const wide = window.matchMedia('(min-width: 1001px)');
+      items.forEach((li, i) => {
+        li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && wide.matches) pick(li); });
+        li.addEventListener('focusin', () => pick(li));
+        li.addEventListener('animationend', e => { if (e.animationName === 'does-turn' && wide.matches) pick(items[(i + 1) % items.length]); });
+      });
+      // on wide screens it goes round by itself until somebody points at it; on a phone, reading moves it
+      const play = () => box.classList.toggle('play', near && !hold && wide.matches && !CALM.matches);
+      const list = box.querySelector('.does-l');
+      list.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hold = true; play(); } });
+      list.addEventListener('pointerleave', () => { hold = false; play(); });
+      list.addEventListener('focusin', () => { hold = true; play(); });
+      list.addEventListener('focusout', () => { hold = false; play(); });
+      new IntersectionObserver(es => { near = es[es.length - 1].isIntersecting; play(); }, { threshold: .35 }).observe(cv);
+      const reading = new IntersectionObserver(es => { if (!wide.matches) es.forEach(x => { if (x.isIntersecting) pick(x.target); }); }, { rootMargin: '-62% 0px -30% 0px' });
+      items.forEach(li => reading.observe(li));
+    })();
+
+    // ---- Home: the Club in numbers -------------------------------------------------
+    (function() {
+      const cv = document.getElementById('nums-c'), run = document.getElementById('numbers');
+      if (!cv) return;
+      const sec = run.querySelector('.nums'), items = all('.nums-l li', run), out = all('.counter', run), num = out.map(x => +x.dataset.target);
+      const [ALL, IN, DEALS, FIRMS] = num, PALE = ALL - IN;
+      const byX = (list, ids) => ids.slice().sort((a, b) => list[a][0] - list[b][0]);
+      const ids = Array.from({ length: ALL }, (_, i) => i);
+      // n people in rows, the back rows smaller and half hidden, as in a full room
+      const room = (G, n, rows, top, bottom) => {
+        const s = Math.min(G.W / (n / rows) * .8, (bottom - top) / 2.6), y0 = top + s * .74 * 4.1;
+        return i => {
+          const r = Math.floor((i + .5) / n * rows), a = Math.ceil(r * n / rows - .5), b = Math.ceil((r + 1) * n / rows - .5), f = rows > 1 ? r / (rows - 1) : 1, w = G.W / (b - a + .5);
+          const y = y0 + (bottom - y0) * Math.pow(f, 1.12);
+          return [w * (i - a + .5 + (r % 2 ? .5 : 0)) + Math.sin(i * 12.9) * w * .13, y, s * (.74 + f * .34), Math.min(bottom - y, s * 2)];
+        };
+      };
+      const doors = G => { const rows = G.small ? 2 : 1, per = Math.ceil(FIRMS / rows), w = G.W / per, cell = G.base / rows; return Array.from({ length: FIRMS }, (_, i) => { const r = Math.floor(i / per), foot = cell * (r + 1); return { x: w * (i % per + .5), w, h: cell * (G.small ? .5 : .56), y: foot - cell * (G.small ? .33 : .35), foot: foot - (r + 1 < rows ? cell * .06 : 0) }; }); };
+      const deals = G => { const rows = G.small ? 2 : 1, per = Math.ceil(DEALS / rows), w = G.W / per; return Array.from({ length: DEALS }, (_, i) => { const r = Math.floor(i / per); return { x: w * (i % per + .5), y: G.base - (rows - 1 - r) * G.H * .52, w, h: G.H * (rows > 1 ? .38 : .86) * (.45 + .55 * Math.abs(Math.sin(i * 2.4 + .8))) }; }); };
+      const show = crowd(cv, ALL, {
+        members: { people(G) {
+          const at = room(G, ALL, G.small ? 20 : 12, G.H * .05, G.base);
+          return ids.map(i => { const [x, y, s, more] = at(i); return [x, y, s, 0, 0, more]; });
+        } },
+        // the analysts step forward
+        analysts: { people(G, of) {
+          const back = room(G, PALE, G.small ? 14 : 8, G.H * .05, G.base - G.H * (G.small ? .3 : .34)), front = room(G, IN, G.small ? 6 : 3, G.base - G.H * (G.small ? .3 : .42), G.base);
+          return ids.map(i => { const [x, y, s, more] = i < PALE ? back(i) : front(i - PALE); return [x, y, s, i < PALE ? 2 : 0, 0, more]; });
+        } },
+        deals: { people(G, of) {
+          const a = of('analysts'), D = deals(G), who = byX(a, ids.slice(PALE)), each = IN / DEALS, s = Math.min(D[0].w / 6.4, G.H / (G.small ? 24 : 11));
+          const res = a.map(q => [q[0], q[1], q[2], 3, 0]);
+          who.forEach((i, o) => { const d = Math.min(DEALS - 1, Math.floor(o / each)), j = o - Math.floor(d * each), back = j > 4, m = back ? j - 5 : j, q = D[d];
+            res[i] = [q.x + (m - (back ? 1.5 : 2)) * s * 1.18, q.y - (back ? s * 1.5 : 0), s * (back ? .92 : 1), 0, m < 2 ? .7 : -.7, back ? s * 1.5 : 0]; });
+          return res;
+        }, props(c, G, k) {
+          ground(c, G);
+          deals(G).forEach((q, i) => { const h = q.h * clamp(k * 1.6 - i / DEALS * .6, 0, 1), fh = q.h / 9; c.fillStyle = LILAC_FILL; for (let y = 0; y < h; y += fh) c.fillRect(q.x - q.w * .3, q.y - Math.min(h, y + fh) + 2, q.w * .6, Math.max(0, Math.min(fh, h - y) - 2)); });
+        } },
+        // ten doors, and the whole Club walking towards them
+        firms: { people(G, of) {
+          const a = of('deals'), D = doors(G), who = byX(a, ids.slice(PALE)), each = IN / FIRMS, res = a.map(q => q.slice());
+          const deep = Math.floor((Math.sqrt(8 * (each - 1) + 1) - 1) / 2) || 1, big = Math.min(D[0].w / (deep + 1) / 1.7, (D[0].foot - D[0].y) / 5.6);
+          who.forEach((i, o) => { const d = Math.min(FIRMS - 1, Math.floor(o / each)), q = D[d], j = o - Math.ceil(d * each), r = Math.floor((Math.sqrt(8 * j + 1) - 1) / 2), f = r / deep, s = big * (.56 + f * .44);
+            res[i] = [q.x + (j - r * (r + 1) / 2 - r / 2) * s * 1.62, q.y + 2 + (q.foot - q.y - 2) * Math.pow(f, 1.15), s, 0, 0]; });
+          return res;
+        }, props(c, G, k) {
+          if (k < .02) return;
+          const arch = (q, w, h) => { const r = Math.min(w / 2, h); c.beginPath(); c.roundRect(q.x - w / 2, q.y - h, w, h, [r, r, 0, 0]); };
+          doors(G).forEach((q, i) => {
+            const m = clamp(k * 1.5 - i / FIRMS * .5, 0, 1), w = Math.min(q.w * .46, q.h * .5), e = Math.max(3, w * .09);
+            c.fillStyle = LILAC_FILL; arch(q, w, q.h * m); c.fill();
+            c.strokeStyle = 'rgba(56,5,56,.55)'; c.lineWidth = 1; arch(q, w + e * 2, (q.h + e) * m); c.stroke();
+          });
+        } }
+      });
+      const NAMES = ['members', 'analysts', 'deals', 'firms'];
+      let at = -1, tick = 0;
+      function count(i, from) {
+        cancelAnimationFrame(tick);
+        const el = out[i], t = performance.now(), to = num[i];
+        const go = ts => { const k = clamp((ts - t) / 1500, 0, 1), v = 1 - Math.pow(1 - k, 4); el.textContent = Math.round(from + (to - from) * v); if (k < 1) tick = requestAnimationFrame(go); };
+        tick = requestAnimationFrame(go);
+      }
+      function place() {
+        if (!sec.offsetParent) return;
+        const live = getComputedStyle(sec).position === 'sticky', r = run.getBoundingClientRect(), len = run.offsetHeight - window.innerHeight;
+        if (!live) { if (at !== 9) { at = 9; cancelAnimationFrame(tick); out.forEach((x, i) => { x.textContent = num[i]; }); show.go('analysts', true); } return; }
+        if (r.top > window.innerHeight * 1.2 || r.bottom < -100) return;
+        const to = clamp(Math.floor(-r.top / len * NAMES.length), 0, NAMES.length - 1);
+        if (to === at) return;
+        const from = at < 0 || at > 3 ? 0 : num[at];
+        items.forEach((x, i) => x.classList.toggle('on', i === to));
+        show.go(NAMES[to], at < 0 && to > 0);
+        out.forEach((x, i) => { if (i !== to) x.textContent = num[i]; });
+        if (at >= 0 || to === 0) count(to, from);
+        at = to;
+      }
+      show.go('members', true);
+      window.addEventListener('scroll', place, { passive: true });
+      new ResizeObserver(place).observe(run);
+    })();
+
+    // The names of the firms go round without a gap
+    (function() {
+      const u = document.querySelector('.firms-r ul');
+      if (!u) return;
+      const two = u.cloneNode(true);
+      two.setAttribute('aria-hidden', 'true');
+      u.after(two);
+    })();
+
+    // ---- Home: the building. It draws itself, and the pointer shows the real one ------
+    (function() {
+      const hero = document.getElementById('hero');
+      if (!hero) return;
+      const pic = hero.querySelector('.hero-p'), ph = pic.querySelector('.ph');
+      let x = 0, y = 0, r = 0, tx = 0, ty = 0, tr = 0, raf = 0, last = 0, tour = 0, inside = false;
+      const load = () => { if (ph.dataset.src) { ph.src = ph.dataset.src; delete ph.dataset.src; } };
+      const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
+      function frame(ts) {
+        const dt = Math.min(64, ts - last || 16); last = ts;
+        if (tour) {   // once, by itself: the light walks along the façade
+          const k = (ts - tour) / 5200, b = pic.getBoundingClientRect();
+          if (k >= 1 || inside) { tour = 0; if (!inside) tr = 0; }
+          else if (k >= 0) { tx = b.width * (.1 + .78 * k); ty = b.height * (.66 - .3 * k + Math.sin(k * 6) * .04); tr = Math.min(b.width * .17, 200) * Math.sin(Math.PI * Math.min(1, k * 1.02)); if (r < 2) { x = tx; y = ty; } }
+        }
+        const f = 1 - Math.exp(-dt / 95), g = 1 - Math.exp(-dt / 260);
+        x += (tx - x) * f; y += (ty - y) * f; r += (tr - r) * g;
+        ph.style.setProperty('--x', x.toFixed(1) + 'px'); ph.style.setProperty('--y', y.toFixed(1) + 'px'); ph.style.setProperty('--r', Math.max(0, r).toFixed(1) + 'px');
+        ph.style.visibility = r > 1 ? 'visible' : 'hidden';
+        raf = tour || Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tr - r) > .4 ? requestAnimationFrame(frame) : 0;
+      }
+      hero.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        load();
+        const b = pic.getBoundingClientRect();
+        tx = e.clientX - b.left; ty = e.clientY - b.top; tr = Math.min(b.width * .24, 270);
+        if (r < 2) { x = tx; y = ty; }
+        inside = true; wake();
+      });
+      hero.addEventListener('pointerleave', () => { inside = false; tr = 0; wake(); });
+      window.addEventListener('load', () => {
+        if (!hero.offsetParent) return;
+        setTimeout(load, 600);
+        if (!CALM.matches) setTimeout(() => { if (!inside && hero.offsetParent && window.scrollY < 60) { tour = performance.now(); wake(); } }, 3000);
+      });
     })();
 
     // ---- Deal Analyst: the scene --------------------------------------------

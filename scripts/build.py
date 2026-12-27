@@ -182,7 +182,8 @@ def main():
         sys.exit("Missing files named in content/library.json:\n" + "\n".join("  " + m for m in missing))
     html = content.fill((ROOT / "index.html").read_text())
     write(ROOT / "index.html", html)   # Tailwind reads index.html, so it goes first
-    build_icons(html)
+    if "data-lucide" in html:         # no page uses icons since the December 2026 redesign
+        build_icons(html)
     build_css()
     build_routes(stamp(html))
     if CHECK and stale:
