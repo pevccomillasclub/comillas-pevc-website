@@ -73,10 +73,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Compiled Tailwind CSS (built by scripts/build.py from tailwind.config.js) -->
-  <link rel="stylesheet" href="assets/site.css?v=7fefa1918c" />
+  <link rel="stylesheet" href="assets/site.css?v=1d63742c11" />
 
   <!-- Lucide icons: local subset (built by scripts/build.py) -->
-  <script src="assets/icons.js?v=39259c0f79"></script>
+  <script src="assets/icons.js?v=2225334368"></script>
 
   <link rel="preload" as="image" href="assets/icade_architectural_trace.webp" type="image/webp" />
 
@@ -1075,305 +1075,113 @@
   <!-- ========================================================================= -->
   <!-- VIEW 6: ANALYST PORTAL (DEAL SPRINTS & BOARD MANAGEMENT) -->
   <!-- ========================================================================= -->
-  <div id="view-analyst-portal" class="view-container active pt-36 sm:pt-40 pb-20 px-6 sm:px-12 md:px-20 min-h-screen bg-white text-club-dark text-left">
-    <div class="max-w-7xl mx-auto space-y-16">
-      
-      <!-- SIMPLE MINIMALIST GATEKEEPER LOCK SCREEN -->
-      <div id="portal-lock-screen" class="max-w-md mx-auto py-14 px-8 rounded-2xl bg-white border border-slate-200 text-center space-y-7 shadow-sm">
-        <div class="flex flex-col items-center space-y-4">
-          <img src="assets/club-logo-96.png" width="56" height="56" loading="lazy" alt="Comillas PE&VC Club" class="w-14 h-14 object-contain" />
-          <div class="space-y-1.5">
-            <h2 class="font-serif text-3xl sm:text-4xl text-club-dark font-normal tracking-tight">Deal Analyst Portal</h2>
-            <p class="text-xs text-slate-500 font-normal">Access internal investment sprints</p>
-          </div>
-        </div>
+  <div id="view-analyst-portal" class="view-container active portal">
+
+    <!-- THE DOOR (shown until the reader is in) -->
+    <div id="portal-lock-screen" class="gate">
+      <div class="gate-in">
+        <img src="assets/club-logo-white.webp" width="225" height="240" alt="">
+        <h1>Deal Analyst <em>Portal</em></h1>
+        <p class="gate-p">The investment sprints open this term, for our Deal Analysts.</p>
 
         <!-- Comillas SSO (Microsoft Entra ID -> adfs.upcomillas.es). Shown when SSO is enabled. -->
-        <div id="sso-login-block" class="hidden space-y-4">
-          <button type="button" onclick="startComillasLogin()" class="w-full py-3 px-4 rounded-full text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all shadow-sm flex items-center justify-center gap-2.5">
-            <svg class="w-4 h-4" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+        <div id="sso-login-block" class="hidden gate-f">
+          <button type="button" onclick="startComillasLogin()" class="btn btn-w">
+            <svg width="18" height="18" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
             <span>Sign in with your Comillas account</span>
           </button>
-          <p class="text-[11px] text-slate-500">Use your university account (@comillas.edu or @alu.comillas.edu), the same one you use for Moodle.</p>
-          <p id="sso-login-status" class="hidden text-xs font-medium text-center"></p>
-          <button type="button" id="sso-show-code" onclick="showLegacyCodeLogin()" class="text-[11px] font-semibold text-slate-500 hover:text-club-purple transition-colors">
-            Use an access code instead
-          </button>
+          <p class="gate-s">Use your university account (@comillas.edu or @alu.comillas.edu), the same one you use for Moodle.</p>
+          <p id="sso-login-status" class="hidden"></p>
+          <button type="button" id="sso-show-code" onclick="showLegacyCodeLogin()" class="tlink">Use an access code instead</button>
         </div>
 
-        <div id="legacy-login-block" class="space-y-7">
-        <form onsubmit="handlePortalLogin(event)" class="space-y-5 text-left">
-          <div>
-            <label for="portal-passcode" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-widest mb-2 text-center">ACCESS CODE</label>
-            <input type="password" id="portal-passcode" autocomplete="off" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-club-purple transition-all font-mono text-center tracking-widest text-club-dark bg-white" />
-            <p id="portal-login-error" class="hidden text-xs text-rose-600 font-medium mt-2 text-center">
-              Invalid access code.
-            </p>
-          </div>
-
-          <button type="submit" class="w-full py-3 px-4 rounded-full text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all shadow-sm">
-            Access Portal
-          </button>
-        </form>
-
-        </div>
-      </div>
-
-      <!-- MAIN PORTAL DASHBOARD (Shown when unlocked) -->
-      <div id="portal-dashboard" class="hidden space-y-14">
-        
-        <!-- Clean Hero Section (Matching Home Hero Aesthetic) -->
-        <div class="space-y-4 pb-10 border-b border-slate-100 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div class="space-y-3 max-w-3xl">
-            <span class="text-[11px] font-semibold text-club-purple uppercase tracking-widest block">Investment Sprints</span>
-            <h1 class="font-serif font-normal text-4xl sm:text-6xl md:text-7xl text-club-dark tracking-tight leading-[1.08]">
-              Deal <span class="font-serif italic font-semibold text-club-purpleHighlight">Sprints.</span>
-            </h1>
-            <p class="text-sm sm:text-base text-slate-500 font-normal max-w-2xl leading-relaxed">
-              Active investment analysis projects for this term. Explore each opportunity and submit your top three priorities to join a dedicated deal team.
-            </p>
-          </div>
-
-          <!-- Right Margin Actions: How Does This Work & Board Actions & Exit -->
-          <div class="flex items-center gap-3 shrink-0 flex-wrap justify-start md:justify-end">
-            <button onclick="openHowItWorksModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-club-purple hover:text-white bg-club-purpleSubtle hover:bg-club-purple border border-club-purpleBorder/70 transition-all shadow-sm cursor-pointer group">
-              <span>How does this work?</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-            </button>
-            <button id="board-add-deal-btn" onclick="openCreateDealModal()" class="hidden px-4 py-2.5 rounded-xl text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all shadow-sm flex items-center gap-2">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              <span>New Deal Sprint</span>
-            </button>
-            <span id="portal-user-email" class="hidden text-[11px] text-slate-500"></span>
-            <button onclick="handlePortalLogout()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-500 hover:text-club-dark hover:border-slate-400 transition-colors">
-              Exit
-            </button>
-          </div>
-        </div>
-
-        <!-- DYNAMIC DEALS LIST / GRID (3 Columns, Large Titles, Clean & Direct) -->
-        <div id="portal-deals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          <!-- Populated dynamically via JS -->
-        </div>
-
-        <!-- SELECTION & FORMS SECTION (Minimalist in English) -->
-        <div id="portal-forms-section" class="p-8 sm:p-10 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div class="space-y-1.5 max-w-2xl">
-            <div class="inline-flex items-center gap-2 mb-1">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-club-purple/10 text-club-purple">Active Intake · Batch #2</span>
+        <div id="legacy-login-block" class="gate-f">
+          <form onsubmit="handlePortalLogin(event)">
+            <label for="portal-passcode">Access code</label>
+            <div class="gate-r">
+              <input type="password" id="portal-passcode" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="portal-login-error">
+              <button type="submit" class="btn btn-w">Enter</button>
             </div>
-            <h3 class="font-serif text-2xl text-club-dark font-normal">Select Your Top 3 Preferences</h3>
-            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-              Submit your project choices for <strong>Deal Sprints Batch #2</strong> via the official form. Teams of 4–5 analysts will be structured to balance diverse academic and technical skills.
-            </p>
-          </div>
-          <a id="btn-portal-open-forms" href="https://forms.cloud.microsoft/e/TBNFnMcqYK" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-xl text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white shadow-sm transition-all hover:scale-105 active:scale-95 shrink-0 flex items-center gap-2">
-            <span>Fill Out Form (Batch #2)</span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-
-      </div>
-
-      <!-- MODAL 1: HOW DOES THIS WORK (Blurred Backdrop Overlay - 4 Column Steps) -->
-      <div id="how-it-works-modal" role="dialog" aria-modal="true" aria-label="How Deal Sprints Work" onclick="if(event.target === this) closeHowItWorksModal()" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-5xl w-full p-8 sm:p-10 space-y-8 border border-slate-200 text-left my-8 shadow-2xl relative">
-          
-          <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
-            <div class="space-y-1">
-              <span class="text-[10px] font-bold text-club-purple uppercase tracking-widest block">Process Overview</span>
-              <h3 class="font-serif text-2xl sm:text-3xl text-club-dark font-normal">How Deal Sprints Work</h3>
-            </div>
-            <button type="button" aria-label="Close" onclick="closeHowItWorksModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
-              <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-          </div>
-
-          <!-- 4-Column Step Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            
-            <!-- Step 1 -->
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between space-y-4 hover:border-club-purple/30 transition-all">
-              <div class="space-y-3">
-                <span class="w-8 h-8 rounded-xl bg-club-purple/10 text-club-purple font-serif font-bold text-sm flex items-center justify-center">1</span>
-                <h4 class="font-serif text-base font-semibold text-club-dark">Explore Sprints</h4>
-                <p class="text-xs text-slate-600 leading-relaxed font-normal">
-                  Review active investment cases in the catalog. Click <strong>Learn More</strong> on any card to examine the thesis, lead, duration, and requirements.
-                </p>
-              </div>
-            </div>
-
-            <!-- Step 2 -->
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between space-y-4 hover:border-club-purple/30 transition-all">
-              <div class="space-y-3">
-                <span class="w-8 h-8 rounded-xl bg-club-purple/10 text-club-purple font-serif font-bold text-sm flex items-center justify-center">2</span>
-                <h4 class="font-serif text-base font-semibold text-club-dark">Rank Preferences</h4>
-                <p class="text-xs text-slate-600 leading-relaxed font-normal">
-                  Open the official submission form and rank your first, second, and third project choices according to your interests.
-                </p>
-              </div>
-            </div>
-
-            <!-- Step 3 -->
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between space-y-4 hover:border-club-purple/30 transition-all">
-              <div class="space-y-3">
-                <span class="w-8 h-8 rounded-xl bg-club-purple/10 text-club-purple font-serif font-bold text-sm flex items-center justify-center">3</span>
-                <h4 class="font-serif text-base font-semibold text-club-dark">Team Kick-Off</h4>
-                <p class="text-xs text-slate-600 leading-relaxed font-normal">
-                  Teams of 4–5 analysts will be structured by the Board. Your designated project lead will reach out directly to schedule the initial kick-off call.
-                </p>
-              </div>
-            </div>
-
-            <!-- Step 4 -->
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between space-y-4 hover:border-club-purple/30 transition-all">
-              <div class="space-y-3">
-                <span class="w-8 h-8 rounded-xl bg-club-purple/10 text-club-purple font-serif font-bold text-sm flex items-center justify-center">4</span>
-                <h4 class="font-serif text-base font-semibold text-club-dark">Research & Publish</h4>
-                <p class="text-xs text-slate-600 leading-relaxed font-normal">
-                  Work closely with your lead over 2–3 weeks to produce institutional research. Standout reports will be published on the Club's official platform.
-                </p>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-end">
-            <button onclick="closeHowItWorksModal()" class="px-6 py-2.5 rounded-xl text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all shadow-sm">
-              Understood
-            </button>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- MODAL 2: LEARN MORE (Deal Detail Blurred Backdrop Overlay) -->
-      <div id="deal-detail-modal" role="dialog" aria-modal="true" aria-label="Project details" onclick="if(event.target === this) closeDealDetailModal()" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-8 sm:p-10 space-y-7 border border-slate-200 text-left my-8 shadow-2xl relative">
-          
-          <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
-            <div class="space-y-1">
-              <span class="text-[10px] font-bold text-club-purple uppercase tracking-widest block">Project Deep-Dive</span>
-              <h3 id="detail-deal-title" class="font-serif text-2xl sm:text-3xl text-club-dark font-normal">Project Title</h3>
-            </div>
-            <button type="button" aria-label="Close" onclick="closeDealDetailModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
-              <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-          </div>
-
-          <!-- Structured Two-Column Key-Value Rows -->
-          <div class="divide-y divide-slate-100 text-xs sm:text-sm">
-            
-            <!-- TEAM LEAD -->
-            <div class="py-4 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6">
-              <span class="w-44 sm:w-48 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                TEAM LEAD
-              </span>
-              <div id="detail-deal-lead" class="font-medium text-club-dark">
-                Lead Name
-              </div>
-            </div>
-
-            <!-- DURATION & TIME SIZE -->
-            <div class="py-4 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6">
-              <span class="w-44 sm:w-48 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                DURATION & TIME SIZE
-              </span>
-              <div id="detail-deal-duration" class="text-slate-700 font-normal">
-                Duration
-              </div>
-            </div>
-
-            <!-- DESCRIPTION -->
-            <div class="py-4 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-6">
-              <span class="w-44 sm:w-48 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-0.5">
-                DESCRIPTION
-              </span>
-              <div id="detail-deal-desc" class="text-slate-600 font-normal leading-relaxed">
-                Full description text goes here...
-              </div>
-            </div>
-
-            <!-- REQUIREMENTS -->
-            <div class="py-4 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-6">
-              <span class="w-44 sm:w-48 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-0.5">
-                REQUIREMENTS
-              </span>
-              <div id="detail-deal-requirements" class="text-slate-700 font-normal leading-relaxed">
-                Requirements details...
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Bottom Actions (Single Understood button) -->
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-end">
-            <button onclick="closeDealDetailModal()" class="px-6 py-2.5 rounded-xl text-xs font-semibold bg-club-purple hover:bg-club-purpleDeep text-white transition-all shadow-sm">
-              Understood
-            </button>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- BOARD MODAL: CREATE / EDIT DEAL SPRINT (Blurred Backdrop Overlay) -->
-      <div id="board-deal-modal" role="dialog" aria-modal="true" aria-label="Edit deal sprint" onclick="if(event.target === this) closeCreateDealModal()" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-8 space-y-6 border border-slate-200 text-left my-8 shadow-2xl relative">
-          
-          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-            <div class="space-y-0.5">
-              <span class="text-[10px] font-bold text-club-purple uppercase tracking-wider">Board Admin</span>
-              <h3 id="modal-deal-title" class="font-serif text-xl text-club-dark font-normal">New Deal Sprint</h3>
-            </div>
-            <button type="button" aria-label="Close" onclick="closeCreateDealModal()" class="text-slate-400 hover:text-slate-700">
-              <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-          </div>
-
-          <form onsubmit="handleSaveDealSprint(event)" class="space-y-4 text-xs">
-            <input type="hidden" id="deal-form-id" />
-            
-            <div>
-              <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Project Title</label>
-              <input type="text" id="deal-input-title" required placeholder="Infrastructure Buyout: Capital Structure & Returns" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-club-purple outline-none" />
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Team Lead</label>
-                <input type="text" id="deal-input-lead" required placeholder="Board Member Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-club-purple outline-none" />
-              </div>
-              <div>
-                <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Duration & Team Size</label>
-                <input type="text" id="deal-input-duration" required placeholder="2 weeks · 4 analysts" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-club-purple outline-none" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Description</label>
-              <textarea id="deal-input-desc" required rows="3" placeholder="Context of the transaction, investment hypothesis, and research scope for the analyst team..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-club-purple outline-none leading-relaxed"></textarea>
-            </div>
-
-            <div>
-              <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Requirements</label>
-              <textarea id="deal-input-requirements" required rows="2" placeholder="Familiarity with financial statements, interest in financial modeling, or sector background..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-club-purple outline-none leading-relaxed"></textarea>
-            </div>
-
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
-              <button type="button" onclick="closeCreateDealModal()" class="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-50">
-                Cancel
-              </button>
-              <button type="submit" class="px-5 py-2 rounded-xl bg-club-purple text-white font-semibold shadow-sm">
-                Save Sprint
-              </button>
-            </div>
+            <p id="portal-login-error" class="hidden gate-e" role="alert">Invalid access code. Check it and try again.</p>
           </form>
-
         </div>
       </div>
-
     </div>
-  </div>
+
+    <!-- THE SPRINTS (shown when unlocked) -->
+    <div id="portal-dashboard" class="hidden pg">
+      <div class="wrap">
+        <div class="sp-head">
+          <div>
+            <h1 class="h-page">Deal <em>Sprints.</em></h1>
+            <p class="lead">Active investment analysis projects for this term. Explore each one and submit your top three to join a deal team.</p>
+          </div>
+          <div class="sp-acts">
+            <button type="button" id="board-add-deal-btn" onclick="openCreateDealModal()" class="hidden btn">New sprint</button>
+            <a class="tlink" href="/analyst-portal/#sprint-steps" data-jump="sprint-steps">How does this work?</a>
+            <span id="portal-user-email" class="hidden sp-mail"></span>
+            <button type="button" onclick="handlePortalLogout()" class="tlink">Exit</button>
+          </div>
+        </div>
+
+        <!-- One row per sprint; the chosen one is read beside the list (below it on a phone). Filled by renderDealsGrid() -->
+        <div id="portal-deals-grid" class="sprints" aria-live="polite"></div>
+      </div>
+
+      <section id="portal-forms-section" class="top3" aria-labelledby="top3-h">
+        <div class="wrap">
+          <div class="top3-g">
+            <div>
+              <h2 id="top3-h" class="h-sec">Your top three</h2>
+              <p class="lead">Submit your choices for Deal Sprints Batch #2 through the official form. Teams of 4–5 analysts are put together to balance academic and technical skills.</p>
+            </div>
+            <ol id="shortlist" class="slots"></ol>
+          </div>
+          <div class="top3-a">
+            <a id="btn-portal-open-forms" href="https://forms.cloud.microsoft/e/TBNFnMcqYK" target="_blank" rel="noopener noreferrer" class="btn">Fill out the form (Batch #2)</a>
+            <button type="button" id="shortlist-copy" class="btn btn-line" disabled>Copy my list</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="sprint-steps" class="wrap steps" aria-labelledby="steps-h">
+        <h2 id="steps-h" class="h-sec">How Deal Sprints work</h2>
+        <ol>
+          <li><h3>Explore</h3><p>Open each sprint and read its thesis, lead, duration and requirements.</p></li>
+          <li><h3>Rank</h3><p>Fill out the official form with your first, second and third choice.</p></li>
+          <li><h3>Kick-off</h3><p>The Board forms teams of 4–5 analysts. Your project lead contacts you to schedule the first call.</p></li>
+          <li><h3>Research and publish</h3><p>You work with your lead for 2–3 weeks. Standout reports are published on this website.</p></li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- BOARD: CREATE / EDIT A SPRINT (side panel) -->
+    <div id="board-deal-modal" class="panel" role="dialog" aria-modal="true" aria-labelledby="modal-deal-title" onclick="if(event.target === this) closeCreateDealModal()" inert>
+      <div class="panel-in">
+        <div class="panel-h">
+          <h2 id="modal-deal-title">New Deal Sprint</h2>
+          <button type="button" class="tlink" onclick="closeCreateDealModal()">Close</button>
+        </div>
+        <div class="cover" aria-hidden="true"><img src="assets/club-logo-white.webp" width="225" height="240" alt=""><p id="deal-preview">Project title</p><span>Comillas Private Equity &amp; Venture Capital Club</span></div>
+        <form onsubmit="handleSaveDealSprint(event)" class="fields">
+          <input type="hidden" id="deal-form-id">
+          <label for="deal-input-title">Project title</label>
+          <input type="text" id="deal-input-title" required placeholder="Infrastructure Buyout: Capital Structure & Returns">
+          <div class="fields-2">
+            <div><label for="deal-input-lead">Team lead</label><input type="text" id="deal-input-lead" required placeholder="Board member"></div>
+            <div><label for="deal-input-duration">Duration and team size</label><input type="text" id="deal-input-duration" required placeholder="2 weeks · 4 analysts"></div>
+          </div>
+          <label for="deal-input-desc">Description</label>
+          <textarea id="deal-input-desc" required rows="7" placeholder="Context of the transaction, investment hypothesis and research scope for the team"></textarea>
+          <label for="deal-input-requirements">Requirements</label>
+          <textarea id="deal-input-requirements" required rows="4" placeholder="Useful background, tools or interests"></textarea>
+          <p class="fields-n">Paragraphs and lines that start with • are kept as you write them. Leave out phone numbers and other personal data.</p>
+          <p id="deal-form-error" class="fields-e hidden" role="alert"></p>
+          <div class="fields-a"><button type="submit" class="btn" id="deal-save">Save sprint</button><button type="button" class="tlink" onclick="closeCreateDealModal()">Cancel</button></div>
+        </form>
+      </div>
+    </div>
+</div>
 
   <!-- FOOTER (every page except Home, which has its own last screen) -->
   <footer class="foot">
@@ -1872,49 +1680,6 @@
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    // Initial Deal Sprints Catalog
-    const DEFAULT_DEAL_SPRINTS = [
-      {
-        id: 'sprint-tokenization',
-        title: 'Private Equity Fund Tokenization & Real World Assets (RWA)',
-        lead: 'Quique Vela',
-        duration: '2–3 weeks · 4–5 analysts',
-        description: 'Practical and regulatory analysis on how global asset managers (BlackRock, KKR, Hamilton Lane) are tokenizing Private Equity limited partner interests to enable secondary liquidity, automated capital calls, and broader distribution using ERC-3643 standards.',
-        requirements: 'Basic understanding of alternative assets, digital securities (ERC-3643 / tokenization), or private fund structures. High analytical rigor.'
-      },
-      {
-        id: 'sprint-midcap-pe',
-        title: 'Spanish Mid-Market Private Equity: Fund Economics & Portfolio Architecture',
-        lead: 'Quique Vela',
-        duration: '2 weeks · 4–5 analysts',
-        description: 'Foundational deep-dive analyzing the inner workings of leading Spanish PE sponsors (MCH Private Equity, Nazca Capital). Comprehension of 2% management fees, hurdle rates, 20% carried interest, LP distribution waterfalls, and historical portfolio MoIC / IRR returns.',
-        requirements: 'Familiarity with financial statements (P&L, Balance Sheet) and corporate finance fundamentals (EBITDA, valuation multiples). Interest in Spanish private equity sponsors.'
-      },
-      {
-        id: 'sprint-lbo-healthcare',
-        title: 'Healthcare Buyout: Full LBO Valuation & Cash Flow Stress-Test',
-        lead: 'Marco Martínez / Alvaro Rama',
-        duration: '2 weeks · 4 analysts',
-        description: 'Hands-on construction of an institutional LBO model for a mid-market European healthcare acquisition. Debt waterfall tranches, EBITDA adjustment bridges, and exit multiples sensitivity analysis for an Investment Committee presentation.',
-        requirements: 'Solid foundation in financial accounting and Excel modeling. Willingness to work through debt waterfall schedules and LBO return metrics.'
-      },
-      {
-        id: 'sprint-private-credit',
-        title: 'Direct Lending & Private Credit: Underwriting & Liquidity Dynamics',
-        lead: 'Eduardo Diosdado / Sergio Gutiérrez',
-        duration: '2 weeks · 4 analysts',
-        description: 'Analyzing the rise of non-bank lending and direct private debt funds. Covenant structures, yield spreads over Euribor/SOFR, and case study on liquidity cycles and fund redemption dynamics.',
-        requirements: 'Understanding of fixed income concepts, credit risk, or banking. Analytical mindset to evaluate loan covenants and debt capacity.'
-      },
-      {
-        id: 'sprint-vc-secondaries',
-        title: 'Venture Capital: Cap Tables, Secondaries & Liquidation Waterfalls',
-        lead: 'Liam Esgueva / Pablo Cristóbal',
-        duration: '2–3 weeks · 4–5 analysts',
-        description: 'Dilution modeling from Seed to Series C, SAFE and convertible notes. Structure of pre-IPO secondary transactions and downside protections (participating vs. non-participating liquidation preferences).',
-        requirements: 'Interest in startup venture financing and early-to-growth stages. Basic numeracy for capitalization tables, convertible notes, and liquidation preference models.'
-      }
-    ];
 
     // =========================================================================
     // SUPABASE CLOUD SYNC ENGINE (Real-Time Cross-Device Persistence)
@@ -1925,8 +1690,10 @@
     let cachedCloudDeals = null;
     let isFetchingCloud = false;
 
+    let dealsState = 'loading';     // loading | ready | error
+    let fetchAgain = false;
     async function fetchDealsFromCloud() {
-      if (isFetchingCloud) return;
+      if (isFetchingCloud) { fetchAgain = true; return; }
       isFetchingCloud = true;
       try {
         // Signed-in users read with their own token (needed once 002_require_comillas_for_reading.sql is applied)
@@ -1936,21 +1703,20 @@
             'Authorization': 'Bearer ' + (boardAccessToken || SUPABASE_KEY)
           }
         });
-        if (res.ok) {
-          const cloudData = await res.json();
-          if (Array.isArray(cloudData) && cloudData.length > 0) {
-            cloudData.sort((a, b) => (a.title || '').localeCompare(b.title || '', undefined, { sensitivity: 'base' }));
-            cachedCloudDeals = cloudData;
-            localStorage.setItem('pevc_portal_deals_v3', JSON.stringify(cloudData));
-            if (currentPortalRole) {
-              renderDealsGrid(currentPortalRole);
-            }
-          }
+        if (!res.ok) throw new Error('status ' + res.status);
+        const cloudData = await res.json();
+        // An empty answer counts only once inside (before signing in, the database may hide the rows)
+        if (Array.isArray(cloudData) && (cloudData.length > 0 || currentPortalRole)) {
+          saveStoredDeals(cloudData);
+          dealsState = 'ready';
         }
       } catch (err) {
         console.warn('Supabase sync fallback to local cache:', err);
+        dealsState = getStoredDeals().length ? 'ready' : 'error';
       } finally {
         isFetchingCloud = false;
+        if (currentPortalRole) renderDealsGrid(currentPortalRole);
+        if (fetchAgain) { fetchAgain = false; fetchDealsFromCloud(); }
       }
     }
 
@@ -2112,7 +1878,7 @@
       if (status) {
         if (pendingAuthMessage) {
           status.textContent = pendingAuthMessage;
-          status.className = 'text-xs font-medium text-center text-rose-600';
+          status.className = 'gate-e';
         } else {
           status.className = 'hidden';
         }
@@ -2123,8 +1889,8 @@
     let currentPortalRole = null;
 
     function getStoredDeals() {
-      let deals = DEFAULT_DEAL_SPRINTS;
-      if (cachedCloudDeals && cachedCloudDeals.length > 0) {
+      let deals = [];
+      if (cachedCloudDeals) {
         deals = cachedCloudDeals;
       } else {
         try {
@@ -2156,7 +1922,7 @@
       restorePortalSession();
       if (!currentPortalRole && portalSession) {
         const status = document.getElementById('sso-login-status');
-        if (status) { status.textContent = 'Signing you in…'; status.className = 'text-xs font-medium text-center text-slate-500'; }
+        if (status) { status.textContent = 'Signing you in…'; status.className = 'gate-m'; }
         activatePortalSession().then(() => {
           if (!currentPortalRole) pendingAuthMessage = 'Your session expired. Please sign in again.';
           initAnalystPortalView();
@@ -2183,9 +1949,15 @@
           if (!SSO_ACTIVE) setTimeout(() => passcodeInput.focus(), 80);
         }
       } else {
-        if (lockScreen) lockScreen.classList.add('hidden');
+        const opening = lockScreen && dashboard && dashboard.classList.contains('hidden') && lockScreen.offsetParent && !CALM.matches;
         if (dashboard) dashboard.classList.remove('hidden');
         renderPortalDashboard(currentPortalRole);
+        if (opening) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          if (document.activeElement) document.activeElement.blur();
+          lockScreen.classList.add('open');
+          setTimeout(() => { lockScreen.classList.remove('open'); if (currentPortalRole) lockScreen.classList.add('hidden'); }, 1550);
+        } else if (lockScreen) lockScreen.classList.add('hidden');
       }
       lucide.createIcons();
     }
@@ -2199,20 +1971,19 @@
       const hash = await sha256Hex(input.value.trim().toUpperCase());
       if (BOARD_CODE_HASHES.includes(hash)) {
         if (errorMsg) errorMsg.classList.add('hidden');
-        input.classList.remove('border-rose-500');
         currentPortalRole = 'BOARD';
         initAnalystPortalView();
         if (window.pevcTrackEvent) window.pevcTrackEvent('portal_access', 'Board Portal Unlocked');
       } else if (ANALYST_CODE_HASHES.includes(hash)) {
         if (errorMsg) errorMsg.classList.add('hidden');
-        input.classList.remove('border-rose-500');
         currentPortalRole = 'ANALYST';
         initAnalystPortalView();
         if (window.pevcTrackEvent) window.pevcTrackEvent('portal_access', 'Analyst Portal Unlocked');
       } else {
         if (errorMsg) errorMsg.classList.remove('hidden');
-        input.classList.add('border-rose-500');
-        input.focus();
+        const row = input.closest('.gate-r');
+        row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake');
+        input.select();
         if (window.pevcTrackEvent) window.pevcTrackEvent('portal_attempt_failed', 'Invalid Passcode Attempt');
       }
     }
@@ -2238,211 +2009,6 @@
 
     function getPortalRole() {
       return currentPortalRole;
-    }
-
-    function renderDealsGrid(role) {
-      const grid = document.getElementById('portal-deals-grid');
-      if (!grid) return;
-
-      const deals = getStoredDeals();
-      const isBoard = role === 'BOARD';
-
-      if (deals.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full py-16 text-center text-slate-400">
-            <p class="text-sm">No active sprints available at this moment.</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = deals.map(deal => {
-        return `
-          <div class="p-7 sm:p-8 rounded-2xl border border-slate-200 bg-white hover:border-club-purple/40 transition-all flex flex-col justify-between space-y-6 shadow-sm hover:shadow-md">
-            
-            <div class="space-y-4">
-              <!-- Large Minimalist Title -->
-              <h3 class="font-serif text-2xl sm:text-3xl text-club-dark font-normal leading-snug tracking-tight">
-                ${escapeHtml(deal.title)}
-              </h3>
-
-              <!-- Clean Metadata Row -->
-              <div class="flex items-center gap-3 text-xs text-slate-500 border-t border-slate-100 pt-3 flex-wrap">
-                <div>Lead: <span class="font-medium text-club-dark">${escapeHtml(deal.lead)}</span></div>
-                <span>·</span>
-                <div>${escapeHtml(deal.duration)}</div>
-              </div>
-
-              <!-- Deal Description Excerpt -->
-              <p class="text-xs sm:text-sm text-slate-600 font-normal leading-relaxed line-clamp-3">
-                ${escapeHtml(deal.description)}
-              </p>
-            </div>
-
-            <!-- Card Bottom Bar: Learn More Modal Trigger + Board Actions -->
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-              <button type="button" data-id="${escapeHtml(deal.id)}" onclick="openDealDetailModal(this.dataset.id)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-club-purple hover:text-club-purpleDeep bg-club-purpleSubtle hover:bg-purple-100/80 border border-club-purpleBorder/60 transition-all hover:scale-105 active:scale-95 cursor-pointer">
-                <span>Learn More</span>
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </button>
-
-              ${isBoard ? `
-                <div class="flex items-center gap-3">
-                  <button type="button" data-id="${escapeHtml(deal.id)}" onclick="editDealSprint(this.dataset.id)" class="text-xs text-slate-500 hover:text-club-purple font-medium transition-colors">Edit</button>
-                  <button type="button" data-id="${escapeHtml(deal.id)}" onclick="deleteDealSprint(this.dataset.id)" class="text-xs text-rose-500 hover:text-rose-700 font-medium transition-colors">Delete</button>
-                </div>
-              ` : ''}
-            </div>
-
-          </div>
-        `;
-      }).join('');
-
-      lucide.createIcons();
-    }
-
-    // Modal 1: How Does This Work Handlers
-    function openHowItWorksModal() {
-      const modal = document.getElementById('how-it-works-modal');
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-      lucide.createIcons();
-    }
-
-    function closeHowItWorksModal() {
-      const modal = document.getElementById('how-it-works-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    // Modal 2: Deal Deep-Dive Details Handlers
-    function openDealDetailModal(dealId) {
-      const deals = getStoredDeals();
-      const deal = deals.find(d => d.id === dealId);
-      if (!deal) return;
-
-      const titleEl = document.getElementById('detail-deal-title');
-      const leadEl = document.getElementById('detail-deal-lead');
-      const durationEl = document.getElementById('detail-deal-duration');
-      const descEl = document.getElementById('detail-deal-desc');
-      const requirementsEl = document.getElementById('detail-deal-requirements');
-
-      if (titleEl) titleEl.textContent = deal.title;
-      if (leadEl) leadEl.textContent = deal.lead;
-      if (durationEl) durationEl.textContent = deal.duration;
-      if (descEl) descEl.textContent = deal.description;
-      if (requirementsEl) requirementsEl.textContent = deal.requirements || 'Open to all Deal Analysts. Analytical curiosity and teamwork mindset required.';
-
-      const modal = document.getElementById('deal-detail-modal');
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-      lucide.createIcons();
-    }
-
-    function closeDealDetailModal() {
-      const modal = document.getElementById('deal-detail-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    // Modal 3: Board Admin Create / Edit Modal Handlers
-    function openCreateDealModal() {
-      document.getElementById('modal-deal-title').textContent = 'New Deal Sprint';
-      document.getElementById('deal-form-id').value = '';
-      document.getElementById('deal-input-title').value = '';
-      document.getElementById('deal-input-lead').value = '';
-      document.getElementById('deal-input-duration').value = '2 weeks · 4 analysts';
-      document.getElementById('deal-input-desc').value = '';
-      document.getElementById('deal-input-requirements').value = '';
-
-      const modal = document.getElementById('board-deal-modal');
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-      lucide.createIcons();
-    }
-
-    function closeCreateDealModal() {
-      const modal = document.getElementById('board-deal-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    async function handleSaveDealSprint(e) {
-      e.preventDefault();
-      const id = document.getElementById('deal-form-id').value || ('sprint-' + Date.now());
-      const title = document.getElementById('deal-input-title').value.trim();
-      const lead = document.getElementById('deal-input-lead').value.trim();
-      const duration = document.getElementById('deal-input-duration').value.trim();
-      const description = document.getElementById('deal-input-desc').value.trim();
-      const requirements = document.getElementById('deal-input-requirements').value.trim();
-
-      const newDeal = { id, title, lead, duration, description, requirements };
-
-      let deals = getStoredDeals();
-      const existingIdx = deals.findIndex(d => d.id === id);
-      if (existingIdx >= 0) {
-        deals[existingIdx] = newDeal;
-      } else {
-        deals.push(newDeal);
-      }
-      deals.sort((a, b) => (a.title || '').localeCompare(b.title || '', undefined, { sensitivity: 'base' }));
-
-      try {
-        await saveDealToCloud(newDeal);
-      } catch (err) {
-        alert('Could not save the sprint to the cloud (' + err.message + '). Nothing was changed for other users. Sign in again as Board and retry.');
-        return;
-      }
-      saveStoredDeals(deals);
-      closeCreateDealModal();
-      renderDealsGrid(getPortalRole());
-    }
-
-    function editDealSprint(dealId) {
-      const deals = getStoredDeals();
-      const deal = deals.find(d => d.id === dealId);
-      if (!deal) return;
-
-      document.getElementById('modal-deal-title').textContent = 'Edit Deal Sprint';
-      document.getElementById('deal-form-id').value = deal.id;
-      document.getElementById('deal-input-title').value = deal.title;
-      document.getElementById('deal-input-lead').value = deal.lead;
-      document.getElementById('deal-input-duration').value = deal.duration;
-      document.getElementById('deal-input-desc').value = deal.description;
-      document.getElementById('deal-input-requirements').value = deal.requirements || '';
-
-      const modal = document.getElementById('board-deal-modal');
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-      lucide.createIcons();
-    }
-
-    async function deleteDealSprint(dealId) {
-      if (!confirm('Are you sure you want to delete this sprint from the catalog?')) return;
-      try {
-        await deleteDealFromCloud(dealId);
-      } catch (err) {
-        alert('Could not delete the sprint (' + err.message + '). Sign in again as Board and retry.');
-        return;
-      }
-      let deals = getStoredDeals();
-      deals = deals.filter(d => d.id !== dealId);
-      saveStoredDeals(deals);
-      renderDealsGrid(getPortalRole());
     }
 
     // =========================================================================
@@ -2478,6 +2044,243 @@
     function glideToElement(el) {
       const nav = document.getElementById('navbar');
       glidePage(el.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 64) - (el.dataset.air ? +el.dataset.air : 8));
+    }
+
+    // ---- Analyst Portal: the sprints, the top three and the Board's panel -------
+    // The Board writes plain text. Paragraphs and bullets are kept as written; everything is escaped.
+    function richText(text) {
+      const out = [];
+      let para = [], list = [];
+      const endPara = () => {
+        if (para.length) out.push('<p' + (para.length === 1 && /:$/.test(para[0]) ? ' class="hd"' : '') + '>' + para.map(escapeHtml).join('<br>') + '</p>');
+        para = [];
+      };
+      const endList = () => {
+        if (list.length) out.push('<ul>' + list.map(t => '<li>' + escapeHtml(t).replace(/^([^:<]{3,42}):(?=\s)/, '<b>$1:</b>') + '</li>').join('') + '</ul>');
+        list = [];
+      };
+      String(text || '').split(/\r?\n/).forEach(line => {
+        const t = line.trim(), bullet = t.match(/^(?:[•●▪◦‣]\s*|[-–*]\s+)(.+)/);
+        if (bullet) { endPara(); list.push(bullet[1]); }
+        else if (!t) endPara();
+        else { endList(); para.push(t); }
+      });
+      endPara();
+      endList();
+      return out.join('');
+    }
+
+    let openDealId = null;       // the sprint being read
+    let paintedGrid = '';        // avoids redrawing (and losing the reader's place) when nothing changed
+    const NARROW = window.matchMedia('(max-width: 1000px)');
+
+    function renderDealsGrid(role) {
+      const grid = document.getElementById('portal-deals-grid');
+      if (!grid) return;
+      const deals = getStoredDeals();
+      const isBoard = role === 'BOARD';
+      const now = role + dealsState + JSON.stringify(deals);
+      if (now === paintedGrid) return;
+      paintedGrid = now;
+
+      if (!deals.length) {
+        grid.innerHTML = '<div class="sp-empty">' + (dealsState === 'loading' ? 'Loading the sprints…'
+          : dealsState === 'error' ? 'The sprints could not be loaded.<br><button type="button" class="btn" onclick="retryDeals()">Try again</button>'
+          : 'There are no open sprints right now.') + '</div>';
+        paintShortlist();
+        return;
+      }
+
+      if (!deals.some(d => d.id === openDealId)) openDealId = NARROW.matches ? null : deals[0].id;
+      grid.style.setProperty('--n', deals.length);
+      grid.innerHTML = deals.map((deal, i) => {
+        const id = escapeHtml(deal.id), open = deal.id === openDealId;
+        return `
+          <button type="button" class="sp-row${i === deals.length - 1 ? ' last' : ''}" data-id="${id}" aria-expanded="${open}" aria-controls="sprint-${i}">
+            <span class="sp-t">${escapeHtml(deal.title)}</span>
+            <span class="sp-i">${escapeHtml(deal.lead)}, ${escapeHtml(deal.duration)}</span>
+            <span class="sp-n"></span>
+          </button>
+          <article class="sp-body" id="sprint-${i}" data-id="${id}"${open ? '' : ' hidden'}>
+            <div class="cover"><img src="assets/club-logo-white.webp" width="225" height="240" alt=""><h2>${escapeHtml(deal.title)}</h2><span>Comillas Private Equity &amp; Venture Capital Club</span></div>
+            <div class="sp-read">
+              <dl class="facts">
+                <div><dt>Team lead</dt><dd>${escapeHtml(deal.lead)}</dd></div>
+                <div><dt>Duration and team size</dt><dd>${escapeHtml(deal.duration)}</dd></div>
+              </dl>
+              <div class="prose">${richText(deal.description)}</div>
+              <h3>Requirements</h3>
+              <div class="prose">${richText(deal.requirements || 'Open to all Deal Analysts. Analytical curiosity and teamwork mindset required.')}</div>
+              <div class="sp-do">
+                <button type="button" class="btn" data-pick="${id}">Add to my top three</button>
+                ${isBoard ? `<button type="button" class="tlink" data-id="${id}" onclick="editDealSprint(this.dataset.id)">Edit</button>
+                <button type="button" class="tlink del" data-id="${id}" onclick="deleteDealSprint(this.dataset.id)">Delete</button>` : ''}
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+      paintShortlist();
+    }
+
+    function retryDeals() {
+      dealsState = 'loading';
+      renderDealsGrid(currentPortalRole);
+      fetchDealsFromCloud();
+    }
+
+    // Wide screens always show one sprint beside the list; on a phone each one opens under its title
+    function openSprint(id) {
+      if (!NARROW.matches && id === openDealId) return;
+      const grid = document.getElementById('portal-deals-grid');
+      const row = all('.sp-row', grid).find(r => r.dataset.id === id);
+      const before = row ? row.getBoundingClientRect().top : 0;
+      openDealId = NARROW.matches && id === openDealId ? null : id;
+      all('.sp-row', grid).forEach(r => r.setAttribute('aria-expanded', r.dataset.id === openDealId));
+      all('.sp-body', grid).forEach(b => {
+        const on = b.dataset.id === openDealId;
+        b.hidden = !on;
+        b.classList.toggle('new', on);
+      });
+      if (NARROW.matches) {
+        if (row) window.scrollBy({ top: row.getBoundingClientRect().top - before, behavior: 'instant' });
+        if (openDealId && row) glideToElement(row);
+      } else if (grid.getBoundingClientRect().top < 0) glideToElement(grid);
+    }
+    document.getElementById('portal-deals-grid').addEventListener('click', e => {
+      const row = e.target.closest('.sp-row'), pick = e.target.closest('[data-pick]');
+      if (row) openSprint(row.dataset.id);
+      if (pick) togglePick(pick.dataset.pick);
+    });
+    NARROW.addEventListener('change', () => { if (!NARROW.matches && !openDealId && getStoredDeals().length) openSprint(getStoredDeals()[0].id); });
+
+    // "My top three": a note for the reader, kept only in this browser. The official answer is the form.
+    function getShortlist() {
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem('pevc_portal_shortlist') || '[]'); } catch (e) {}
+      const ids = getStoredDeals().map(d => d.id);
+      return Array.isArray(list) ? list.filter(id => ids.includes(id)).slice(0, 3) : [];
+    }
+    function setShortlist(list, fresh) {
+      try { localStorage.setItem('pevc_portal_shortlist', JSON.stringify(list)); } catch (e) {}
+      paintShortlist(fresh);
+    }
+    function togglePick(id) {
+      const list = getShortlist();
+      if (list.includes(id)) setShortlist(list.filter(x => x !== id));
+      else if (list.length < 3) setShortlist(list.concat(id), id);
+    }
+    function paintShortlist(fresh) {
+      const list = getShortlist(), deals = getStoredDeals(), full = list.length === 3;
+      all('#portal-deals-grid .sp-row').forEach(r => {
+        const n = list.indexOf(r.dataset.id) + 1, el = r.querySelector('.sp-n');
+        el.textContent = n || '';
+        if (n) el.setAttribute('aria-label', 'Number ' + n + ' in your top three'); else el.removeAttribute('aria-label');
+      });
+      all('#portal-deals-grid [data-pick]').forEach(b => {
+        const inside = list.includes(b.dataset.pick);
+        b.textContent = inside ? 'Remove from my top three' : full ? 'Your top three is full' : 'Add to my top three';
+        b.classList.toggle('btn-line', inside);
+        b.disabled = !inside && full;
+      });
+      const box = document.getElementById('shortlist');
+      box.innerHTML = [0, 1, 2].map(i => {
+        const deal = deals.find(d => d.id === list[i]);
+        if (!deal) return '<li class="none"><b>' + (i + 1) + '</b><span>' + ['Your first choice', 'Your second choice', 'Your third choice'][i] + '</span></li>';
+        const t = escapeHtml(deal.title), id = escapeHtml(deal.id);
+        return '<li' + (deal.id === fresh ? ' class="new"' : '') + '><b>' + (i + 1) + '</b><span>' + t + '</span><div>' +
+          (i ? '<button type="button" data-up="' + id + '" aria-label="Move up: ' + t + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>' : '') +
+          '<button type="button" data-out="' + id + '" aria-label="Remove: ' + t + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></li>';
+      }).join('');
+      document.getElementById('shortlist-copy').disabled = !list.length;
+    }
+    document.getElementById('shortlist').addEventListener('click', e => {
+      const up = e.target.closest('[data-up]'), out = e.target.closest('[data-out]'), list = getShortlist();
+      if (out) setShortlist(list.filter(x => x !== out.dataset.out));
+      if (up) {
+        const i = list.indexOf(up.dataset.up);
+        if (i > 0) { list.splice(i - 1, 0, list.splice(i, 1)[0]); setShortlist(list, up.dataset.up); }
+      }
+    });
+    document.getElementById('shortlist-copy').addEventListener('click', e => {
+      const btn = e.currentTarget, deals = getStoredDeals();
+      const text = getShortlist().map((id, i) => (i + 1) + '. ' + deals.find(d => d.id === id).title.replace(/\s+/g, ' ')).join('\n');
+      const done = t => { btn.textContent = t; setTimeout(() => { btn.textContent = 'Copy my list'; }, 2200); };
+      navigator.clipboard ? navigator.clipboard.writeText(text).then(() => done('Copied'), () => done('Not copied')) : done('Not copied');
+    });
+
+    // Board: side panel to write or change a sprint
+    let panelCaller = null;
+    const DEAL_FIELDS = { title: 'title', lead: 'lead', duration: 'duration', desc: 'description', requirements: 'requirements' };
+    function previewDeal() {
+      document.getElementById('deal-preview').textContent = document.getElementById('deal-input-title').value.trim() || 'Project title';
+    }
+    document.getElementById('deal-input-title').addEventListener('input', previewDeal);
+    function showDealPanel(heading, deal) {
+      document.getElementById('modal-deal-title').textContent = heading;
+      document.getElementById('deal-form-id').value = deal.id || '';
+      Object.keys(DEAL_FIELDS).forEach(k => { document.getElementById('deal-input-' + k).value = deal[DEAL_FIELDS[k]] || ''; });
+      document.getElementById('deal-form-error').classList.add('hidden');
+      previewDeal();
+      const panel = document.getElementById('board-deal-modal');
+      panelCaller = document.activeElement;
+      panel.inert = false;
+      panel.classList.add('on');
+      panel.firstElementChild.scrollTop = 0;
+      document.documentElement.classList.add('panel-open');
+      setTimeout(() => document.getElementById('deal-input-title').focus({ preventScroll: true }), 300);
+    }
+    function openCreateDealModal() { showDealPanel('New Deal Sprint', { duration: '2 weeks · 4 analysts' }); }
+    function editDealSprint(dealId) {
+      const deal = getStoredDeals().find(d => d.id === dealId);
+      if (deal) showDealPanel('Edit Deal Sprint', deal);
+    }
+    function closeCreateDealModal() {
+      const panel = document.getElementById('board-deal-modal');
+      if (!panel.classList.contains('on')) return;
+      panel.classList.remove('on');
+      panel.inert = true;
+      document.documentElement.classList.remove('panel-open');
+      if (panelCaller && panelCaller.isConnected) panelCaller.focus({ preventScroll: true });
+    }
+
+    async function handleSaveDealSprint(e) {
+      e.preventDefault();
+      const val = k => document.getElementById('deal-input-' + k).value.trim();
+      const id = document.getElementById('deal-form-id').value || ('sprint-' + Date.now());
+      const newDeal = { id, title: val('title'), lead: val('lead'), duration: val('duration'), description: val('desc'), requirements: val('requirements') };
+      const button = document.getElementById('deal-save'), problem = document.getElementById('deal-form-error');
+      if (button.disabled) return;
+      button.disabled = true;
+      button.textContent = 'Saving…';
+      problem.classList.add('hidden');
+      try {
+        await saveDealToCloud(newDeal);
+      } catch (err) {
+        problem.textContent = 'Could not save the sprint to the cloud (' + err.message + '). Nothing was changed for other users. Sign in again as Board and retry.';
+        problem.classList.remove('hidden');
+        problem.scrollIntoView({ block: 'center' });
+        return;
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Save sprint';
+      }
+      saveStoredDeals(getStoredDeals().filter(d => d.id !== id).concat(newDeal));
+      openDealId = id;
+      renderDealsGrid(getPortalRole());
+      closeCreateDealModal();
+    }
+
+    async function deleteDealSprint(dealId) {
+      const deal = getStoredDeals().find(d => d.id === dealId);
+      if (!deal || !confirm('Delete "' + deal.title + '" from the catalogue, for everyone?')) return;
+      try {
+        await deleteDealFromCloud(dealId);
+      } catch (err) {
+        alert('Could not delete the sprint (' + err.message + '). Sign in again as Board and retry.');
+        return;
+      }
+      saveStoredDeals(getStoredDeals().filter(d => d.id !== dealId));
+      renderDealsGrid(getPortalRole());
     }
 
     // Links that move within the page (still real links: they can be copied and shared)
@@ -2774,12 +2577,11 @@
     resolveRouteFromUrl(false);
     window.PEVC_READY = true;
 
-    // Global escape key listener to close modals
+    // Escape closes the side panel and the menu
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeHowItWorksModal();
-        closeDealDetailModal();
         closeCreateDealModal();
+        closeMobileMenu();
       }
     });
 
