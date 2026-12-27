@@ -31,10 +31,10 @@ test('every answer to the committee uses the same engine', () => {
   const [, deal] = src, cases = html.match(/const CASES = (\{[\s\S]*?\n {6}\});/);
   assert.ok(cases, 'const CASES not found in index.html');
   const C = new Function('DEAL', 'return ' + cases[1])(new Function('return ' + deal)());
-  const what = { exit: { exitMultiple: 8 }, sales: { growth: 0 }, both: { growth: 0, exitMultiple: 8 }, nine: { entryMultiple: 9, exitMultiple: 9 }, eight: { entryMultiple: 8, exitMultiple: 8 } };
-  assert.deepEqual(Object.keys(C).sort(), Object.keys(what).sort());
-  for (const [name, change] of Object.entries(what)) {
-    const input = { ...DEFAULT_LBO, ...change }, r = runLBO(input), c = C[name];
+  assert.deepEqual(Object.keys(C), ['exit', 'sales', 'both', 'nine', 'eight']);
+  for (const [name, c] of Object.entries(C)) {   // c.set is also what the link to the simulator carries
+    for (const k of Object.keys(c.set)) assert.equal(typeof DEFAULT_LBO[k], 'number', `${name}: ${k} is an input of the simulator`);
+    const input = { ...DEFAULT_LBO, ...c.set }, r = runLBO(input);
     near(c.ev[0], r.ev0, 0.05, `${name}: price paid`);
     near(c.netDebt[0], r.nd0, 0.05, `${name}: net debt at closing`);
     r.years.forEach((y, i) => {

@@ -13,7 +13,7 @@ const m = ' <span class="o">−</span> ', p = ' <span class="o">+</span> ', x = 
 export const CONCEPTS = [
   {
     id: 'lbo', title: 'What is a leveraged buyout?',
-    body: `<p>A private equity fund buys a company using a mix of its own money (<b>equity</b>) and borrowed money (<b>debt</b>). The company's own cash flows repay the debt. At exit the fund sells the company and keeps the equity value.</p>
+    body: `<p>A private equity fund buys a company using a mix of its own money (<b>equity</b>) and borrowed money (<b>debt</b>). The company’s own cash flows repay the debt. At exit the fund sells the company and keeps the equity value.</p>
 <p>Debt is cheaper than equity and the interest is tax-deductible, so using more of it raises the return on the equity check, up to the point where the company can no longer carry it.</p>`,
   },
   {
@@ -21,7 +21,7 @@ export const CONCEPTS = [
     body: `<p>Companies are priced as a multiple of EBITDA (earnings before interest, taxes, depreciation and amortization), a proxy for operating cash generation.</p>
 ${F(eq('Enterprise value', 'EBITDA' + x + 'EV/EBITDA multiple'))}
 <p>The model assumes a <b>cash-free, debt-free</b> purchase: the buyer pays the enterprise value and puts in its own capital structure.</p>
-<p class="try">Try it: lower the exit multiple below the entry multiple ("multiple compression") and watch the returns bridge.</p>`,
+<p class="try">Try it: lower the exit multiple below the entry multiple (“multiple compression”) and watch the returns bridge.</p>`,
   },
   {
     id: 'su', title: 'Sources and uses',
@@ -45,10 +45,10 @@ ${F(eq('Uses', 'EV' + p + 'Transaction fees' + p + 'Financing fees' + p + 'Minim
   },
   {
     id: 'rates', title: 'Floating vs. fixed rates',
-    body: `<p>Bank loans and private credit are <b>floating</b>: the rate resets with a reference rate (Euribor in Europe) plus a fixed <b>margin</b> (spread) that prices the borrower's credit risk.</p>
+    body: `<p>Bank loans and private credit are <b>floating</b>: the rate resets with a reference rate (Euribor in Europe) plus a fixed <b>margin</b> (spread) that prices the borrower’s credit risk.</p>
 ${F(eq('Cash rate', 'max(Euribor, floor)' + p + 'Margin'))}
 <p>Bonds and mezzanine usually pay a <b>fixed</b> coupon. A rate shock raises the interest bill on floating debt only; this is why sponsors buy interest-rate hedges (not modeled here).</p>
-<p class="try">Try it: load the "2021 vintage" preset and add a 3–4% rate shock.</p>`,
+<p class="try">Try it: load the “2021 vintage” preset and add a 3–4% rate shock.</p>`,
   },
   {
     id: 'pik', title: 'PIK interest',
@@ -93,7 +93,7 @@ ${F(eq(`${v('P')}${m}Fee`, sum(`${v('k')}=1`, v('n')) + fr(`Payment<sub>${v('k')
     id: 'cov', title: 'Covenants',
     body: `<p>Financial covenants are tests the borrower must pass. Two classics:</p>
 ${F(eq('Net leverage', fr('Debt' + m + 'Cash', 'EBITDA') + ' <span class="o">≤</span> Maximum'), eq('Interest cover', fr('EBITDA', 'Cash interest') + ' <span class="o">≥</span> Minimum'))}
-<p><b>Maintenance</b> covenants (bank loans, TLA, unitranche) are tested every quarter, and the maximum usually steps down over time. <b>Covenant-lite</b> TLBs and bonds only have incurrence tests; there is often a "springing" covenant on the RCF when it is drawn.</p>
+<p><b>Maintenance</b> covenants (bank loans, TLA, unitranche) are tested every quarter, and the maximum usually steps down over time. <b>Covenant-lite</b> TLBs and bonds only have incurrence tests; there is often a “springing” covenant on the RCF when it is drawn.</p>
 <p>The <b>EBITDA cushion</b> is how far EBITDA can fall before the leverage test is breached. Lenders like 25–35% at closing.</p>`,
   },
   {

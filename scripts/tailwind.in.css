@@ -540,7 +540,7 @@ input[type=range]:hover::-webkit-slider-thumb { background: var(--plum); }
   .js .da-stage { position: sticky; top: 0; height: 100vh; height: 100dvh; padding: 0; overflow: hidden; }
   .js #da-draw { height: 100%; min-height: 0; }
   .js .da-say { position: absolute; left: var(--edge); right: var(--pad); top: 170px; padding: 0; opacity: 0; }
-  .js .da-verbs span { color: #b7a4be; transition: color .7s; }
+  .js .da-verbs span { color: #a08aaa; transition: color .7s; }
   .js .da-verbs .on { color: var(--ink); }
   .js .da-caps { position: relative; margin-top: 12px; height: 32px; }
   .js .da-caps p { position: absolute; inset: 0 0 auto; margin: 0; opacity: 0; transition: opacity .35s; }

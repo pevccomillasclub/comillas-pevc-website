@@ -73,7 +73,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Compiled Tailwind CSS (built by scripts/build.py from tailwind.config.js) -->
-  <link rel="stylesheet" href="assets/site.css?v=4ffadc7efa" />
+  <link rel="stylesheet" href="assets/site.css?v=4693a4e523" />
 
 
   <style>
@@ -265,7 +265,7 @@
           <p class="da-io">€253m in, fees included.<br>€576m out, five years later.</p>
         </div>
         <div class="da-ask"><button type="button" class="btn">Invest</button><button type="button" class="btn btn-line">Pass</button></div>
-        <p class="da-note">Illustrative deal. <a class="tlink" href="tools/debt-simulator/" target="_blank" rel="noopener noreferrer">Change its numbers</a></p>
+        <p class="da-note">Illustrative deal. <a class="tlink" href="tools/debt-simulator/#lbo" target="_blank" rel="noopener noreferrer">Change its numbers</a></p>
         <p class="da-hint" aria-hidden="true"><span>Scroll</span></p>
       </div>
     </div>
@@ -528,7 +528,7 @@
             </div>
           </div>
           <p class="tool-n">Illustrative case. The full tool adds unitranche, high-yield, mezzanine and PIK tranches, stress tests, covenants and a Loan Lab.</p>
-          <a class="btn" href="tools/debt-simulator/" target="_blank" rel="noopener noreferrer">Open the simulator</a>
+          <a class="btn" id="sim-open" href="tools/debt-simulator/#lbo" target="_blank" rel="noopener noreferrer">Open the simulator</a>
         </article>
         <article class="tool" id="mini-quiz">
           <h3>Purple Institute</h3>
@@ -598,7 +598,7 @@
 <div class="plate sl" data-plate="5"><img class="on" data-src="assets/slides/vc201-05-1.webp" width="1120" height="630" alt="" decoding="async"><img data-src="assets/slides/vc201-05-10.webp" width="1120" height="630" alt="" decoding="async"><img data-src="assets/slides/vc201-05-5.webp" width="1120" height="630" alt="" decoding="async"></div>
 <div class="plate sl" data-plate="6"><img class="on" data-src="assets/slides/vc201-06-1.webp" width="1120" height="630" alt="" decoding="async"><img data-src="assets/slides/vc201-06-12.webp" width="1120" height="630" alt="" decoding="async"><img data-src="assets/slides/vc201-06-9.webp" width="1120" height="630" alt="" decoding="async"></div>
 <div class="plate sl" data-plate="7"><img class="on" data-src="assets/slides/vc201-07-1.webp" width="1120" height="630" alt="" decoding="async"><img data-src="assets/slides/vc201-07-10.webp" width="1120" height="630" alt="" decoding="async"><img data-src="assets/slides/vc201-07-17.webp" width="1120" height="630" alt="" decoding="async"></div></div></div></div><!-- /GEN:vc201 -->
-      <nav class="next" aria-label="Keep going"><a href="tools/debt-simulator/" target="_blank" rel="noopener noreferrer"><span>Now structure a buyout</span><b>Debt Structure Simulator</b></a><a href="/resources/analyst_insights/" data-view="analyst-insights"><span>See it applied to real deals</span><b>Analyst Insights</b></a></nav>
+      <nav class="next" aria-label="Keep going"><a href="tools/debt-simulator/#lbo" target="_blank" rel="noopener noreferrer"><span>Now structure a buyout</span><b>Debt Structure Simulator</b></a><a href="/resources/analyst_insights/" data-view="analyst-insights"><span>See it applied to real deals</span><b>Analyst Insights</b></a></nav>
     </div>
 </div>
 
@@ -1480,6 +1480,11 @@
     // =========================================================================
     const CALM = window.matchMedia('(prefers-reduced-motion: reduce)');
     const all = (sel, el) => Array.from((el || document).querySelectorAll(sel));
+    // A link that opens the Debt Structure Simulator on the deal the reader is looking at: L turns of debt, 9/11 of them senior
+    const senior = L => +(L * 9 / 11).toFixed(2), junior = L => +(L - senior(L)).toFixed(2);
+    const simLink = (change, L) => 'tools/debt-simulator/#s=' + encodeURIComponent(btoa(JSON.stringify({
+      tab: 'lbo', preset: L === 5.5 && !Object.keys(change).length ? 'sponsor' : '',
+      lbo: { ...change, tranches: [{ type: 'rcf', size: 1 }, { type: 'tlb', size: senior(L) }, { type: 'mezz', size: junior(L) }] } })));
     const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 
     // Copies a text; when the browser refuses the modern way it tries the old one
@@ -1943,16 +1948,18 @@
       new IntersectionObserver((en, io) => {
         if (!en[0].isIntersecting) return;
         io.disconnect();
+        const open = document.getElementById('sim-open');
         import('/tools/debt-simulator/js/engine.js').then(E => {
           function run() {
             const L = +debt.value, M = +exit.value;
             const r = E.runLBO({ ...E.DEFAULT_LBO, exitMultiple: M, tranches: [
-              E.makeTranche('rcf', { size: 1 }), E.makeTranche('tlb', { size: L * 9 / 11 }), E.makeTranche('mezz', { size: L * 2 / 11 }) ] });
+              E.makeTranche('rcf', { size: 1 }), E.makeTranche('tlb', { size: senior(L) }), E.makeTranche('mezz', { size: junior(L) }) ] });
             const pts = [{ ev: r.ev0, nd: r.nd0 }].concat(r.years.map((y, i) => ({ ev: y.ebitda * (r.inputs.entryMultiple + (M - r.inputs.entryMultiple) * (i + 1) / r.H), nd: y.netDebt })));
             pts.forEach((p, i) => {
               cols[i].children[0].style.height = clamp(p.nd / TOP * 100, 0, 100) + '%';
               cols[i].children[1].style.height = clamp((p.ev - p.nd) / TOP * 100, 0, 100) + '%';
             });
+            open.href = simLink(M === 10 ? {} : { exitMultiple: M }, L);
             out.debt.textContent = x(L);
             out.exit.textContent = x(M);
             out.irr.textContent = r.irr > -1 ? (r.irr * 100).toFixed(1) + '%' : 'Lost';
@@ -2335,11 +2342,11 @@
       const DEAL = { ev: [500, 538.1, 578.8, 622.2, 668.5, 717.9], netDebt: [265, 248.1, 227.6, 203.2, 174.9, 142.2], irr: 17.9, moic: 2.3, equityIn: 253, equityOut: 576 };
       // What the committee asks, worked out with the same engine and checked by the same test
       const CASES = {
-        exit: { ev: [500, 538.1, 578.8, 622.2, 668.5, 574.3], netDebt: DEAL.netDebt, irr: 11.3, moic: 1.7, equityIn: 253, equityOut: 432 },
-        sales: { ev: [500, 512.5, 525, 537.5, 550, 562.5], netDebt: [265, 248.6, 230.5, 210.5, 188.4, 164.5], irr: 9.5, moic: 1.6, equityIn: 253, equityOut: 398 },
-        both: { ev: [500, 512.5, 525, 537.5, 550, 450], netDebt: [265, 248.6, 230.5, 210.5, 188.4, 164.5], irr: 2.4, moic: 1.1, equityIn: 253, equityOut: 285 },
-        nine: { ev: [450, 484.3, 520.9, 560, 601.7, 646.1], netDebt: DEAL.netDebt, irr: 20, moic: 2.5, equityIn: 202, equityOut: 504 },
-        eight: { ev: [400, 430.5, 463.1, 497.8, 534.8, 574.3], netDebt: DEAL.netDebt, irr: 23.4, moic: 2.9, equityIn: 151, equityOut: 432 }
+        exit: { set: { exitMultiple: 8 }, ev: [500, 538.1, 578.8, 622.2, 668.5, 574.3], netDebt: DEAL.netDebt, irr: 11.3, moic: 1.7, equityIn: 253, equityOut: 432 },
+        sales: { set: { growth: 0 }, ev: [500, 512.5, 525, 537.5, 550, 562.5], netDebt: [265, 248.6, 230.5, 210.5, 188.4, 164.5], irr: 9.5, moic: 1.6, equityIn: 253, equityOut: 398 },
+        both: { set: { growth: 0, exitMultiple: 8 }, ev: [500, 512.5, 525, 537.5, 550, 450], netDebt: [265, 248.6, 230.5, 210.5, 188.4, 164.5], irr: 2.4, moic: 1.1, equityIn: 253, equityOut: 285 },
+        nine: { set: { entryMultiple: 9, exitMultiple: 9 }, ev: [450, 484.3, 520.9, 560, 601.7, 646.1], netDebt: DEAL.netDebt, irr: 20, moic: 2.5, equityIn: 202, equityOut: 504 },
+        eight: { set: { entryMultiple: 8, exitMultiple: 8 }, ev: [400, 430.5, 463.1, 497.8, 534.8, 574.3], netDebt: DEAL.netDebt, irr: 23.4, moic: 2.9, equityIn: 151, equityOut: 432 }
       };
       const asks = t => 'The committee asks: <em>“' + t + '”</em>';
       const TALK = {   // [button, next step]
@@ -2361,7 +2368,7 @@
       crest.onload = () => wake();
 
       const quiz = document.getElementById('da-q'), ask = stage.querySelector('.da-ask'), [yes, no] = all('button', ask);
-      const [bIrr, bMoic] = all('b', res), io = res.querySelector('.da-io');
+      const [bIrr, bMoic] = all('b', res), io = res.querySelector('.da-io'), change = note.querySelector('a');
       let shown = DEAL, was = DEAL, will = DEAL, since = 0, step = 'start';
       function report() {
         bIrr.textContent = shown.irr.toFixed(1) + '%';
@@ -2374,6 +2381,7 @@
         quiz.innerHTML = s.say + (quietly ? '' : '<span class="sr-only"> The plan returns ' + s.deal.irr.toFixed(1) + '% a year, ' + s.deal.moic.toFixed(1) + ' times the money.</span>');
         yes.textContent = s.a[0]; no.textContent = s.b[0];
         no.classList.toggle('btn-line', !s.even);
+        change.href = simLink(s.deal.set || {}, 5.5);
         was = shown; will = s.deal; since = performance.now();
         if (quietly) { shown = will; since = 0; report(); }
         else { if (quiz.animate) quiz.animate({ opacity: [0, 1] }, { duration: 600, easing: 'ease' }); wake(); }
@@ -2381,6 +2389,7 @@
       const reply = k => { const to = TALK[step][k][1]; to === 'apply' ? glideToElement(document.getElementById('da-application-section')) : turn(to); };
       yes.addEventListener('click', () => reply('a'));
       no.addEventListener('click', () => reply('b'));
+      change.href = simLink({}, 5.5);
 
       let live = false, W = 0, H = 0, G = null, now = 0, goal = 0, raf = 0, last = 0, born = 0, counted = 0, look = 0, lookGoal = 0;
 

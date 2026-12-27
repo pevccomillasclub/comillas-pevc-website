@@ -3,7 +3,7 @@ import {
   makeTranche, analyseLBO, sensitivity, runLoan, compareProfiles,
 } from './engine.js?v=8';
 import { stackedBars, waterfall, bars, loanChart, esc } from './charts.js?v=7';
-import { CONCEPTS } from './concepts.js?v=8';
+import { CONCEPTS } from './concepts.js?v=9';
 
 // ---------------------------------------------------------------- palette
 const TC = {
@@ -419,7 +419,7 @@ function insights(a) {
   const draws = a.years.filter((y) => y.rcfDraw > 0.05);
   if (draws.length) L.push(['warn', `The revolver is drawn in year ${draws.map((y) => y.year).join(', ')} (${M(draws.reduce((s, y) => s + y.rcfDraw, 0))}) to keep cash at the minimum.`]);
   if (a.shortfalls.length) L.push(['bad', `<b>Cash shortfall</b> in year ${a.shortfalls.join(', ')} even after drawing the RCF (${M(Math.max(...a.years.map((y) => y.shortfall)))}). The company cannot pay its debt: a default unless the sponsor adds equity.`]);
-  if (a.maturing.length) L.push(['warn', `${a.maturing.join(', ')} matures before the exit and has to be repaid or refinanced from the company's cash.`]);
+  if (a.maturing.length) L.push(['warn', `${a.maturing.join(', ')} matures before the exit and has to be repaid or refinanced from the company’s cash.`]);
   const dis = a.years.reduce((s, y) => s + y.disallowed, 0);
   if (dis > 0.05) L.push(['warn', `${M(dis)} of interest is above the 30%-of-EBITDA limit and gets no tax deduction. Past that point, extra debt stops saving tax.`]);
   if (a.totalPik > 0.05) L.push(['', `PIK interest adds <b>${M(a.totalPik)}</b> to the debt without using any cash. It is repaid at exit, out of the equity value.`]);
