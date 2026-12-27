@@ -188,9 +188,79 @@ def quiz(L):
     return json.dumps(out, ensure_ascii=False).replace("<", "\\u003c")
 
 
+def terms(L):
+    """content/lookup.json: each term, the slide that explains it and other places to read about it.
+
+    Definitions come from the Purple Institute glossary ("glossary": id) or, when it has none, from "text".
+    Places are [document, page]: "pm101 2.6" is a session, "txu" a deal report, "VC Term Sheet Guide.pdf" a file of the library.
+    """
+    T = json.loads((ROOT / "content" / "lookup.json").read_text())["terms"]
+    G = {g["id"]: g for g in json.loads((ROOT / "tools/purple-institute/data/glossary.json").read_text())["terms"]}
+    course = {"pm101": "Private Markets 101", "vc201": "Venture Capital 201"}
+    docs = {f"{c} {s['n']}": (f"{course[c]}: {s['title']}", s["files"][0], "Slide", s["pages"][0], f"{c}-{'intro' if s['n'] == '0.1' else s['n'].replace('.', '')}")
+            for c in L["courses"] for s in L["courses"][c]}
+    docs.update({r["id"]: (r["title"], r["file"], "Page", r["pages"], r["id"]) for r in L["reports"]})
+    docs.update({d["file"].split("/")[-1]: (d["title"], d["file"], "Page", d.get("pages"), "")
+                 for g in L["industry"] + L["specialized"] for d in g["items"]})
+    used, out = [], []
+    for t in T:
+        places = {}
+        for k, p in [t["slide"]] + t["also"]:
+            if k not in docs or p < 1 or (docs[k][3] and p > docs[k][3]):
+                raise SystemExit(f"content/lookup.json, {t['id']}: there is no page {p} in {k}")
+            if k not in used:
+                used.append(k)
+            places.setdefault(used.index(k), []).append(p)
+        g = t.get("glossary")
+        ask = re.sub(r"^(an?|the) ", lambda m: m.group(1) + "\u00a0", curly(t["ask"]))   # the article stays with its noun
+        out.append({"q": ["are" if t.get("are") else "is", ask], "d": curly(G[g]["definition"] if g else t["text"]),
+                    "g": g or 0, "i": f"{docs[t['slide'][0]][4]}-{t['slide'][1]}", "m": t["slide"][1],
+                    "p": [[k, sorted(set(v))] for k, v in places.items()], "n": curly(t["name"]), "id": t["id"]})
+    return {"docs": [[curly(docs[k][0]), url(docs[k][1]), docs[k][2]] for k in used], "terms": out}
+
+
+FIRST_TERM = "j-curve"   # the one on show when the page opens
+
+
+def term_index(D):
+    out, letter = [], ""
+    for i, t in enumerate(D["terms"]):
+        first = t["n"][0].upper()
+        mark = f' data-l="{first}"' if first != letter else ""
+        letter = first
+        now = ' aria-current="true"' if t["id"] == FIRST_TERM else ""
+        gl = f"#glossary/{t['g']}" if t["g"] else "#glossary"
+        out.append(f'<li{mark}><a href="tools/purple-institute/{gl}" data-term="{i}"{now}>{html.escape(t["n"])}</a></li>')
+    return "\n".join(out)
+
+
+def term_card(D):
+    """The same markup is written by showTerm() in index.html when another term is chosen."""
+    t = next(x for x in D["terms"] if x["id"] == FIRST_TERM)
+    x = html.escape
+    at = lambda k, n: x(f'{D["docs"][k][1]}#page={n}')
+    d0, n0 = D["docs"][t["p"][0][0]], t["m"]
+
+    def where(k, v):   # Slide 9, Slides 20 and 21, Pages 5, 7 and 12
+        return D["docs"][k][2] + ("s" if v[1:] else "") + " " + ", ".join(map(str, v[:-1])) + (" and " if v[1:] else "") + str(v[-1])
+
+    options = "".join(f'<option{" selected" if o is t else ""}>{x(o["n"])}</option>' for o in D["terms"])
+    rows = "".join(f'<li><a href="{at(k, v[0])}" target="_blank" rel="noopener"><span>{x(D["docs"][k][0])}</span><b>{where(k, v)}</b></a></li>' for k, v in t["p"])
+    if t["g"]:
+        rows += f'<li><a href="tools/purple-institute/#glossary/{t["g"]}" target="_blank" rel="noopener"><span>Purple Institute: glossary</span><b>Example</b></a></li>'
+    return (f'<label class="term-c"><span class="sr-only">Choose a term</span><select id="term-s">{options}</select></label>'
+            f'<a class="term-f" id="term-f" href="{at(t["p"][0][0], n0)}" target="_blank" rel="noopener" aria-label="Open {d0[2].lower()} {n0} of {x(d0[0])}">'
+            f'<img src="assets/slides/{t["i"]}.webp" width="1120" height="630" alt="" loading="lazy" decoding="async"></a>'
+            f'<div class="term-h"><h3 class="term-q">What <span id="term-v">{t["q"][0]}</span> <em id="term-q">{x(t["q"][1])}</em>?</h3>'
+            '<span class="arrows"><button type="button" class="arrow" data-step="-1" aria-label="Previous term"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>'
+            '<button type="button" class="arrow" data-step="1" aria-label="Next term"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></span></div>'
+            f'<div class="term-t" id="term-t" aria-live="polite"><p id="term-d">{x(t["d"])}</p><ul id="term-p">{rows}</ul></div>')
+
+
 def blocks():
     L = json.loads((ROOT / "content" / "library.json").read_text())
     C = json.loads((ROOT / "content" / "club.json").read_text())
+    D = terms(L)
     n = lambda gs: sum(len(g["items"]) for g in gs)
     words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
              "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
@@ -200,13 +270,20 @@ def blocks():
     return {
         "strip": strip(L), "reports": reports(L), "topics": topics(L), "latest": latest(L), "events": events(C),
         "intake": intake(C, "intake-h"), "intake-home": intake(C, "intake-home-h", home=True), "pm101": course(L, "pm101"), "vc201": course(L, "vc201"),
-        "quiz": quiz(L), "industry": shelf(L["industry"]), "specialized": shelf(L["specialized"]),
+        "terms": term_index(D), "term": term_card(D), "n-terms": str(len(D["terms"])), "quiz": quiz(L), "industry": shelf(L["industry"]), "specialized": shelf(L["specialized"]),
         "folder-industry": folder(L["industry"], ["private-credit-bcg", "pe-report-2025-mckinsey", "pe-report-2026-bain", "pe-report-2026-mckinsey"]),
         "folder-specialized": folder(L["specialized"], ["pe-private-equity-101", "vc-corporate-venture-capital", "vc-raising-funding", "vc-how-venture-capital-works"]),
         "n-reports": str(len(L["reports"])), "w-reports": w(len(L["reports"])).capitalize(),
         "n-industry": str(n(L["industry"])), "n-specialized": str(n(L["specialized"])), "n-library": str(n(L["industry"]) + n(L["specialized"])),
         "s-pm101": str(pages("pm101")), "s-vc201": str(pages("vc201")), "x-vc201": w(models("vc201")),
     }
+
+
+def lookup_file():
+    """assets/lookup.json, read by the page when "Look it up" comes near."""
+    D = terms(json.loads((ROOT / "content" / "library.json").read_text()))
+    D["terms"] = [{k: v for k, v in t.items() if k not in ("id", "n")} for t in D["terms"]]
+    return json.dumps(D, ensure_ascii=False, separators=(",", ":"))
 
 
 def fill(page):
@@ -229,5 +306,6 @@ def check():
     need = [r["file"] for r in L["reports"]]
     need += [f"assets/reports/{r['id']}{x}.webp" for r in L["reports"] for x in ("", "@2x")]
     need += [f for c in L["courses"].values() for s in c for f in s["files"] + [f"assets/slides/{x}.webp" for x in s["slides"]]]
+    need += [f"assets/slides/{t['i']}.webp" for t in terms(L)["terms"]]
     need += [x for g in L["industry"] + L["specialized"] for d in g["items"] for x in (d["file"], f"assets/covers/{d['cover']}.webp")]
     return [f for f in need if not (ROOT / f).exists()]
