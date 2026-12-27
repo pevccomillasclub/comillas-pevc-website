@@ -433,20 +433,16 @@ input[type=range]:hover::-webkit-slider-thumb { background: var(--plum); }
 .way::after, .ways .tlink::after, .icade .tlink::after, .da-note .tlink::after, .hit > .tlink::after { content: ""; position: absolute; inset: -11px -8px; } /* a finger is bigger than a line of text */
 .way:hover { color: var(--plum); background-size: 100% 1px; }
 .ways .tlink { padding: 0 0 2px; background-position: 0 100%; }
-.icade-p { position: relative; aspect-ratio: 16 / 9; overflow: hidden; touch-action: pan-y; cursor: ew-resize; -webkit-user-select: none; user-select: none; }
+.icade-p { position: relative; aspect-ratio: 16 / 9; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .icade-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
 .icade-p .ph { position: absolute; inset: 0; overflow: hidden; transform: translate3d(54%, 0, 0); will-change: transform; }
 .icade-p .ph img { transform: translate3d(-54%, 0, 0); will-change: transform; }
 .js .icade-p .ph { transform: translate3d(100%, 0, 0); } .js .icade-p .ph img { transform: translate3d(-100%, 0, 0); }
-/* the border: a white line and a handle to hold it by */
+/* the border: a thin white line, with nothing on it */
 .cut { display: none; position: absolute; left: 0; top: 0; bottom: 0; width: 0; will-change: transform; }
 .js .cut { display: block; }
 .cut::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 0 .5px rgba(56, 5, 56, .22); }
-.cut i { position: absolute; left: -19px; top: 50%; width: 38px; height: 38px; margin-top: -19px; background: #fff; box-shadow: 0 0 0 1px var(--line2), 0 10px 20px -12px rgba(38, 2, 38, .6); }
-.cut i::before, .cut i::after { content: ""; position: absolute; top: 50%; width: 8px; height: 8px; margin-top: -4px; border: solid var(--plum); border-width: 0 0 2px 2px; }
-.cut i::before { left: 11px; transform: rotate(45deg); }
-.cut i::after { right: 11px; transform: rotate(225deg); }
-.cut:focus-visible { outline: none !important; } .cut:focus-visible i { box-shadow: 0 0 0 3px var(--plum); }
+.cut:focus-visible { outline: none !important; } .cut:focus-visible::before { left: -2px; width: 4px; background: var(--plum); box-shadow: 0 0 0 1px #fff; }
 .icade figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 4px 32px; margin-top: 18px; font-size: 16px; color: var(--ink2); }
 .icade .tlink { padding-top: 0; }
 
@@ -767,8 +763,6 @@ html:not(.js) .crowd { height: auto; min-height: 0; flex: none; }
 @property --draw { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
 .hero-p .tr { -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--draw) * 1.35 - 35%), transparent calc(var(--draw) * 1.35)); mask-image: linear-gradient(100deg, #000 calc(var(--draw) * 1.35 - 35%), transparent calc(var(--draw) * 1.35)); animation: hero-draw 3.2s cubic-bezier(.45, .05, .3, 1) .15s both; }
 @keyframes hero-draw { from { --draw: 0%; } to { --draw: 100%; } }
-.lens { --s: calc(var(--r, 240px) * 2); position: absolute; left: calc(var(--r, 240px) * -1); top: calc(var(--r, 240px) * -1); width: var(--s); height: var(--s); overflow: hidden; opacity: 0; -webkit-mask-image: radial-gradient(closest-side, #000, rgba(0, 0, 0, .92) 50%, rgba(0, 0, 0, .35) 80%, transparent); mask-image: radial-gradient(closest-side, #000, rgba(0, 0, 0, .92) 50%, rgba(0, 0, 0, .35) 80%, transparent); will-change: transform, opacity; }
-.hero-p .lens img { inset: auto; left: var(--r, 240px); top: var(--r, 240px); width: var(--w, 0); height: var(--h, 0); will-change: transform; }
 .hero-f { position: relative; z-index: 2; padding: 0 var(--pad) clamp(20px, 4vh, 36px) var(--edge); font-size: 14px; font-weight: 600; color: var(--ink2); }
 .hero-f span::after { content: ""; display: inline-block; vertical-align: middle; width: 1px; height: 30px; margin-left: 14px; background: linear-gradient(var(--plum), var(--plum)) 0 0 / 100% 40% no-repeat var(--line2); animation: drip 2.6s cubic-bezier(.6, 0, .3, 1) infinite; }
 @keyframes drip { from { background-position: 0 -120%; } to { background-position: 0 220%; } }

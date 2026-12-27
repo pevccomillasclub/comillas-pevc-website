@@ -115,7 +115,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Compiled Tailwind CSS (built by scripts/build.py from tailwind.config.js) -->
-  <link rel="stylesheet" href="assets/site.css?v=d214ea516a" />
+  <link rel="stylesheet" href="assets/site.css?v=1bf3044c6a" />
 
 
   <style>
@@ -1854,47 +1854,6 @@
         buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
         lists.forEach(l => l.classList.toggle('on', l.dataset.year === b.dataset.year));
       }));
-    })();
-
-    // ---- Home: the building. It draws itself, and the pointer shows the real one ------
-    // A round window moves over the drawing and the photograph moves the other way inside it, so nothing has to be painted again.
-    (function() {
-      const hero = document.getElementById('hero');
-      if (!hero) return;
-      const pic = hero.querySelector('.hero-p'), lens = pic.querySelector('.lens'), ph = lens.querySelector('img');
-      let x = 0, y = 0, o = 0, tx = 0, ty = 0, to = 0, raf = 0, last = 0, tour = 0, inside = false;
-      const load = () => { if (ph.dataset.src) { ph.src = ph.dataset.src; delete ph.dataset.src; } };
-      const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
-      const fit = () => { const w = pic.clientWidth, h = pic.clientHeight; if (w) { lens.style.setProperty('--w', w + 'px'); lens.style.setProperty('--h', h + 'px'); lens.style.setProperty('--r', Math.round(Math.min(w * .25, 280)) + 'px'); } };
-      new ResizeObserver(fit).observe(pic);
-      function frame(ts) {
-        const dt = Math.min(64, ts - last || 16); last = ts;
-        if (tour) {   // once, by itself: the window goes along the façade
-          const k = (ts - tour) / 5200;
-          if (k >= 1 || inside) { tour = 0; if (!inside) to = 0; }
-          else if (k >= 0) { tx = pic.clientWidth * (.2 + .7 * k); ty = pic.clientHeight * (.62 - .3 * k + Math.sin(k * 6) * .04); to = Math.min(1, Math.sin(Math.PI * k) * 1.7); if (o < .02) { x = tx; y = ty; } }
-        }
-        const f = 1 - Math.exp(-dt / 90), g = 1 - Math.exp(-dt / 200);
-        x += (tx - x) * f; y += (ty - y) * f; o += (to - o) * g;
-        lens.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
-        ph.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,' + (-y).toFixed(2) + 'px,0)';
-        lens.style.opacity = o < .01 ? 0 : o.toFixed(3);
-        raf = tour || Math.abs(tx - x) + Math.abs(ty - y) > .1 || Math.abs(to - o) > .004 ? requestAnimationFrame(frame) : 0;
-      }
-      hero.addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse') return;
-        load();
-        const b = pic.getBoundingClientRect();
-        tx = e.clientX - b.left; ty = e.clientY - b.top; to = 1;
-        if (o < .02) { x = tx; y = ty; }
-        inside = true; wake();
-      });
-      hero.addEventListener('pointerleave', () => { inside = false; to = 0; wake(); });
-      window.addEventListener('load', () => {
-        if (!hero.offsetParent) return;
-        setTimeout(load, 600);
-        if (!CALM.matches) setTimeout(() => { if (!inside && hero.offsetParent && window.scrollY < 60) { tour = performance.now(); wake(); } }, 3000);
-      });
     })();
 
     // ---- Deal Analyst: the slide -----------------------------------------------
