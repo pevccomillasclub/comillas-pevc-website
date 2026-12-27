@@ -72,7 +72,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Compiled Tailwind CSS (built by scripts/build.py from tailwind.config.js) -->
-  <link rel="stylesheet" href="assets/site.css?v=b915c8748f" />
+  <link rel="stylesheet" href="assets/site.css?v=b0c1dee8d8" />
 
   <link rel="preload" as="image" href="assets/icade_architectural_trace.webp" imagesrcset="assets/icade_architectural_trace.webp 960w, assets/icade_architectural_trace@2x.webp 1920w" imagesizes="(max-width: 760px) 190vw, 80vw" type="image/webp" />
 
@@ -106,6 +106,8 @@
   </style>
 </head>
 <body class="bg-white text-slate-900 selection:bg-club-purple selection:text-white">
+
+  <button type="button" class="skip" id="skip">Skip to the content</button>
 
   <!-- FULL-WIDTH FIXED HEADER -->
   <header id="navbar" class="nav">
@@ -1391,6 +1393,22 @@
     const all = (sel, el) => Array.from((el || document).querySelectorAll(sel));
     const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 
+    // Copies a text; when the browser refuses the modern way it tries the old one
+    const copyText = text => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(() => {
+      const box = document.createElement('textarea'), back = document.activeElement;
+      box.value = text; box.setAttribute('readonly', ''); box.style.cssText = 'position:fixed;top:0;left:-9999px';
+      document.body.append(box); box.select();
+      const done = document.execCommand('copy');
+      box.remove(); if (back) back.focus({ preventScroll: true });
+      if (!done) throw new Error('not copied');
+    });
+
+    // The first press of Tab offers to jump over the menu
+    document.getElementById('skip').addEventListener('click', () => {
+      const title = document.querySelector('.view-container.active h1');
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
+    });
+
     // Rounded rectangles on a canvas, for browsers from before 2023
     if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) {
       CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
@@ -1587,7 +1605,7 @@
       const btn = e.currentTarget, deals = getStoredDeals();
       const text = getShortlist().map((id, i) => (i + 1) + '. ' + deals.find(d => d.id === id).title.replace(/\s+/g, ' ')).join('\n');
       const done = t => { btn.textContent = t; setTimeout(() => { btn.textContent = 'Copy my list'; }, 2200); };
-      navigator.clipboard ? navigator.clipboard.writeText(text).then(() => done('Copied'), () => done('Not copied')) : done('Not copied');
+      copyText(text).then(() => done('Copied'), () => done('Not copied'));
     });
 
     // Board: side panel to write or change a sprint
@@ -2486,7 +2504,7 @@
       copy.setAttribute('aria-live', 'polite');
       copy.addEventListener('click', () => {
         const done = t => { copy.textContent = t; setTimeout(() => { copy.textContent = 'Copy'; }, 2200); };
-        navigator.clipboard ? navigator.clipboard.writeText('comillaspevcclub@comillas.edu').then(() => done('Copied'), () => done('Not copied')) : done('Not copied');
+        copyText('comillaspevcclub@comillas.edu').then(() => done('Copied'), () => done('Not copied'));
       });
 
       // the photograph takes over from the drawing where the pointer goes

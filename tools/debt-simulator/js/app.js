@@ -454,7 +454,7 @@ function loanMain() {
   return `
   <div class="intro"><h1>Loan Lab</h1><p>One loan, every repayment profile. See how the shape of the repayments changes the interest bill, the size of each payment and the true cost once fees are included. This is the building block of every tranche in the LBO structurer.</p></div>
   <div class="kpis" id="kpis"></div>
-  <div class="card"><div class="card-head"><h2>Payments and balance</h2>${q('amort')}</div><p class="card-sub">Each column is one payment: <span style="color:#C9A86A;font-weight:700">interest</span> + <span style="color:#380538;font-weight:700">principal</span>. The dashed line is the balance still owed (right axis).</p><div class="chart" id="ch-loan"></div></div>
+  <div class="card"><div class="card-head"><h2>Payments and balance</h2>${q('amort')}</div><p class="card-sub">Each column is one payment: <span class="legend legend-in"><span><i style="background:#C9A86A"></i>interest</span></span> + <span class="legend legend-in"><span><i style="background:#380538"></i>principal</span></span>. The dashed line is the balance still owed (right axis).</p><div class="chart" id="ch-loan"></div></div>
   <div class="grid2">
     <div class="card"><div class="card-head"><h2>Same loan, four profiles</h2>${q('wal')}</div><p class="card-sub">Total interest paid over the life of the loan. The longer the money stays borrowed (WAL), the more interest you pay.</p><div class="chart" id="ch-cmp"></div><div class="table-wrap" id="tb-cmp"></div></div>
     <div class="card"><div class="card-head"><h2>What the numbers say</h2></div><ul class="insights" id="insights"></ul></div>
