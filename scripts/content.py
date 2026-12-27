@@ -81,6 +81,27 @@ def course(L, c):
             '</div><div class="list-side"><div class="plates sl" aria-hidden="true">' + "\n".join(plates) + "</div></div></div>")
 
 
+def topics(L):
+    """Topics of the Deal Analyst Program, each beside something the Club has already made."""
+    by = {r["id"]: r for r in L["reports"]}
+    bank = {q["id"]: q for q in json.loads((ROOT / "tools/purple-institute/data/questions.json").read_text())["questions"]}
+    rows, plates = [], []
+    for i, t in enumerate(L["topics"]):
+        if "example" in t:
+            r = by[t["example"]]
+            plate = photo(r, alt=True)
+            small = f'<div class="row-ph">{photo(r)}</div>'
+            more = f'For example, <a class="tlink" href="{url(r["file"])}" target="_blank" rel="noopener">{e(r["title"])}</a>'
+        else:
+            plate = (f'<div class="cover"><p>{e(bank[t["question"]]["question"])}</p><span>Purple Institute, question bank</span></div>')
+            small = f'<div class="row-ph">{plate}</div>'
+            more = 'Practice in the <a class="tlink" href="tools/purple-institute/" target="_blank" rel="noopener noreferrer">Purple Institute</a>'
+        rows.append(f'<article class="row" data-row="{i}">{small}<h3>{e(t["title"])}</h3><p class="row-d">{e(t["desc"])}</p><p class="row-x">{more}</p></article>')
+        plates.append(f'<div class="plate{" on" if i == 0 else ""}" data-plate="{i}">{plate}</div>')
+    return ('<div class="list" data-list><div class="list-rows">' + "\n".join(rows) +
+            '</div><div class="list-side"><div class="plates" aria-hidden="true">' + "\n".join(plates) + "</div></div></div>")
+
+
 def shelf(groups):
     out = []
     for g in groups:
@@ -124,7 +145,7 @@ def blocks():
     pages = lambda c: sum(s["pages"][0] for s in L["courses"][c])
     models = lambda c: sum(f.endswith(".xlsx") for s in L["courses"][c] for f in s["files"])
     return {
-        "strip": strip(L), "reports": reports(L), "pm101": course(L, "pm101"), "vc201": course(L, "vc201"),
+        "strip": strip(L), "reports": reports(L), "topics": topics(L), "pm101": course(L, "pm101"), "vc201": course(L, "vc201"),
         "quiz": quiz(L), "industry": shelf(L["industry"]), "specialized": shelf(L["specialized"]),
         "folder-industry": folder(L["industry"], ["private-credit-bcg", "pe-report-2025-mckinsey", "pe-report-2026-bain", "pe-report-2026-mckinsey"]),
         "folder-specialized": folder(L["specialized"], ["pe-private-equity-101", "vc-corporate-venture-capital", "vc-raising-funding", "vc-how-venture-capital-works"]),

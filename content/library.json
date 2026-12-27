@@ -793,5 +793,32 @@
   51,
   1019,
   93
+ ],
+ "topics": [
+  {
+   "title": "Transaction & Deal Analysis",
+   "desc": "End-to-end analysis of landmark buyouts, growth equity rounds, and venture investments.",
+   "example": "lipton"
+  },
+  {
+   "title": "PE Firms & Fund Economics",
+   "desc": "How top GPs operate: investment theses, management fees, carried interest, and portfolio governance.",
+   "example": "nazca"
+  },
+  {
+   "title": "Valuation & LBO Modeling",
+   "desc": "Financial modeling in Excel from scratch: DCF valuation, trading comps, debt waterfalls, and returns sensitivity.",
+   "example": "adolfo-dominguez"
+  },
+  {
+   "title": "Interview & Technical Preparation",
+   "desc": "Paper LBOs, financial modeling tests, and case-study drills designed to clear recruitment rounds in high finance.",
+   "question": 8
+  },
+  {
+   "title": "Thematic Focus Groups",
+   "desc": "Specialized research tracks in emerging verticals: Asset Tokenization, Private Credit, Energy, and Infrastructure.",
+   "example": "scope"
+  }
  ]
 }

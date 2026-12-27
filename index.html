@@ -72,10 +72,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Compiled Tailwind CSS (built by scripts/build.py from tailwind.config.js) -->
-  <link rel="stylesheet" href="assets/site.css?v=1d63742c11" />
+  <link rel="stylesheet" href="assets/site.css?v=01bfa233d1" />
 
   <!-- Lucide icons: local subset (built by scripts/build.py) -->
-  <script src="assets/icons.js?v=2225334368"></script>
+  <script src="assets/icons.js?v=46993d80d8"></script>
 
   <link rel="preload" as="image" href="assets/icade_architectural_trace.webp" type="image/webp" />
 
@@ -479,263 +479,92 @@
   <!-- ========================================================================= -->
   <!-- VIEW 2: DEAL ANALYST PROGRAM VIEW (DYNAMIC PINNED SCROLLYTELLING) -->
   <!-- ========================================================================= -->
-  <div id="view-deal-analyst" class="view-container bg-white text-club-dark min-h-screen">
-    
-    <!-- STICKY PINNED SCROLL STAGE (400vh Height) -->
-    <div id="da-pinned-wrapper" class="relative h-[300vh] md:h-[400vh] w-full">
-      <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-start px-6 sm:px-12 md:px-20 max-w-7xl mx-auto pointer-events-none">
-        
-        <!-- STAGE 1: HERO TITLE (Aligned Left, Starts Large, Shrinks and floats to Top) -->
-        <div id="da-stage-1" class="absolute top-[28vh] left-6 sm:left-12 md:left-20 max-w-5xl text-left origin-top-left z-20 transition-all duration-75">
-          <h1 class="font-serif font-normal text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-club-dark tracking-tight leading-[1.08]">
-            Deal Analyst Program: <br />
-            <span class="font-serif italic font-semibold text-club-purpleHighlight">Hands-on</span> Dealmaking.
-          </h1>
-          <div id="da-scroll-hint" class="mt-8 flex items-center gap-3 text-slate-400">
-            <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Scroll to explore</span>
-            <i data-lucide="arrow-down" class="w-4 h-4 text-club-purple animate-bounce"></i>
+  <div id="view-deal-analyst" class="view-container da">
+
+    <!-- 1. ONE DEAL, FROM PRICE TO TEAM (drawn on a canvas while the reader scrolls; see "Deal Analyst: the scene" in the script) -->
+    <div id="da-pinned-wrapper" class="da-run">
+      <div class="da-stage">
+        <canvas id="da-draw" aria-hidden="true"></canvas>
+        <div class="da-head"><h1>Deal Analyst Program: <br><em>Hands-on</em> Dealmaking.</h1></div>
+        <div class="da-say">
+          <h2 class="da-verbs"><span>Analyze.</span> <span>Model.</span> <span>Pitch.</span> <span>In&nbsp;Teams.</span></h2>
+          <div class="da-caps">
+            <p>This company makes €50m of EBITDA a year. The price is ten times that.</p>
+            <p>Borrow part of it and plan five years: profits grow, the debt is paid down.</p>
+            <p>Would you invest? Defend your answer.</p>
+            <p>Four or five analysts and a mentor on every project.</p>
           </div>
         </div>
-
-        <!-- STAGE 2: ACTION VERBS IN A SINGLE LINE -->
-        <div id="da-stage-2" class="absolute top-[52vh] left-6 sm:left-12 md:left-20 max-w-7xl text-left opacity-0 z-10 transition-all duration-75">
-          <h2 class="font-serif text-2xl sm:text-4xl md:text-5xl lg:text-[4.15rem] xl:text-[4.5rem] text-club-dark font-normal tracking-tight leading-tight sm:leading-none whitespace-normal sm:whitespace-nowrap">
-            Analyze. Model. Pitch. In Teams.
-          </h2>
+        <div class="da-price" aria-hidden="true"><b>€500m</b><span><i>10</i> times €50m of EBITDA</span></div>
+        <div class="da-res" aria-hidden="true">
+          <p><b>17.9%</b><span>annual return (IRR)</span></p>
+          <p><b>2.3x</b><span>money multiple</span></p>
+          <p class="da-io">€253m in, fees included.<br>€576m out, five years later.</p>
         </div>
-
-        <!-- STAGE 3: HOW IT WORKS + CONNECTED STEPPER -->
-        <div id="da-stage-3" class="absolute inset-x-0 mx-auto max-w-6xl px-6 sm:px-12 md:px-20 text-left opacity-0 w-full z-30 transition-all duration-75">
-          
-          <!-- Dynamic Headline on a single clean line -->
-          <div class="mb-10 overflow-visible">
-            <h2 class="font-serif text-xl sm:text-3xl md:text-5xl lg:text-6xl text-club-dark font-normal tracking-tight leading-tight sm:leading-none whitespace-normal sm:whitespace-nowrap">
-              <span id="da-words-prefix" class="transition-opacity duration-300 opacity-0">How the </span><span>1–2 Week <span class="font-serif italic font-semibold text-club-purpleHighlight">Sprint</span> Projects</span><span id="da-words-suffix" class="transition-opacity duration-300 opacity-0"> work.</span>
-            </h2>
-          </div>
-
-          <!-- Linear Stepper Grid (Connected Flow) -->
-          <div id="da-stepper" class="grid grid-cols-1 md:grid-cols-3 gap-8 relative transition-all duration-300 opacity-0 translate-y-6">
-            
-            <!-- Step 1 -->
-            <div class="space-y-3 relative">
-              <div class="flex items-center gap-3">
-                <span class="w-8 h-8 rounded-full bg-club-purple text-white text-xs font-serif font-semibold flex items-center justify-center shrink-0 shadow-sm">
-                  1
-                </span>
-                <div class="h-[1px] bg-slate-200 flex-1 hidden md:block"></div>
-              </div>
-              <h3 class="font-serif font-normal text-lg sm:text-xl text-club-dark">
-                New Batches Every 1–2 Weeks
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                New projects are released across multiple topics. You sign up for what interests you most and can pause during exam periods. Complete flexibility to learn at your own pace.
-              </p>
-            </div>
-
-            <!-- Step 2 -->
-            <div class="space-y-3 relative">
-              <div class="flex items-center gap-3">
-                <span class="w-8 h-8 rounded-full bg-club-purple text-white text-xs font-serif font-semibold flex items-center justify-center shrink-0 shadow-sm">
-                  2
-                </span>
-                <div class="h-[1px] bg-slate-200 flex-1 hidden md:block"></div>
-              </div>
-              <h3 class="font-serif font-normal text-lg sm:text-xl text-club-dark">
-                Small Teams, Guided by Mentors
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                Work in agile cohorts of 4–5 analysts with direct guidance from a mentor who will help in every step. Work with teammates and learn together.
-              </p>
-            </div>
-
-            <!-- Step 3 -->
-            <div class="space-y-3 relative">
-              <div class="flex items-center gap-3">
-                <span class="w-8 h-8 rounded-full bg-club-purple text-white text-xs font-serif font-semibold flex items-center justify-center shrink-0 shadow-sm">
-                  3
-                </span>
-                <div class="h-[1px] bg-slate-200 flex-1 hidden md:block"></div>
-              </div>
-              <h3 class="font-serif font-normal text-lg sm:text-xl text-club-dark">
-                Deliverable & Next Rotation
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                Submit a report, investment memo or financial model with your team, receive feedback, and pick your next project when the upcoming batch launches.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-
+        <p class="da-note">Illustrative deal. <a class="tlink" href="tools/debt-simulator/" target="_blank" rel="noopener noreferrer">Change its numbers</a></p>
+        <p class="da-hint" aria-hidden="true"><span>Scroll</span></p>
       </div>
     </div>
 
-    <!-- REST OF THE PAGE: PROJECT TOPICS & ADMISSIONS (UNPINNED FLOW) -->
-    <section class="py-20 px-6 sm:px-12 md:px-20 max-w-7xl mx-auto border-t border-slate-100 text-left space-y-8">
-      <div>
-        <h2 class="font-serif text-3xl sm:text-4xl text-club-dark font-normal tracking-tight">
-          Project topics & coverage.
-        </h2>
-      </div>
-
-      <!-- Sleek Editorial Bullet List -->
-      <div class="border-t border-b border-slate-200 divide-y divide-slate-100">
-        
-        <!-- Bullet 1 -->
-        <div class="py-5 flex items-start group hover:bg-slate-50/80 px-4 -mx-4 rounded-xl transition-colors">
-          <div class="w-2 h-2 rounded-[2px] bg-club-purple rotate-45 shrink-0 mt-2.5 mr-4 group-hover:scale-125 transition-transform"></div>
-          <div>
-            <h3 class="font-serif font-normal text-lg sm:text-xl text-club-dark group-hover:text-club-purple transition-colors">
-              Transaction & Deal Analysis
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-500 font-normal mt-0.5 leading-relaxed">
-              End-to-end analysis of landmark buyouts, growth equity rounds, and venture investments.
-            </p>
-          </div>
-        </div>
-
-        <!-- Bullet 2 -->
-        <div class="py-5 flex items-start group hover:bg-slate-50/80 px-4 -mx-4 rounded-xl transition-colors">
-          <div class="w-2 h-2 rounded-[2px] bg-club-purple rotate-45 shrink-0 mt-2.5 mr-4 group-hover:scale-125 transition-transform"></div>
-          <div>
-            <h3 class="font-serif font-normal text-lg sm:text-xl text-club-dark group-hover:text-club-purple transition-colors">
-              PE Firms & Fund Economics
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-500 font-normal mt-0.5 leading-relaxed">
-              How top GPs operate: investment theses, management fees, carried interest, and portfolio governance.
-            </p>
-          </div>
-        </div>
-
-        <!-- Bullet 3 -->
-        <div class="py-5 flex items-start group hover:bg-slate-50/80 px-4 -mx-4 rounded-xl transition-colors">
-          <div class="w-2 h-2 rounded-[2px] bg-club-purple rotate-45 shrink-0 mt-2.5 mr-4 group-hover:scale-125 transition-transform"></div>
-          <div>
-            <h3 class="font-serif font-normal text-lg sm:text-xl text-club-dark group-hover:text-club-purple transition-colors">
-              Valuation & LBO Modeling
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-500 font-normal mt-0.5 leading-relaxed">
-              Financial modeling in Excel from scratch: DCF valuation, trading comps, debt waterfalls, and returns sensitivity.
-            </p>
-          </div>
-        </div>
-
-        <!-- Bullet 4 -->
-        <div class="py-5 flex items-start group hover:bg-slate-50/80 px-4 -mx-4 rounded-xl transition-colors">
-          <div class="w-2 h-2 rounded-[2px] bg-club-purple rotate-45 shrink-0 mt-2.5 mr-4 group-hover:scale-125 transition-transform"></div>
-          <div>
-            <h3 class="font-serif font-normal text-lg sm:text-xl text-club-dark group-hover:text-club-purple transition-colors">
-              Interview & Technical Preparation
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-500 font-normal mt-0.5 leading-relaxed">
-              Paper LBOs, financial modeling tests, and case-study drills designed to clear recruitment rounds in high finance.
-            </p>
-          </div>
-        </div>
-
-        <!-- Bullet 5 -->
-        <div class="py-5 flex items-start group hover:bg-slate-50/80 px-4 -mx-4 rounded-xl transition-colors">
-          <div class="w-2 h-2 rounded-[2px] bg-club-purple rotate-45 shrink-0 mt-2.5 mr-4 group-hover:scale-125 transition-transform"></div>
-          <div>
-            <h3 class="font-serif font-normal text-lg sm:text-xl text-club-dark group-hover:text-club-purple transition-colors">
-              Thematic Focus Groups
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-500 font-normal mt-0.5 leading-relaxed">
-              Specialized research tracks in emerging verticals: Asset Tokenization, Private Credit, Energy, and Infrastructure.
-            </p>
-          </div>
-        </div>
-
-      </div>
+    <!-- 2. THE SPRINTS -->
+    <section class="wrap da-how" data-rv aria-labelledby="da-how-h">
+      <h2 id="da-how-h" class="h-sec"><span class="da-w">How the </span>1–2 Week <em>Sprint</em> Projects<span class="da-w"> work.</span></h2>
+      <ol class="da-steps">
+        <li><h3>New Batches Every 1–2 Weeks</h3><p>New projects are released across multiple topics. You sign up for what interests you most and can pause during exam periods. Complete flexibility to learn at your own pace.</p></li>
+        <li><h3>Small Teams, Guided by Mentors</h3><p>Work in teams of 4–5 analysts with direct guidance from a mentor who will help in every step. Work with teammates and learn together.</p></li>
+        <li><h3>Deliverable &amp; Next Rotation</h3><p>Submit a report, investment memo or financial model with your team, receive feedback, and pick your next project when the upcoming batch launches.</p></li>
+      </ol>
     </section>
 
-    <!-- ADMISSION PROCESS & ACTION BANNER -->
-    <section id="da-application-section" class="py-20 px-6 sm:px-12 md:px-20 max-w-7xl mx-auto border-t border-slate-100 text-left space-y-10 scroll-mt-24">
-      <div>
-        <span class="text-[11px] font-semibold text-club-purple uppercase tracking-widest block mb-1">Application Process</span>
-        <h2 class="font-serif text-3xl sm:text-4xl text-club-dark font-normal tracking-tight">
-          How to apply as an Analyst.
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl">
-          No prior finance background is required. We evaluate intellectual curiosity, motivation, and the willingness to learn in team environments.
-        </p>
+    <!-- 3. TOPICS, each with something our analysts have already made -->
+    <section class="wrap da-topics" aria-labelledby="da-topics-h">
+      <h2 id="da-topics-h" class="h-sec">Project topics &amp; coverage.</h2>
+      <!-- GEN:topics --><div class="list" data-list><div class="list-rows"><article class="row" data-row="0"><div class="row-ph"><img src="assets/reports/lipton.webp" srcset="assets/reports/lipton.webp 1x, assets/reports/lipton@2x.webp 2x" width="672" height="480" alt="" loading="lazy" decoding="async" draggable="false"></div><h3>Transaction &amp; Deal Analysis</h3><p class="row-d">End-to-end analysis of landmark buyouts, growth equity rounds, and venture investments.</p><p class="row-x">For example, <a class="tlink" href="resources/Analyst%20Insights/Lipton%20CVC%20Carve-Out.pdf" target="_blank" rel="noopener">Lipton: CVC&#x27;s €4.5bn Carve-Out</a></p></article>
+<article class="row" data-row="1"><div class="row-ph"><img src="assets/reports/nazca.webp" srcset="assets/reports/nazca.webp 1x, assets/reports/nazca@2x.webp 2x" width="365" height="480" alt="" loading="lazy" decoding="async" draggable="false"></div><h3>PE Firms &amp; Fund Economics</h3><p class="row-d">How top GPs operate: investment theses, management fees, carried interest, and portfolio governance.</p><p class="row-x">For example, <a class="tlink" href="resources/Analyst%20Insights/Nazca%20IV%20Spanish%20Mid-Market%20PE%20Fund.pdf" target="_blank" rel="noopener">Inside a Spanish Mid-Market PE Fund: Nazca IV</a></p></article>
+<article class="row" data-row="2"><div class="row-ph"><img src="assets/reports/adolfo-dominguez.webp" srcset="assets/reports/adolfo-dominguez.webp 1x, assets/reports/adolfo-dominguez@2x.webp 2x" width="336" height="480" alt="" loading="lazy" decoding="async" draggable="false"></div><h3>Valuation &amp; LBO Modeling</h3><p class="row-d">Financial modeling in Excel from scratch: DCF valuation, trading comps, debt waterfalls, and returns sensitivity.</p><p class="row-x">For example, <a class="tlink" href="resources/Analyst%20Insights/Adolfo%20Dominguez%20Take-Private.pdf" target="_blank" rel="noopener">Adolfo Domínguez: The Take-Private Case</a></p></article>
+<article class="row" data-row="3"><div class="row-ph"><div class="cover"><p>What is carried interest?</p><span>Purple Institute, question bank</span></div></div><h3>Interview &amp; Technical Preparation</h3><p class="row-d">Paper LBOs, financial modeling tests, and case-study drills designed to clear recruitment rounds in high finance.</p><p class="row-x">Practice in the <a class="tlink" href="tools/purple-institute/" target="_blank" rel="noopener noreferrer">Purple Institute</a></p></article>
+<article class="row" data-row="4"><div class="row-ph"><img src="assets/reports/scope.webp" srcset="assets/reports/scope.webp 1x, assets/reports/scope@2x.webp 2x" width="586" height="480" alt="" loading="lazy" decoding="async" draggable="false"></div><h3>Thematic Focus Groups</h3><p class="row-d">Specialized research tracks in emerging verticals: Asset Tokenization, Private Credit, Energy, and Infrastructure.</p><p class="row-x">For example, <a class="tlink" href="resources/Analyst%20Insights/Hamilton%20Lane%20SCOPE%20Tokenized%20Private%20Credit%20Fund.pdf" target="_blank" rel="noopener">Inside a Tokenized Private Credit Fund: Hamilton Lane SCOPE</a></p></article></div><div class="list-side"><div class="plates" aria-hidden="true"><div class="plate on" data-plate="0"><img src="assets/reports/lipton.webp" srcset="assets/reports/lipton.webp 1x, assets/reports/lipton@2x.webp 2x" width="672" height="480" alt="Tea poured into a white cup next to a Lipton tea bag" loading="lazy" decoding="async" draggable="false"></div>
+<div class="plate" data-plate="1"><img src="assets/reports/nazca.webp" srcset="assets/reports/nazca.webp 1x, assets/reports/nazca@2x.webp 2x" width="365" height="480" alt="Iron balconies on a brick façade in Madrid" loading="lazy" decoding="async" draggable="false"></div>
+<div class="plate" data-plate="2"><img src="assets/reports/adolfo-dominguez.webp" srcset="assets/reports/adolfo-dominguez.webp 1x, assets/reports/adolfo-dominguez@2x.webp 2x" width="336" height="480" alt="Leather handbag and wool scarf on a concrete ledge" loading="lazy" decoding="async" draggable="false"></div>
+<div class="plate" data-plate="3"><div class="cover"><p>What is carried interest?</p><span>Purple Institute, question bank</span></div></div>
+<div class="plate" data-plate="4"><img src="assets/reports/scope.webp" srcset="assets/reports/scope.webp 1x, assets/reports/scope@2x.webp 2x" width="586" height="480" alt="Black and white curves of a modern building" loading="lazy" decoding="async" draggable="false"></div></div></div></div><!-- /GEN:topics -->
+    </section>
+
+    <!-- 4. APPLICATION -->
+    <section id="da-application-section" class="wrap da-apply" aria-labelledby="da-apply-h">
+      <div class="da-apply-h">
+        <h2 id="da-apply-h" class="h-sec">How to apply as an Analyst.</h2>
+        <p class="lead">No prior finance background is required. We evaluate intellectual curiosity, motivation, and the willingness to learn in team environments.</p>
       </div>
-
-      <!-- 4-Step Stepper -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        
-        <div class="p-6 rounded-xl border border-slate-200 bg-white space-y-2">
-          <span class="font-numeral text-3xl text-club-purpleHighlight font-light block">01</span>
-          <h4 class="font-serif font-semibold text-base text-club-dark">Select a Deal</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Pick any real PE or VC transaction (historical or recent) that genuinely sparks your interest.
-          </p>
-        </div>
-
-        <div class="p-6 rounded-xl border border-slate-200 bg-white space-y-2">
-          <span class="font-numeral text-3xl text-club-purpleHighlight font-light block">02</span>
-          <h4 class="font-serif font-semibold text-base text-club-dark">Analyze the Core</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Research the macro context, key players, transaction rationale, and strategic value creation. It is essential that you thoroughly understand the business and deal mechanics.
-          </p>
-        </div>
-
-        <div class="p-6 rounded-xl border border-slate-200 bg-white space-y-2">
-          <span class="font-numeral text-3xl text-club-purpleHighlight font-light block">03</span>
-          <h4 class="font-serif font-semibold text-base text-club-dark">Complete the Report</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Follow the structure of the <a href="assets/Deal%20Analyst%20Template.pptx" download class="underline font-semibold text-club-purple hover:text-club-purpleDeep">Deal Analyst Template (.pptx)</a>. No need to maintain aesthetics, just follow the structure. Include a short motivation note: Why do you want to join the club? <span class="italic font-medium text-slate-700">(Don't use AI for this one!)</span>
-          </p>
-        </div>
-
-        <div class="p-6 rounded-xl border border-slate-200 bg-white space-y-2">
-          <span class="font-numeral text-3xl text-club-purpleHighlight font-light block">04</span>
-          <h4 class="font-serif font-semibold text-base text-club-dark">Submit Application</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Upload your report via the form during active intake windows. Applications for Q1 2026/27 are now closed. <a href="/contact/" data-view="contact" class="underline hover:text-club-purple font-semibold text-club-purple transition-colors">Reach out</a> if you have any questions.
-          </p>
-        </div>
-
-      </div>
-
-      <!-- Action Banner -->
-      <div class="p-8 sm:p-10 rounded-2xl bg-club-dark text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-md text-left">
-        <div class="space-y-1.5 text-left">
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">
-            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span>Intake Status: Closed</span>
+      <div class="da-apply-g">
+        <ol class="da-list">
+          <li><h3>Select a Deal</h3><p>Pick any real PE or VC transaction (historical or recent) that genuinely sparks your interest.</p></li>
+          <li><h3>Analyze the Core</h3><p>Research the macro context, key players, transaction rationale, and strategic value creation. It is essential that you thoroughly understand the business and deal mechanics.</p></li>
+          <li><h3>Complete the Report</h3><p>Follow the structure of the <a href="assets/Deal%20Analyst%20Template.pptx" download>Deal Analyst Template</a>. No need to maintain aesthetics, just follow the structure. Include a short motivation note: why do you want to join the Club? <em>(Don't use AI for this one!)</em></p></li>
+          <li><h3>Submit Application</h3><p>Upload your report via the form during active intake windows. <a href="/contact/" data-view="contact">Reach out</a> if you have any questions.</p></li>
+        </ol>
+        <div class="sheets" data-rv>
+          <div class="sheets-in" aria-hidden="true">
+            <div class="sheet"><b>Macro &amp; Industry Outlook</b></div>
+            <div class="sheet"><b>Company Overview</b></div>
+            <div class="sheet"><b>Deal &amp; Transaction Details</b></div>
+            <div class="sheet"><b>Value Creation Plan &amp; Outcome</b></div>
+            <div class="sheet sheet-l"><b>Why PE/VC</b><p>Tell us why you want to be part of the Club, and what you hope to contribute or gain.</p><img src="assets/club-logo-96.png" width="96" height="96" alt=""></div>
           </div>
-          <h3 class="font-serif font-normal text-2xl sm:text-3xl text-white">Applications Closed for Q1 2026/27</h3>
-          <p class="text-xs sm:text-sm text-slate-300">The application window for this cohort has closed. Next recruitment intake opens in <strong class="text-white font-semibold">January 2027</strong> — stay tuned!</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <a href="https://chat.whatsapp.com/HLazwxHRJiKKeSJCA5w662?s=cl&p=i&ilr=0" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all flex items-center gap-2">
-            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-            <span>Stay Tuned on WhatsApp</span>
-          </a>
-          <div class="px-6 py-3.5 rounded-full text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700/80 cursor-not-allowed select-none flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-slate-500"></span>
-            <span>Applications Closed · Next Intake Jan 2027</span>
-          </div>
+          <a class="btn btn-line" href="assets/Deal%20Analyst%20Template.pptx" download>Download the template (.pptx)</a>
         </div>
       </div>
     </section>
 
-    <!-- Footer for Deal Analyst Page -->
-    <footer class="py-8 px-6 sm:px-12 md:px-20 max-w-7xl mx-auto border-t border-slate-100 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-3 text-left">
-      <div>© 2026 Comillas PE&VC Club · Universidad Pontificia Comillas.</div>
-      <div class="flex items-center space-x-4 text-slate-500 font-medium">
-        <a href="/legal/" data-view="legal" class="hover:text-club-purple transition-colors text-slate-500 hover:underline underline-offset-2">Legal Notice & Disclaimers</a>
-        <span>·</span>
-        <a href="https://www.linkedin.com/company/comillas-pe-vc-club/" target="_blank" rel="noopener noreferrer" class="hover:text-club-purple transition-colors">LinkedIn</a>
-        <a href="https://www.instagram.com/comillaspevcclub" target="_blank" rel="noopener noreferrer" class="hover:text-club-purple transition-colors">Instagram</a>
-        <a href="mailto:comillaspevcclub@comillas.edu" class="hover:text-club-purple transition-colors">Email</a>
+    <!-- 5. INTAKE STATUS -->
+    <section class="intake" aria-labelledby="intake-h">
+      <div class="wrap">
+        <h2 id="intake-h">The next intake opens in <em>January&nbsp;2027.</em></h2>
+        <p>Applications for Q1 2026/27 are closed. We announce the next window in our WhatsApp group.</p>
+        <a class="btn btn-w" href="https://chat.whatsapp.com/HLazwxHRJiKKeSJCA5w662?s=cl&p=i&ilr=0" target="_blank" rel="noopener noreferrer">Get notified on WhatsApp</a>
       </div>
-    </footer>
-
-  </div>
+    </section>
+</div>
 
   <!-- ========================================================================= -->
   <!-- VIEW 3: RESOURCES HUB (CLEAN HIGH-LEVEL REPOSITORY PORTAL) -->
@@ -1484,107 +1313,6 @@
     
     
     
-    // =========================================================================
-    // DYNAMIC PINNED SCROLLYTELLING CONTROLLER
-    // =========================================================================
-    function handleDealAnalystScroll() {
-      const daView = document.getElementById('view-deal-analyst');
-      if (!daView || !daView.classList.contains('active')) return;
-
-      const wrapper = document.getElementById('da-pinned-wrapper');
-      if (!wrapper) return;
-
-      const rect = wrapper.getBoundingClientRect();
-      const totalScrollable = wrapper.offsetHeight - window.innerHeight;
-
-      if (totalScrollable <= 0) return;
-
-      const scrolled = -rect.top;
-      const progress = Math.min(Math.max(scrolled / totalScrollable, 0), 1);
-
-      const stage1 = document.getElementById('da-stage-1');
-      const stage2 = document.getElementById('da-stage-2');
-      const stage3 = document.getElementById('da-stage-3');
-      const scrollHint = document.getElementById('da-scroll-hint');
-      const wordsPrefix = document.getElementById('da-words-prefix');
-      const wordsSuffix = document.getElementById('da-words-suffix');
-      const stepper = document.getElementById('da-stepper');
-
-      // --- PHASE 1 & 2: HERO TITLE & ACTION VERBS (Progress 0.0 to 0.46) ---
-      if (progress < 0.44) {
-        // Stage 1 (Hero Title): Starts full size, shrinks to 0.50 scale and moves up to stay as header
-        if (progress < 0.18) {
-          const p1 = progress / 0.18;
-          const scale = 1 - p1 * 0.50; // Shrinks down to 0.50
-          const translateY = -p1 * 105;
-          stage1.style.transform = 'translateY(' + translateY + 'px) scale(' + scale + ')';
-          stage1.style.opacity = 1;
-          if (scrollHint) scrollHint.style.opacity = Math.max(1 - p1 * 2.5, 0);
-        } else if (progress < 0.38) {
-          // Stays visible and shrunk while Stage 2 is shown
-          stage1.style.transform = 'translateY(-105px) scale(0.50)';
-          stage1.style.opacity = 1;
-          if (scrollHint) scrollHint.style.opacity = 0;
-        } else {
-          // Fades out as we transition to phase 3
-          const exitP = (progress - 0.38) / 0.06;
-          stage1.style.transform = 'translateY(' + (-105 - exitP * 40) + 'px) scale(0.50)';
-          stage1.style.opacity = Math.max(1 - exitP, 0);
-        }
-
-        // Stage 2 (Action Verbs 'Analyze. Model. Pitch. In Teams.' in 1 line)
-        if (progress >= 0.14 && progress <= 0.42) {
-          if (progress < 0.24) {
-            const enterP = (progress - 0.14) / 0.10;
-            stage2.style.opacity = enterP;
-            stage2.style.transform = 'translateY(' + ((1 - enterP) * 30) + 'px)';
-          } else if (progress <= 0.36) {
-            stage2.style.opacity = 1;
-            stage2.style.transform = 'translateY(0px)';
-          } else {
-            const exitP2 = (progress - 0.36) / 0.06;
-            stage2.style.opacity = Math.max(1 - exitP2, 0);
-            stage2.style.transform = 'translateY(' + (-exitP2 * 40) + 'px)';
-          }
-        } else {
-          stage2.style.opacity = 0;
-        }
-      } else {
-        stage1.style.opacity = 0;
-        stage2.style.opacity = 0;
-      }
-
-      // --- PHASE 3: '1-2 WEEK SPRINT PROJECTS' -> 'HOW THE ... WORK.' -> STEPPER (Progress 0.46 to 1.0) ---
-      if (progress >= 0.46) {
-        const p3 = (progress - 0.46) / 0.54;
-        stage3.style.opacity = Math.min(p3 * 3, 1);
-
-        const showFullSentence = p3 > 0.35;
-        if (wordsPrefix) wordsPrefix.style.opacity = showFullSentence ? 1 : 0;
-        if (wordsSuffix) wordsSuffix.style.opacity = showFullSentence ? 1 : 0;
-
-        // Stepper rises and fades in
-        if (stepper) {
-          if (p3 > 0.58) {
-            stepper.style.opacity = 1;
-            stepper.style.transform = 'translateY(0)';
-          } else {
-            stepper.style.opacity = 0;
-            stepper.style.transform = 'translateY(28px)';
-          }
-        }
-      } else {
-        stage3.style.opacity = 0;
-        if (wordsPrefix) wordsPrefix.style.opacity = 0;
-        if (wordsSuffix) wordsSuffix.style.opacity = 0;
-        if (stepper) {
-          stepper.style.opacity = 0;
-          stepper.style.transform = 'translateY(28px)';
-        }
-      }
-    }
-
-    window.addEventListener('scroll', handleDealAnalystScroll, { passive: true });
 
     // Track active screen in Home and update dots
     if (scrollContainer) {
@@ -2509,6 +2237,241 @@
         el.replaceChildren(mk('p', 'quiz-q', 'You got ' + right + ' out of ' + Q.length + '. There are 460 more questions inside.'), again);
       }
       ask(false);
+    })();
+
+    // ---- Deal Analyst: the scene --------------------------------------------
+    // A team turns into the price of a company, the price into five years of an LBO,
+    // the LBO into the slide you defend, and the slide back into the team.
+    let handleDealAnalystScroll = () => {};
+    (function() {
+      const run = document.getElementById('da-pinned-wrapper');
+      if (!run) return;
+      const stage = run.querySelector('.da-stage'), cv = document.getElementById('da-draw'), c = cv.getContext('2d');
+      const title = stage.querySelector('.da-head h1'), say = stage.querySelector('.da-say'), verbs = all('.da-verbs span', stage), caps = all('.da-caps p', stage);
+      const price = stage.querySelector('.da-price'), res = stage.querySelector('.da-res'), note = stage.querySelector('.da-note'), hint = stage.querySelector('.da-hint');
+      // Default case of the Debt Structure Simulator, in €m (tools/debt-simulator/test/site.test.js checks these figures against its engine)
+      const DEAL = { ev: [500, 538.1, 578.8, 622.2, 668.5, 717.9], netDebt: [265, 248.1, 227.6, 203.2, 174.9, 142.2], irr: 17.9, moic: 2.3, equityIn: 253, equityOut: 576 };
+      const PURPLE = [56, 5, 56], PLUM = [108, 20, 108], LILAC = [206, 188, 214], INK = '#1b1220', INK3 = '#6f6376', LINE = '#c9bdcd';
+      const mix = (a, b, k) => a + (b - a) * k;
+      const rgb = (a, b, k) => 'rgb(' + a.map((v, i) => Math.round(mix(v, b[i], k))).join(',') + ')';
+      const seg = (t, a, b) => { const k = clamp((t - a) / (b - a), 0, 1); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+      const crest = new Image();
+      crest.src = 'assets/club-logo-192.png';
+      crest.onload = () => wake();
+
+      let live = false, W = 0, H = 0, G = null, now = 0, goal = 0, raf = 0, last = 0, born = 0, counted = 0, look = 0, lookGoal = 0;
+
+      function measure() {
+        const r = stage.getBoundingClientRect();
+        if (!r.width) return false;
+        live = getComputedStyle(stage).position === 'sticky';
+        stage.classList.toggle('still', !live);
+        if (!live) [say, price, res, note, hint].forEach(el => el.removeAttribute('style'));
+        W = cv.clientWidth; H = cv.clientHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        title.style.transform = 'none';
+        const nav = document.getElementById('navbar').offsetHeight, small = W < 760;
+        const pad = title.getBoundingClientRect().left - r.left;
+        const tb = title.getBoundingClientRect(), size = parseFloat(getComputedStyle(title).fontSize);
+        const sayTop = nav + (small ? 28 : clamp(H * .105, 78, 104));
+        if (live) say.style.top = sayTop + 'px';
+        const base = H - (small ? 84 : clamp(H * .085, 54, 84));
+        const top = live ? sayTop + say.offsetHeight + (small ? 18 : 30) : nav + 200;
+        const R = { x: pad, w: W - 2 * pad, top, base, h: base - top };
+        // the tower
+        const tw = small ? R.w * .5 : Math.min(R.w * .3, 400), tx = small ? pad + 34 : pad + R.w * .3;
+        const sA = Math.min(small ? R.h - 104 : R.h, small ? 420 : 480) / 500;
+        // five years
+        const cw = small ? R.w * .115 : Math.min(R.w * .088, 118), gap = (R.w - 6 * cw) / 5, sB = (R.h - 30) / 718;
+        // the slide
+        const sh = Math.min(R.h, small ? R.w * 1.32 : R.w * .5), sw = small ? R.w : Math.min(R.w, sh * 1.9);
+        const S = { x: pad + (R.w - sw) / 2, y: base - sh, w: sw, h: sh };
+        const q = small ? 18 : clamp(sw * .045, 24, 46), chartW = small ? sw - 2 * q : sw * .5 - q;
+        const tight = small && sh < 400;
+        const chartH = small ? sh * (tight ? .36 : .4) : sh * .6, sBase = small ? S.y + sh * (tight ? .62 : .58) : S.y + sh - q - 22;
+        res.classList.toggle('tight', tight);
+        // the team
+        const step = small ? R.w / 6 : Math.min(R.w / 7.4, 128), bw = step * (small ? .6 : .52), hr = bw * .33;
+        const teamW = step * 6 + step * .5, teamX = small ? pad + (R.w - step * 6) / 2 : W - pad - teamW + step * .1;
+        G = { small, pad, R, S, tw, tx, sA, cw, gap, sB, q, chartW, chartH, sBase, sC: chartH / 718, step, bw, hr, teamX,
+          title: { y: tb.top - r.top, k: (small ? 17 : 26) / size, to: nav + (small ? 20 : clamp(H * .035, 24, 34)) } };
+        // results sit on the right of the slide (below the chart on a phone)
+        if (!live) return true;
+        res.style.left = (small ? S.x + q : S.x + sw * .57) + 'px';
+        res.style.top = (small ? sBase + (tight ? 25 : 34) : S.y + q + (sh * .1)) + 'px';
+        res.style.width = (small ? sw - 2 * q : sw * .43 - q) + 'px';
+        price.style.left = (small ? pad : tx + tw + 44) + 'px';
+        price.style.top = (base - 500 * sA - (small ? 96 : 0)) + 'px';
+        return true;
+      }
+
+      // heights of the six people: the mentor first, then five analysts
+      const TALL = [1.02, .9, 1.04, .84, .97, .91];
+      function person(i) {
+        const g = G, cx = g.teamX + g.step * (i + .5) + (g.small || !i ? 0 : g.step * .42), bh = Math.min(g.bw * 3.05, g.R.base * .3) * TALL[i];
+        const eye = clamp((look * W - cx) / W * 22, -g.hr * .28, g.hr * .28);
+        return { body: [cx - g.bw / 2, g.R.base - bh, g.bw, bh, g.bw * .46], head: [cx - g.hr + eye, g.R.base - bh - g.hr * 2 - g.bw * .1, g.hr * 2, g.hr * 2, g.hr] };
+      }
+      const between = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
+      function block(b, fill, foot) {   // foot: square feet, round shoulders
+        const w = Math.max(0, b[2]), h = Math.max(0, b[3]);
+        if (w < .3 || h < .3) return;
+        const r = Math.min(b[4] || 0, w / 2, h / 2);
+        c.fillStyle = fill;
+        c.beginPath();
+        if (r < .4) c.rect(b[0], b[1], w, h);
+        else c.roundRect(b[0], b[1], w, h, foot ? [r, r, 0, 0] : r);
+        c.fill();
+      }
+      function word(t, x, y, o = {}) {
+        if ((o.a ?? 1) <= .01) return;
+        c.globalAlpha = o.a ?? 1;
+        c.font = (o.w || 600) + ' ' + (o.s || 15) + 'px "Plus Jakarta Sans", sans-serif';
+        c.fillStyle = o.c || INK3;
+        c.textAlign = o.al || 'center';
+        c.fillText(t, x, y);
+        c.globalAlpha = 1;
+      }
+
+      function draw(t, intro) {
+        const g = G, R = g.R, base = R.base;
+        c.clearRect(0, 0, W, H);
+        // the slide behind everything
+        const sheet = seg(t, 2.78, 3.12) * (1 - seg(t, 3.72, 3.95));
+        if (sheet > .01) {
+          const s = g.S;
+          c.save();
+          c.globalAlpha = sheet;
+          c.shadowColor = 'rgba(38,2,38,.28)'; c.shadowBlur = 44; c.shadowOffsetY = 22;
+          c.fillStyle = '#fff'; c.fillRect(s.x, s.y, s.w, s.h);
+          c.shadowColor = 'transparent';
+          c.strokeStyle = LINE; c.lineWidth = 1; c.strokeRect(s.x + .5, s.y + .5, s.w - 1, s.h - 1);
+          c.fillStyle = INK; c.textAlign = 'left';
+          c.font = '400 ' + (g.small ? 19 : clamp(s.w * .027, 18, 27)) + 'px "Playfair Display", serif';
+          c.fillText('Investment recommendation', s.x + g.q, s.y + g.q + (g.small ? 10 : 12));
+          const k = g.small ? 30 : clamp(s.w * .05, 34, 50);
+          if (crest.complete && crest.naturalWidth) c.drawImage(crest, s.x + s.w - g.q - k + 6, s.y + g.q - k * .42, k, k);
+          c.restore();
+        }
+        // the ground
+        const ground = 1 - sheet;
+        if (ground > .01) { c.globalAlpha = ground; c.fillStyle = INK; c.fillRect(R.x, base, R.w, 1); c.globalAlpha = 1; }
+
+        if (t < 1.8) {
+          // 1. people -> ten floors, €50m each
+          const fh = 50 * g.sA, gp = mix(Math.max(3, fh * .1), 0, seg(t, 1.42, 1.62));
+          const m = person(0), gone = seg(t, .1, .5);
+          if (gone < 1) {
+            const up = intro ? seg(intro, 0, .7) : 1, k = (1 - gone) * up;
+            block([m.body[0], mix(base, m.body[1], k), m.body[2], (base - m.body[1]) * k, m.body[4]], rgb(PLUM, PLUM, 0), true);
+            c.globalAlpha = k; block([m.head[0], mix(base, m.head[1], k), m.head[2], m.head[3], m.head[4]], rgb(LILAC, LILAC, 0)); c.globalAlpha = 1;
+          }
+          let landed = 0;
+          if (t > 1.62) block([g.tx, base - 500 * g.sA, g.tw, 500 * g.sA, 0], rgb(PURPLE, PURPLE, 0));   // one solid block once the floors have closed up
+          else for (let f = 0; f < 10; f++) {
+            const isHead = f > 4, p = person(isHead ? 10 - f : f + 1), from = isHead ? p.head : p.body;
+            const a = .14 + f * .062, k = seg(t, a, a + .5);
+            const to = [g.tx, base - (f + 1) * fh + gp, g.tw, fh - gp, 0];
+            let b = between(from, to, k);
+            if (intro && k === 0) { const who = isHead ? 10 - f : f + 1, up = seg(intro, who * .1, .7 + who * .1); b = isHead ? [b[0], mix(base, b[1], up), b[2], b[3], b[4]] : [b[0], mix(base, b[1], up), b[2], b[3] * up, b[4]]; c.globalAlpha = isHead ? clamp(up * 1.6 - .5, 0, 1) : 1; }
+            block(b, rgb(isHead ? LILAC : PURPLE, PURPLE, k), !isHead && k < .98);
+            c.globalAlpha = 1;
+            if (k > .985) landed++;
+            word((f + 1) + 'x', g.tx - (g.small ? 10 : 16), base - f * fh - fh / 2 + 5, { al: 'right', s: g.small ? 12 : 14, a: seg(t, a + .4, a + .55) * (1 - seg(t, 1.42, 1.56)) });
+          }
+          const n = t > 1.62 ? 10 : Math.max(1, landed);
+          if (n !== counted) { counted = n; price.firstElementChild.textContent = '€' + n * 50 + 'm'; price.querySelector('i').textContent = n; }
+          // the part that is borrowed comes down from the top
+          const d = seg(t, 1.46, 1.74) * DEAL.netDebt[0] * g.sA;
+          if (d > 0) block([g.tx, base - 500 * g.sA + gp, g.tw, Math.max(0, d - gp), 0], rgb(LILAC, LILAC, 0));
+        } else {
+          // 2. five years, 3. the slide, 4. people again
+          const kC = seg(t, 2.78, 3.2), teamK = i => seg(t, 3.74 + i * .035, 4.3 + i * .035);
+          for (let i = 0; i < 6; i++) {
+            const grow = i ? seg(t, 1.92 + i * .1, 2.34 + i * .1) : 1, k0 = seg(t, 1.8, 2.2);
+            const ev = DEAL.ev[i], nd = DEAL.netDebt[i];
+            const xB = R.x + i * (g.cw + g.gap), hB = ev * g.sB * grow, dB = nd * g.sB * grow;
+            let x = xB, w = g.cw, h = hB, d = dB, y0 = base;
+            if (!i) { x = mix(g.tx, xB, k0); w = mix(g.tw, g.cw, k0); h = mix(500 * g.sA, hB, k0); d = mix(nd * g.sA, dB, k0); }
+            // into the slide
+            const cc = g.chartW / 6, bx = g.S.x + g.q + cc * i;
+            x = mix(x, bx, kC); w = mix(w, cc * .68, kC); h = mix(h, ev * g.sC, kC); d = mix(d, nd * g.sC, kC); y0 = mix(y0, g.sBase, kC);
+            const kD = teamK(i), p = person(i);
+            block(between([x, y0 - h + d, w, h - d, 0], p.body, kD), rgb(PURPLE, i ? PURPLE : PLUM, kD), true);
+            block(between([x, y0 - h, w, d, 0], p.head, kD), rgb(LILAC, LILAC, 0));
+            const la = grow * (i ? 1 : k0) * (1 - seg(t, 3.7, 3.86)), fs = g.small ? 12 : 15;
+            if (!g.small || !i || i === 5) word('€' + Math.round(ev) + 'm', x + w / 2, y0 - h - (g.small ? 8 : 11), { a: la * (kC > .02 && !g.small ? 1 - seg(t, 2.8, 2.95) + ((!i || i === 5) ? seg(t, 3.05, 3.2) : 0) : 1), s: fs, c: INK });
+            word(i ? (i === 5 ? 'Sell' : g.small || kC > .5 ? String(i) : 'Year ' + i) : 'Buy', x + w / 2, y0 + (g.small ? 19 : 24), { a: la, s: g.small ? 12 : 14 });
+          }
+          if (sheet > .01) { c.globalAlpha = sheet; c.fillStyle = INK; c.fillRect(g.S.x + g.q, g.sBase, g.chartW - g.chartW / 6 * .32, 1); c.globalAlpha = 1; }
+          // people get their names
+          const nm = seg(t, 4.3, 4.52), P = [0, 1, 5].map(i => { const b = person(i).body; return b[0] + b[2] / 2; });
+          word('Mentor', P[0], base + (g.small ? 20 : 28), { a: nm, s: g.small ? 13 : 15 });
+          word('Analysts', (P[1] + P[2]) / 2, base + (g.small ? 20 : 28), { a: nm, s: g.small ? 13 : 15 });
+        }
+        // what each colour means
+        const key = seg(t, 1.62, 1.78) * (1 - seg(t, 2.74, 2.86));
+        if (key > .01) {
+          const onTower = 1 - seg(t, 1.8, 1.95), after = seg(t, 2.1, 2.25), x = g.tx + g.tw + (g.small ? 14 : 32), s = g.small ? 13 : 16;
+          word('Net debt, €265m', x, base - 500 * g.sA + DEAL.netDebt[0] * g.sA / 2 + 5, { al: 'left', a: key * onTower, s, c: INK });
+          word('Equity, €235m', x, base - 235 * g.sA / 2 + 5, { al: 'left', a: key * onTower, s, c: INK });
+          if (after > .01) {
+            c.globalAlpha = key * after;
+            const y = R.top + (g.small ? 2 : 8);
+            c.fillStyle = rgb(LILAC, LILAC, 0); c.fillRect(R.x, y, 11, 11);
+            c.fillStyle = rgb(PURPLE, PURPLE, 0); c.fillRect(R.x + 96, y, 11, 11);
+            word('Net debt', R.x + 18, y + 10, { al: 'left', a: key * after, s: 14 });
+            word('Equity value', R.x + 114, y + 10, { al: 'left', a: key * after, s: 14 });
+          }
+        }
+        c.globalAlpha = 1;
+
+        // words
+        if (!live) return;
+        const k = seg(t, 0, .5), T = g.title;
+        title.style.opacity = g.small ? 1 - seg(t, .1, .38) : 1;
+        title.style.transform = 'translate3d(0,' + mix(0, T.to - T.y, k).toFixed(2) + 'px,0) scale(' + mix(1, T.k, k).toFixed(4) + ')';
+        const on = t < 1.42 ? 0 : t < 2.76 ? 1 : t < 3.74 ? 2 : 3;
+        say.style.opacity = seg(t, .34, .6);
+        verbs.forEach((v, i) => v.classList.toggle('on', i === on));
+        caps.forEach((v, i) => v.classList.toggle('on', i === on));
+        price.style.opacity = seg(t, .3, .55) * (1 - seg(t, 1.42, 1.56));
+        res.style.opacity = seg(t, 3.08, 3.3) * (1 - seg(t, 3.66, 3.8));
+        const nt = seg(t, 1.8, 2) * (1 - seg(t, 3.66, 3.8));
+        note.style.opacity = nt; note.style.visibility = nt > .05 ? 'visible' : 'hidden';
+        hint.style.opacity = 1 - seg(t, .02, .16);
+      }
+
+      const END = 4.75;
+      function tick(ts) {
+        raf = 0;
+        if (!G && !measure()) return;
+        const dt = Math.min(64, ts - last || 16);
+        last = ts;
+        now += (goal - now) * (1 - Math.exp(-dt / 120));
+        look += (lookGoal - look) * (1 - Math.exp(-dt / 160));
+        const intro = born ? (ts - born) / 1000 : 0, opening = born && intro < 1.4;
+        draw(now, opening ? intro : 0);
+        if (Math.abs(goal - now) > .0006 || opening || Math.abs(lookGoal - look) > .002) raf = requestAnimationFrame(tick);
+        else { now = goal; last = 0; }
+      }
+      const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+      function place(first) {
+        if (!stage.offsetParent) return;
+        const r = run.getBoundingClientRect(), len = run.offsetHeight - window.innerHeight;
+        if (r.bottom < -200 && !first) return;
+        goal = live ? clamp(-r.top / len, 0, 1) * END : 0;
+        if (first || !live) now = goal;
+        wake();
+      }
+      handleDealAnalystScroll = () => { if (measure()) { place(true); born = goal < .05 && !CALM.matches && window.scrollY < 40 ? performance.now() : 0; } };
+      window.addEventListener('scroll', () => place(false), { passive: true });
+      new ResizeObserver(() => { if (stage.offsetParent && (cv.clientWidth !== W || cv.clientHeight !== H) && measure()) place(true); }).observe(stage);
+      if (document.fonts) document.fonts.ready.then(() => { if (measure()) wake(); });
+      stage.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { lookGoal = e.clientX / W; if (now < .3 || now > 4.2) wake(); } });
+      look = lookGoal = .3;
     })();
 
     // ---- Contact: a sentence that writes the email --------------------------
