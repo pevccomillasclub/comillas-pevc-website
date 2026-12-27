@@ -92,7 +92,7 @@ def paid(L):
             f'<h3><a href="{to}">{e(r["title"].partition(":")[0])}</a></h3>'
             f'<p><span><span class="sr-only">{x} EBITDA, </span>{e(p["by"])}, {p["year"]}</span> '
             f'<a class="tlink" href="{url(r["file"])}#page={p["page"]}" target="_blank" rel="noopener" aria-label="{x}, page {p["page"]} of the report">Page {p["page"]}</a></p></li>')
-    return f'<ol style="--max:{R[-1]["paid"]["x"]}">' + "\n".join(out) + "</ol>"
+    return f'<ol style="--n:{len(R)};--max:{R[-1]["paid"]["x"]}">' + "\n".join(out) + "</ol>"
 
 
 def course(L, c):

@@ -901,7 +901,7 @@ html:not(.js) .crowd { height: auto; min-height: 0; flex: none; }
 
 /* ---------- What each buyer paid: columns made of the photographs of the reports ---------- */
 .paid { padding-block: clamp(64px, 12vh, 124px) clamp(56px, 10vh, 104px); }
-.paid ol { --H: clamp(230px, 46vh, 520px); --g: clamp(14px, 1.7vw, 26px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--g); list-style: none; margin: clamp(26px, 4.4vh, 48px) 0 0; padding: 0; }
+.paid ol { --H: clamp(230px, 46vh, 520px); --g: clamp(14px, 1.7vw, 26px); display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); column-gap: var(--g); list-style: none; margin: clamp(26px, 4.4vh, 48px) 0 0; padding: 0; }
 .paid li { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
 .paid-c { position: relative; align-self: end; display: block; }
 .paid-c::after { content: ""; position: absolute; left: 0; right: calc(var(--g) * -1); bottom: 0; height: 1px; background: var(--ink); }

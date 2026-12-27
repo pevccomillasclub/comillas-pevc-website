@@ -1,6 +1,39 @@
 {
  "reports": [
   {
+   "id": "ea",
+   "title": "Electronic Arts: The Largest LBO in History",
+   "desc": "How PIF, Silver Lake and Affinity Partners took the maker of EA SPORTS FC and Madden private for $55bn: who paid what, the debt behind it and the price against its peers.",
+   "file": "resources/Analyst Insights/Electronic Arts Take-Private.pdf",
+   "pages": 28,
+   "year": "2026/27",
+   "ar": 1.5,
+   "alt": "Two people with game controllers in front of a football video game",
+   "finding": "Two thirds of the money is equity, almost all of it from PIF, and the new debt is 5.8 times EBITDA. The price is above the median of the three groups of listed peers the team compared, for a company whose net revenue has grown 1.9% a year since FY22. The buyout relies on cash more than on growth.",
+   "figures": [
+    ["$55bn", "enterprise value, at $210 per share, 25% above the price before the news", 15],
+    ["17.7x", "the EBITDA forecast for fiscal year 2027, against a median of 16.4x for large gaming companies", 25],
+    ["93.4%", "of EA in the hands of PIF after the deal, from 9.9% before it", 22]
+   ],
+   "inside": [
+    [7, "Sources of revenue: financial performance"],
+    [13, "Historical transactions: valuation benchmarks"],
+    [15, "The investor consortium"],
+    [22, "Cap table evolution"],
+    [24, "Sources of the LBO model"],
+    [25, "Valuation multiples comparison"]
+   ],
+   "terms": [
+    ["lbo", 24],
+    ["take-private", 16],
+    ["enterprise-value", 24],
+    ["ebitda-multiple", 25],
+    ["capital-structure", 23],
+    ["comparables", 25]
+   ],
+   "paid": {"x": 17.7, "by": "PIF-led group", "year": 2025, "page": 25, "at": "50% 60%"}
+  },
+  {
    "id": "hip",
    "title": "HIP: Blackstone's IPO Exit Strategy",
    "desc": "Nine years of buying and renovating beach hotels, and the stock market as the way out: owners, debt, offer structure and valuation, as of October 2026.",
