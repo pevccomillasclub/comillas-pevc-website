@@ -48,6 +48,7 @@
     [15, "Interest coverage stress test"],
     [17, "The sponsor's rescue: emergency liquidity"]
    ],
+   "paid": {"x": 14, "by": "CVC", "year": 2021, "page": 5, "at": "30% 50%"},
    "terms": [["carve-out", 7], ["ebitda-multiple", 5], ["value-creation", 6], ["capital-structure", 13], ["leverage", 13]]
   },
   {
@@ -73,6 +74,7 @@
     [15, "Timeline: from lawsuit to close"],
     [25, "Financial performance since close"]
    ],
+   "paid": {"x": 20.4, "by": "Microsoft", "year": 2022, "page": 11, "at": "12% 50%"},
    "terms": [["enterprise-value", 11], ["ebitda-multiple", 11], ["dcf", 10], ["comparables", 10]]
   },
   {
@@ -173,6 +175,7 @@
     [30, "Valuation multiples comparison"],
     [32, "Value creation plan"]
    ],
+   "paid": {"x": 20, "by": "Cinven", "year": 2024, "page": 30, "at": "60% 50%"},
    "terms": [["secondary-buyout", 34], ["ebitda-multiple", 30], ["value-creation", 32], ["spv", 16], ["unitranche", 42]]
   },
   {
@@ -198,6 +201,7 @@
     [44, "Timeline: from the buyout to the bankruptcy"],
     [46, "Causes of the underperformance: natural gas prices"]
    ],
+   "paid": {"x": 8.4, "by": "KKR and TPG", "year": 2007, "page": 38, "at": "50% 40%"},
    "terms": [["lbo", 39], ["take-private", 43], ["enterprise-value", 36], ["ebitda-multiple", 38], ["leverage", 37], ["chapter-11", 45]]
   },
   {
@@ -223,6 +227,7 @@
     [52, "Deal journey and sponsor returns"],
     [56, "The SBO chain: a sponsor-to-sponsor case"]
    ],
+   "paid": {"x": 30.8, "by": "Cinven", "year": 2024, "page": 46, "at": "64% 50%"},
    "terms": [["secondary-buyout", 56], ["ebitda-multiple", 37], ["value-creation", 48], ["moic", 52], ["irr", 52]]
   },
   {

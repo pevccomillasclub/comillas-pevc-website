@@ -39,6 +39,15 @@ def photo(r, alt=False, lazy=True):
             f'width="{w}" height="{h}" alt="{a}"{lz} decoding="async" draggable="false">')
 
 
+def title(r):
+    """The title of a report. Take-Private and Mid-Market never break at their hyphen."""
+    return whole(r["title"])
+
+
+def whole(t):
+    return re.sub(r"[^\s]+-[^\s]+", r'<span class="nb">\g<0></span>', e(t))
+
+
 def page_of(r):
     """The address of a report's own page."""
     return f'/resources/analyst_insights/{r["id"]}/'
@@ -51,7 +60,7 @@ def strip(L):
         out.append(
             f'<li class="rep" style="--ar:{r["ar"]}">'
             f'<a class="rep-ph" data-photo="{r["id"]}" href="{u}" tabindex="-1" aria-hidden="true" draggable="false">{photo(r)}</a>'
-            f'<div class="rep-tx"><h3><a href="{u}" draggable="false">{e(r["title"])}</a></h3><p class="rep-d">{e(r["desc"])}</p>'
+            f'<div class="rep-tx"><h3><a href="{u}" draggable="false">{title(r)}</a></h3><p class="rep-d">{e(r["desc"])}</p>'
             f'<p class="rep-m">{e(r["year"])}, {r["pages"]} pages</p>{links(r["file"], r["title"])}</div></li>')
     return "\n".join(out)
 
@@ -64,11 +73,26 @@ def reports(L):
             rows.append(f'<h2 class="list-y">Academic year {e(year)}</h2>')
         rows.append(
             f'<article class="row" data-row="{i}"><a class="row-ph" data-photo="{r["id"]}" href="{page_of(r)}" tabindex="-1" aria-hidden="true">{photo(r)}</a>'
-            f'<h3><a href="{page_of(r)}">{e(r["title"])}</a></h3><p class="row-d">{e(r["desc"])}</p>'
+            f'<h3><a href="{page_of(r)}">{title(r)}</a></h3><p class="row-d">{e(r["desc"])}</p>'
             f'<div class="row-f"><p class="row-m">{r["pages"]} pages</p>{links(r["file"], r["title"])}</div></article>')
         plates.append(f'<a class="plate{" on" if i == 0 else ""}" data-plate="{i}" data-photo="{r["id"]}" href="{page_of(r)}" tabindex="-1">{photo(r, alt=True)}</a>')
     return ('<div class="list" data-list><div class="list-rows">' + "\n".join(rows) +
             '</div><div class="list-side"><div class="plates" aria-hidden="true">' + "\n".join(plates) + "</div></div></div>")
+
+
+def paid(L):
+    """Analyst Insights: what each buyer paid, as a multiple of EBITDA. The columns are the photographs of the reports."""
+    R = sorted((r for r in L["reports"] if r.get("paid")), key=lambda r: r["paid"]["x"])
+    out = []
+    for k, r in enumerate(R):
+        p, to, x = r["paid"], page_of(r), f'{r["paid"]["x"]:g}x'
+        out.append(
+            f'<li style="--x:{p["x"]};--k:{k}"><a class="paid-c" href="{to}" tabindex="-1" aria-hidden="true"><b>{x}</b>'
+            f'<span class="paid-p" data-photo="{r["id"]}" style="--at:{p["at"]}">{photo(r)}</span></a>'
+            f'<h3><a href="{to}">{e(r["title"].partition(":")[0])}</a></h3>'
+            f'<p><span><span class="sr-only">{x} EBITDA, </span>{e(p["by"])}, {p["year"]}</span> '
+            f'<a class="tlink" href="{url(r["file"])}#page={p["page"]}" target="_blank" rel="noopener" aria-label="{x}, page {p["page"]} of the report">Page {p["page"]}</a></p></li>')
+    return f'<ol style="--max:{R[-1]["paid"]["x"]}">' + "\n".join(out) + "</ol>"
 
 
 def course(L, c):
@@ -121,7 +145,7 @@ def latest(L):
     for r in L["reports"][:3]:
         u = page_of(r)
         out.append(f'<li><a class="work-p" data-photo="{r["id"]}" href="{u}" tabindex="-1" aria-hidden="true">{photo(r)}</a>'
-                   f'<h3><a href="{u}">{e(r["title"])}</a></h3>{links(r["file"], r["title"])}</li>')
+                   f'<h3><a href="{u}">{title(r)}</a></h3>{links(r["file"], r["title"])}</li>')
     return '<ul class="work-l">' + "\n".join(out) + "</ul>"
 
 
@@ -269,8 +293,7 @@ ARROWS = ('<span class="arrows"><button type="button" class="arrow" data-strip="
 
 
 def split_title(r):
-    """TXU: The $44bn Buyout That Went Bankrupt -> the second half in italics, on a line of its own. Take-Private never breaks at its hyphen."""
-    whole = lambda t: re.sub(r"[^\s]+-[^\s]+", r'<span class="nb">\g<0></span>', e(t))
+    """TXU: The $44bn Buyout That Went Bankrupt -> the second half in italics, on a line of its own."""
     a, _, b = r["title"].partition(": ")
     return f"{whole(a)}: <em>{whole(b)}.</em>" if b else f"<em>{whole(a)}.</em>"
 
@@ -314,7 +337,7 @@ def report_page(L, r):
     all_ = L["reports"]
     n = all_[(all_.index(r) + 1) % len(all_)]
     out.append(f'<section class="rp-n" aria-label="Next report"><a class="rp-np" data-photo="{n["id"]}" href="{page_of(n)}" style="--ar:{n["ar"]}" tabindex="-1" aria-hidden="true">{photo(n)}</a>'
-               f'<div><p>Next report</p><h2><a href="{page_of(n)}">{e(n["title"])}</a></h2>'
+               f'<div><p>Next report</p><h2><a href="{page_of(n)}">{title(n)}</a></h2>'
                f'<p><a class="tlink" href="/resources/analyst_insights/" data-view="analyst-insights">See all {len(all_)}</a></p></div></section>')
     out.append('<div class="wrap"><p class="fine">Prepared by students from public sources, for academic purposes only. Nothing here is investment advice: see the '
                '<a href="/legal/" data-view="legal">legal notice</a>.</p></div></div>')
@@ -332,7 +355,7 @@ def blocks():
     pages = lambda c: sum(s["pages"][0] for s in L["courses"][c])
     models = lambda c: sum(f.endswith(".xlsx") for s in L["courses"][c] for f in s["files"])
     return {
-        "strip": strip(L), "reports": reports(L), "topics": topics(L), "latest": latest(L), "events": events(C),
+        "strip": strip(L), "reports": reports(L), "paid": paid(L), "topics": topics(L), "latest": latest(L), "events": events(C),
         "intake": intake(C, "intake-h"), "intake-home": intake(C, "intake-home-h", home=True), "pm101": course(L, "pm101"), "vc201": course(L, "vc201"),
         "terms": term_index(D), "term": term_card(D), "n-terms": str(len(D["terms"])), "quiz": quiz(L), "industry": shelf(L["industry"]), "specialized": shelf(L["specialized"]),
         "folder-industry": folder(L["industry"], ["private-credit-bcg", "pe-report-2025-mckinsey", "pe-report-2026-bain", "pe-report-2026-mckinsey"]),
@@ -372,7 +395,7 @@ def check():
     known = {t["id"] for t in terms(L)["terms"]}
     for r in L["reports"]:
         need += [f"assets/pages/{r['id']}-{p}{x}.webp" for p, _ in r.get("inside", []) for x in ("", "@2x")]   # scripts/report_pictures.py
-        for p in [f[2] for f in r.get("figures", [])] + [i[0] for i in r.get("inside", [])] + [t[1] for t in r.get("terms", [])]:
+        for p in [f[2] for f in r.get("figures", [])] + [i[0] for i in r.get("inside", [])] + [t[1] for t in r.get("terms", [])] + ([r["paid"]["page"]] if r.get("paid") else []):
             if not 1 <= p <= r["pages"]:
                 raise SystemExit(f"content/library.json, {r['id']}: there is no page {p}")
         for t, _ in r.get("terms", []):

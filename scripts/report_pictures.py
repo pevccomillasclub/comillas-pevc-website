@@ -27,7 +27,8 @@ def main():
         pdf = fitz.open(ROOT / r["file"])
         if len(pdf) != r["pages"]:
             print(f"LOOK {r['id']}: the PDF has {len(pdf)} pages, content/library.json says {r['pages']}")
-        for number, _, page in r.get("figures", []):
+        paid = r.get("paid")
+        for number, _, page in r.get("figures", []) + ([[f'{paid["x"]:g}', "", paid["page"]]] if paid else []):
             text = re.sub(r"\s", "", pdf[page - 1].get_text()).replace(",", ".")
             if re.sub(r"[^\d.]", "", number) not in text:
                 print(f"LOOK {r['id']}: {number} is not written on page {page}")

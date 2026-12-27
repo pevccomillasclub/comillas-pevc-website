@@ -764,6 +764,34 @@ html:not(.js) .crowd { height: auto; min-height: 0; }
   .firms-r { width: auto; } .firms-r ul { flex-wrap: wrap; flex: 1; padding-inline: var(--edge); } .firms-r ul + ul { display: none; }
 }
 
+/* ---------- What each buyer paid: columns made of the photographs of the reports ---------- */
+.paid { padding-block: clamp(64px, 12vh, 124px) clamp(56px, 10vh, 104px); }
+.paid ol { --H: clamp(230px, 46vh, 520px); --g: clamp(14px, 1.7vw, 26px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--g); list-style: none; margin: clamp(26px, 4.4vh, 48px) 0 0; padding: 0; }
+.paid li { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+.paid-c { position: relative; align-self: end; display: block; }
+.paid-c::after { content: ""; position: absolute; left: 0; right: calc(var(--g) * -1); bottom: 0; height: 1px; background: var(--ink); }
+.paid li:last-child .paid-c::after { right: 0; }
+.paid-c b { display: block; margin-bottom: 8px; font: 300 clamp(42px, 4.6vw, 76px)/1 var(--num); font-variant-numeric: lining-nums; letter-spacing: -.02em; color: var(--plum); opacity: calc(1 - var(--off, 0)); transition: opacity 1s calc(var(--k) * .13s + .5s); }
+.paid-p { display: block; height: calc(var(--x) / var(--max) * var(--H)); overflow: hidden; background: var(--lilac2); clip-path: inset(calc(var(--off, 0) * 100%) 0 0); transition: clip-path 1.5s var(--ease) calc(var(--k) * .13s); }
+.paid-p img { width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); transition: scale 1.6s var(--ease); }
+@media (hover: hover) { .paid-c:hover img { scale: 1.035; } }
+.paid h3 { margin-top: 14px; font: 400 clamp(19px, 1.75vw, 26px)/1.2 var(--serif); letter-spacing: -.012em; text-wrap: balance; }
+.paid h3 a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .8s var(--ease), color .3s; }
+@media (hover: hover) { .paid h3 a:hover { color: var(--plum); background-size: 100% 1px; } }
+.paid li p { display: flex; flex-wrap: wrap; align-items: baseline; align-content: start; gap: 2px 12px; margin-top: 5px; font-size: 14.5px; line-height: 1.5; color: var(--ink2); }
+.paid li p .tlink { margin-block: -9px -8px; font-size: inherit; white-space: nowrap; }
+@media (max-width: 860px) {
+  .paid { padding-block: 44px 40px; }
+  .paid ol { display: block; border-bottom: 1px solid var(--line2); }
+  .paid li { grid-row: auto; grid-template: "name num" auto "text num" auto "bar bar" auto / minmax(0, 1fr) auto; column-gap: 20px; padding: 14px 0 18px; border-top: 1px solid var(--line2); }
+  .paid-c { display: contents; }
+  .paid-c::after { display: none; }
+  .paid-c b { grid-area: num; align-self: center; margin: 0; font-size: clamp(46px, 13vw, 68px); }
+  .paid-p { grid-area: bar; margin-top: 10px; width: calc(var(--x) / var(--max) * 100%); height: clamp(62px, 17vw, 132px); clip-path: inset(0 calc(var(--off, 0) * 100%) 0 0); }
+  .paid h3 { grid-area: name; margin-top: 0; font-size: 22px; }
+  .paid li p { grid-area: text; }
+}
+
 /* ---------- The page of a deal report ---------- */
 .rep h3 a, .row h3 a, .work-l h3 a, .rp-n h2 a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .8s var(--ease), color .3s; }
 @media (hover: hover) { :is(.rep h3, .row h3, .work-l h3, .rp-n h2) a:hover { color: var(--plum); background-size: 100% 1px; } }

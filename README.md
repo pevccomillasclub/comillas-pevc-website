@@ -49,11 +49,12 @@ node --test tools/*/test/*.test.js
 1. PDF in `resources/Analyst Insights/`, with the Club's legal notice as its last page.
 2. Its photo in `assets/reports/`: `<id>.webp` (480 px high) and `<id>@2x.webp` (960 px high).
 3. One entry in `reports`: `id`, `title` (`Company: the idea`, the second half goes in italics on its page), `desc`, `file`, `pages`, `year`, `ar` (width divided by height of the photo), `alt`. The list is shown in this order, newest first. With this the report already has its page.
-4. To complete that page, add to the entry (all four are optional):
+4. To complete that page, add to the entry (all of it is optional):
    - `finding`: what the team concluded, two or three sentences.
    - `figures`: three of `["14x", "what the figure is", page]`.
    - `inside`: about six pages worth seeing, `[page, "title of the slide"]`.
    - `terms`: `[id of content/lookup.json, page]`, the words a reader needs first.
+   - `paid`: only for a deal that happened and whose report works out the price: `{"x": 14, "by": "CVC", "year": 2021, "page": 5, "at": "30% 50%"}`. `x` is enterprise value divided by EBITDA and `at` the part of the photo that has to be seen. It adds a column to "What each buyer paid", at the end of Analyst Insights.
 5. `python3 scripts/report_pictures.py` draws the pictures of those pages and says if a figure is not on the page it cites. Then `python3 scripts/build.py`.
 6. The picture shown when its link is shared: open `/scripts/og.html?k=report&id=<id>` at 1200 by 630, capture it and save it as `assets/og/report-<id>.jpg`. Without it, the general one of Analyst Insights is used.
 
