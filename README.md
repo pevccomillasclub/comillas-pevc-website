@@ -82,7 +82,7 @@ node --test tools/*/test/*.test.js
 
 ## Opening of the Deal Analyst Program
 
-The slide "Investment recommendation" is plain HTML and CSS. Its figures are the default case of the simulator (`const DEAL` in `index.html`), and the committee's questions are variations of it (`const CASES`). `tools/debt-simulator/test/site.test.js` recalculates all of them with the simulator's engine: if the engine or a figure changes, the test says which one is wrong.
+The title has the first screen for itself. Below, the slide "Investment recommendation" is plain HTML and CSS and fills in when it comes into view. Its figures are the default case of the simulator (`const DEAL` in `index.html`), and the committee's questions are variations of it (`const CASES`). `tools/debt-simulator/test/site.test.js` recalculates all of them with the simulator's engine: if the engine or a figure changes, the test says which one is wrong.
 
 ## Analyst Portal
 

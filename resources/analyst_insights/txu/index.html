@@ -115,7 +115,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Compiled Tailwind CSS (built by scripts/build.py from tailwind.config.js) -->
-  <link rel="stylesheet" href="assets/site.css?v=81a2c53438" />
+  <link rel="stylesheet" href="assets/site.css?v=d214ea516a" />
 
 
   <style>
@@ -1902,6 +1902,8 @@
     (function() {
       const deck = document.getElementById('da-memo');
       if (!deck) return;
+      const top = deck.closest('.da-top');   // it waits, paused, until the reader comes down to it
+      new IntersectionObserver((seen, io) => { if (seen.some(x => x.isIntersecting)) { top.classList.add('in'); io.disconnect(); } }, { rootMargin: '0px 0px -45% 0px' }).observe(top);
       // Default case of the Debt Structure Simulator, in €m (tools/debt-simulator/test/site.test.js checks these figures against its engine)
       const DEAL = { ev: [500, 538.1, 578.8, 622.2, 668.5, 717.9], netDebt: [265, 248.1, 227.6, 203.2, 174.9, 142.2], irr: 17.9, moic: 2.3, equityIn: 253, equityOut: 576 };
       // What the committee asks, worked out with the same engine and checked by the same test

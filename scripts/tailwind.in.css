@@ -591,9 +591,11 @@ input[type=range]:hover::-webkit-slider-thumb { background: var(--plum); }
 
 /* ---------- Deal Analyst Program ---------- */
 .da { background: #fff; color: var(--ink); text-align: left; font-size: 16px; line-height: 1.6; }
-.da-top em, .da-how em, .intake em { font-style: italic; font-weight: 500; color: var(--plum); }
+.da-hero em, .da-how em, .intake em { font-style: italic; font-weight: 500; color: var(--plum); }
+.da-hero { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 100vh; min-height: 100svh; padding-block: calc(var(--nav) + 20px); }
+.da-hero h1 { font: 400 clamp(54px, min(8.3vw, 19vh), 126px)/1.05 var(--serif); letter-spacing: -.03em; }
+.drip { position: absolute; left: var(--edge); bottom: clamp(20px, 4vh, 36px); width: 1px; height: clamp(34px, 7vh, 60px); background: linear-gradient(var(--plum), var(--plum)) 0 0 / 100% 40% no-repeat var(--line2); animation: drip 2.6s cubic-bezier(.6, 0, .3, 1) infinite; }
 .da-top { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; min-height: 100svh; padding-block: calc(var(--nav) + clamp(18px, 5vh, 60px)) clamp(14px, 4vh, 48px); }
-.da-top h1 { font: 400 clamp(38px, 4.5vw, 68px)/1.06 var(--serif); letter-spacing: -.027em; text-wrap: balance; }
 .da-g { flex: 1 1 auto; max-height: 620px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 0 clamp(36px, 5vw, 80px); padding-top: clamp(16px, 4.2vh, 48px); }
 .da-l { display: flex; flex-direction: column; }
 .da-verbs { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-auto-rows: 1fr; }
@@ -632,8 +634,11 @@ input[type=range]:hover::-webkit-slider-thumb { background: var(--plum); }
 html:not(.js) .memo-a { display: none; }
 .da-note { padding-top: 12px; font-size: 14px; color: var(--ink3); }
 .da-note .tlink { font-size: 14px; padding-block: 4px; background-position: 0 calc(100% - 2px); }
-/* once, when the page opens: buy, borrow, five years, the answer. Two and a half seconds in all */
+/* once, when it comes into view: buy, borrow, five years, the answer, and each verb with its part. Two and a half seconds in all */
 @media (prefers-reduced-motion: no-preference) {
+  .js .da-top:not(.in) *, .js .da-top:not(.in) ::before { animation-play-state: paused !important; }
+  .js .da-verbs li > * { animation: da-in .7s both; }
+  .js .da-verbs li:nth-child(1) > * { animation-delay: .3s; } .js .da-verbs li:nth-child(2) > * { animation-delay: .85s; } .js .da-verbs li:nth-child(3) > * { animation-delay: 1.55s; } .js .da-verbs li:nth-child(4) > * { animation-delay: 2.05s; }
   .js .da-verbs li::before { animation: da-line .9s cubic-bezier(.6, 0, .25, 1) both; }
   .js .da-verbs li:nth-child(1)::before { animation-delay: .2s; } .js .da-verbs li:nth-child(2)::before { animation-delay: .75s; } .js .da-verbs li:nth-child(3)::before { animation-delay: 1.45s; } .js .da-verbs li:nth-child(4)::before { animation-delay: 1.95s; }
   .js .memo-b > div { animation: da-up .8s var(--ease) both; transform-origin: 0 100%; }
@@ -699,7 +704,6 @@ html:not(.js) .memo-a { display: none; }
 
 @media (max-width: 1000px) {
   .da-top { min-height: 0; padding-bottom: 0; }
-  .da-top h1 { font-size: clamp(40px, 8vw, 72px); }
   .da-g { display: flex; flex-direction: column; gap: 44px; max-height: none; padding-top: 32px; margin: 0; }
   .da-r { order: -1; }
   .memo-c { min-height: 260px; }
@@ -710,7 +714,9 @@ html:not(.js) .memo-a { display: none; }
   .sheets { position: static; }
 }
 @media (max-width: 760px) {
-  .da-g { padding-top: 26px; }
+  .da-hero h1 { font-size: min(14.6vw, 11.5vh, 76px); }
+  .da-hero h1 em { display: block; }
+  .da-g { padding-top: 0; }
   .memo { grid-template: none / minmax(0, 1fr); gap: 16px; padding: 18px 18px 16px; }
   .memo > * { grid-column: 1; grid-row: auto; }
   .memo-h, .memo-i { grid-row: 1; }
@@ -895,7 +901,7 @@ html:not(.js) .crowd { height: auto; min-height: 0; flex: none; }
   .ev-y p { grid-column: 1 / -1; font-size: 14.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-p .tr { animation: none; }
+  .hero-p .tr, .drip { animation: none; }
   .hero-f span::after { animation: none; }
 }
 
