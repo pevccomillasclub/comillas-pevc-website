@@ -127,7 +127,7 @@ def topics(L):
             r = by[t["example"]]
             plate = photo(r, alt=True)
             small = f'<div class="row-ph" data-photo="{r["id"]}">{photo(r)}</div>'
-            more = f'For example, <a class="tlink" href="{page_of(r)}">{e(r["title"])}</a>'
+            more = f'For example, <a class="tlink" href="{page_of(r)}">{title(r)}</a>'
         else:
             plate = (f'<div class="cover"><p>{e(bank[t["question"]]["question"])}</p><span>Purple Institute, question bank</span></div>')
             small = f'<div class="row-ph">{plate}</div>'
@@ -158,7 +158,7 @@ def events(C):
         years.setdefault(v["date"][:4], []).append(v)
     out = []
     for i, (y, vs) in enumerate(years.items()):
-        rows = "\n".join(f'<li><h4>{e(v["who"])}</h4><p>{e(v["what"])}</p><time datetime="{e(v["date"])}">{MONTHS[int(v["date"][5:7]) - 1]}</time></li>' for v in vs)
+        rows = "\n".join(f'<li><h4>{e(v["who"]).replace("J.P. ", "J.P.&nbsp;")}</h4><p>{e(v["what"])}</p><time datetime="{e(v["date"])}">{MONTHS[int(v["date"][5:7]) - 1]}</time></li>' for v in vs)
         out.append(f'<div class="ev-y"><h3>{y}</h3><ol>{rows}</ol></div>')
     old = "".join(out[1:])
     ys = list(years)[1:]
@@ -347,6 +347,7 @@ def report_page(L, r):
 def blocks():
     L = json.loads((ROOT / "content" / "library.json").read_text())
     C = json.loads((ROOT / "content" / "club.json").read_text())
+    P = json.loads((ROOT / "content" / "pages.json").read_text())
     D = terms(L)
     n = lambda gs: sum(len(g["items"]) for g in gs)
     words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
@@ -357,7 +358,7 @@ def blocks():
     return {
         "strip": strip(L), "reports": reports(L), "paid": paid(L), "topics": topics(L), "latest": latest(L), "events": events(C),
         "intake": intake(C, "intake-h"), "intake-home": intake(C, "intake-home-h", home=True), "pm101": course(L, "pm101"), "vc201": course(L, "vc201"),
-        "terms": term_index(D), "term": term_card(D), "n-terms": str(len(D["terms"])), "quiz": quiz(L), "industry": shelf(L["industry"]), "specialized": shelf(L["specialized"]),
+        "terms": term_index(D), "term": term_card(D), "n-terms": str(len(D["terms"])), "n-pages": str(sum(len(d["pages"]) for d in P.values())), "quiz": quiz(L), "industry": shelf(L["industry"]), "specialized": shelf(L["specialized"]),
         "folder-industry": folder(L["industry"], ["private-credit-bcg", "pe-report-2025-mckinsey", "pe-report-2026-bain", "pe-report-2026-mckinsey"]),
         "folder-specialized": folder(L["specialized"], ["pe-private-equity-101", "vc-corporate-venture-capital", "vc-raising-funding", "vc-how-venture-capital-works"]),
         "n-reports": str(len(L["reports"])), "w-reports": w(len(L["reports"])).capitalize(),
@@ -366,11 +367,36 @@ def blocks():
     }
 
 
+def search_docs():
+    """What the search of "Look it up" reads: [key, name, file, what its pages are called, where it is on the site]."""
+    L = json.loads((ROOT / "content" / "library.json").read_text())
+    course = {"pm101": ("Private Markets 101", "/resources/private_markets_101/"), "vc201": ("Venture Capital 201", "/resources/venture_capital_201/")}
+    out = [[f"{c}-{'intro' if s['n'] == '0.1' else s['n'].replace('.', '')}", f"{course[c][0]}: {curly(s['title'])}", s["files"][0], "Slide", course[c][1]]
+           for c in L["courses"] for s in L["courses"][c]]
+    return out + [[r["id"], curly(r["title"]), r["file"], "Page", page_of(r)] for r in L["reports"]]
+
+
 def lookup_file():
     """assets/lookup.json, read by the page when "Look it up" comes near."""
     D = terms(json.loads((ROOT / "content" / "library.json").read_text()))
     D["terms"] = [{k: v for k, v in t.items() if k not in ("id", "n")} for t in D["terms"]]
     return json.dumps(D, ensure_ascii=False, separators=(",", ":"))
+
+
+def search_file():
+    """assets/search.json, read by the page when somebody goes to the search of "Look it up"."""
+    L = json.loads((ROOT / "content" / "library.json").read_text())
+    P = json.loads((ROOT / "content" / "pages.json").read_text())
+    docs, pages = [], []
+    for key, name, file, word, link in search_docs():
+        pages += [[len(docs)] + p for p in P[key]["pages"]]
+        docs.append([name, url(file), word, link, key])
+    T = terms(L)["terms"]
+    G = json.loads((ROOT / "tools/purple-institute/data/glossary.json").read_text())["terms"]
+    used = {t["g"] for t in T}
+    words = [[t["n"], t["d"], i, t["g"]] for i, t in enumerate(T)] + [[curly(g["term"]), curly(g["definition"]), -1, g["id"]] for g in G if g["id"] not in used]
+    books = [[curly(d["title"]), curly(d["by"]), url(d["file"]), curly(d["desc"])] for g in L["industry"] + L["specialized"] for d in g["items"]]
+    return json.dumps({"docs": docs, "pages": pages, "words": words, "books": books}, ensure_ascii=False, separators=(",", ":"))
 
 
 def fill(page):
@@ -401,6 +427,11 @@ def check():
         for t, _ in r.get("terms", []):
             if t not in known:
                 raise SystemExit(f"content/library.json, {r['id']}: {t} is not a term of content/lookup.json")
+    P = json.loads((ROOT / "content" / "pages.json").read_text())   # scripts/search_index.py
+    for key, _, file, _, _ in search_docs():
+        if (ROOT / file).exists() and (key not in P or P[key]["bytes"] != (ROOT / file).stat().st_size):
+            raise SystemExit(f"{file} is new or has changed. For the search to know it: python3 scripts/search_index.py")
+        need += [f"assets/search/{key}-{p[0]}.webp" for p in P.get(key, {}).get("pages", [])]
     need += [f for c in L["courses"].values() for s in c for f in s["files"] + [f"assets/slides/{x}.webp" for x in s["slides"]]]
     need += [f"assets/slides/{t['i']}.webp" for t in terms(L)["terms"]]
     need += [x for g in L["industry"] + L["specialized"] for d in g["items"] for x in (d["file"], f"assets/covers/{d['cover']}.webp")]

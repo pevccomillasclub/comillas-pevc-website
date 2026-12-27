@@ -15,6 +15,7 @@ One page (`index.html`) with client-side views: Home, Deal Analyst Program, Reso
 | Deal reports, course sessions, library documents | `content/library.json` |
 | Events and the applications notice | `content/club.json` |
 | "Look it up" (terms explained) | `content/lookup.json` |
+| The search inside "Look it up" | Nothing by hand: `scripts/search_index.py` reads the PDFs and writes `content/pages.json` |
 | Questions and glossary of the Purple Institute | `tools/purple-institute/data/*.json` |
 | Debt Structure Simulator | `tools/debt-simulator/` |
 | Titles, descriptions and addresses of the pages | `ROUTES` in `scripts/build.py` |
@@ -55,12 +56,14 @@ node --test tools/*/test/*.test.js
    - `inside`: about six pages worth seeing, `[page, "title of the slide"]`.
    - `terms`: `[id of content/lookup.json, page]`, the words a reader needs first.
    - `paid`: only for a deal that happened and whose report works out the price: `{"x": 14, "by": "CVC", "year": 2021, "page": 5, "at": "30% 50%"}`. `x` is enterprise value divided by EBITDA and `at` the part of the photo that has to be seen. It adds a column to "What each buyer paid", at the end of Analyst Insights.
-5. `python3 scripts/report_pictures.py` draws the pictures of those pages and says if a figure is not on the page it cites. Then `python3 scripts/build.py`.
+5. `python3 scripts/report_pictures.py` draws the pictures of those pages and says if a figure is not on the page it cites. `python3 scripts/search_index.py` reads the PDF for the search. Then `python3 scripts/build.py`. The first two need `python3 -m pip install pymupdf pillow`, once.
 6. The picture shown when its link is shared: open `/scripts/og.html?k=report&id=<id>` at 1200 by 630, capture it and save it as `assets/og/report-<id>.jpg`. Without it, the general one of Analyst Insights is used.
 
 **Add a document to the library.** PDF in `resources/Industry Reports/` or `resources/Specialized External Reports/`, its first page as `assets/covers/<cover>.webp`, and one entry in `industry` or `specialized` (`size` is the width and height of that picture).
 
-**Add a course session.** One entry in `courses`: `n`, `title`, `desc`, `files` (the PDF first, then a workbook if there is one), `pages`, and `slides`, three pictures in `assets/slides/`.
+**Add a course session.** One entry in `courses`: `n`, `title`, `desc`, `files` (the PDF first, then a workbook if there is one), `pages`, and `slides`, three pictures in `assets/slides/`. Then `python3 scripts/search_index.py`.
+
+**Replace a PDF of a course or a report.** Same name, same folder, then `python3 scripts/search_index.py` and the build. If the search has not read the new version, the build stops and says so. It leaves out the covers, the section dividers and the pages with the team or the legal notice, so no analyst's name can be found with it.
 
 **Add a term to "Look it up".** One entry in `content/lookup.json`:
 - `glossary`: the id of its definition in the Purple Institute, or `text` if it has none there.

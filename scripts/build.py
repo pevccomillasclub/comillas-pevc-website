@@ -217,7 +217,7 @@ def build_reports(home):
 
 def stamp(html):
     """assets/site.css?v=<hash>: a browser never pairs a new page with an old stylesheet."""
-    for name in ("site.css", "icons.js", "lookup.json"):
+    for name in ("site.css", "icons.js", "lookup.json", "search.json"):
         v = hashlib.sha256((ROOT / "assets" / name).read_bytes()).hexdigest()[:10]
         html = re.sub(rf'assets/{re.escape(name)}(\?v=[0-9a-f]+)?"', f'assets/{name}?v={v}"', html)
     return html
@@ -229,6 +229,7 @@ def main():
         sys.exit("Missing files named in content/library.json:\n" + "\n".join("  " + m for m in missing))
     html = content.fill((ROOT / "index.html").read_text())
     write(ROOT / "assets" / "lookup.json", content.lookup_file())
+    write(ROOT / "assets" / "search.json", content.search_file())
     write(ROOT / "index.html", html)   # Tailwind reads index.html, so it goes first
     if "data-lucide" in html:         # no page uses icons since the December 2026 redesign
         build_icons(html)
