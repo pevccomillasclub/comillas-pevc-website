@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   shuffle, presentation, isCorrect, filterBank, pickPractice, pickExam, updateStat, reviewQueue,
-  progressBy, scoreSession, aliases, buildMatcher, linkTerms, isDebtQuestion, formatClock, LEVELS, MASTERED_BOX,
+  progressBy, scoreSession, aliases, buildMatcher, linkTerms, isDebtQuestion, formatClock, LEVELS, MASTERED_BOX, refreshSaved, curly,
 } from '../js/core.js';
 
 const bank = JSON.parse(readFileSync(new URL('../data/questions.json', import.meta.url))).questions;
@@ -130,4 +130,48 @@ test('debt questions and clock', () => {
   assert.ok(!isDebtQuestion({ topic: 'Venture Capital', question: 'debt', explanation: '' }));
   assert.equal(formatClock(61000), '1:01');
   assert.equal(formatClock(-5), '0:00');
+});
+
+test('a half-finished game with a corrected question is dealt again', () => {
+  const byId = new Map(bank.map((q) => [q.id, q]));
+  const mc = bank.find((q) => q.type === 'multiple_choice'), tf = bank.find((q) => q.type === 'true_false'), so = bank.find((q) => q.type === 'sorting');
+  const kept = [...mc.options].reverse();
+  const game = {
+    ids: [mc.id, mc.id, tf.id, so.id],
+    pres: [['an option that no longer exists', ...mc.options.slice(1)], kept, [true, false], [...so.order].reverse()],
+    responses: ['an option that no longer exists', kept[2], true, null],
+  };
+  refreshSaved(game, byId, seeded(3));
+  assert.deepEqual([...game.pres[0]].sort(), [...mc.options].sort(), 'corrected question gets its new options');
+  assert.equal(game.responses[0], null, 'and has to be answered again');
+  assert.deepEqual([game.pres[1], game.responses[1], game.responses[2]], [kept, kept[2], true], 'the others are untouched');
+});
+
+test('worked numbers are right', () => {
+  const q = (id) => bank.find((x) => x.id === id), t = (id) => terms.find((x) => x.id === id).application;
+  const near = (a, b, d = 0.06) => assert.ok(Math.abs(a - b) <= d, `${a} vs ${b}`);
+  near(parseFloat(q(91).answer), (80 * 7 - 80) / 150);
+  near(parseFloat(q(1025).answer), (80 * 8 - 180) / 120);
+  near(parseFloat(q(1091).answer), (10 * 2 + 2 * 10 + 80) / 50);
+  near(parseFloat(q(1031).answer) / 100, 0.2 * 0.85, 0.001);
+  near(1.15 ** 5, 2.0); near(1.15 ** 2, 1.3);
+  assert.match(t(27), /approximately 20%/); near(2.5 ** (1 / 5) - 1, 0.2, 0.005);
+  assert.match(t(187), /44% IRR/); near(3 ** (1 / 3) - 1, 0.44, 0.005); near(3 ** (1 / 6) - 1, 0.2, 0.005);
+  assert.match(t(146), /= 9%/); near(0.6 * 12 + 0.4 * 4.5, 9, 1e-9);
+  assert.match(t(129), /about 64%/); near((60 * 1.2) / (60 * 1.2 + 40), 0.64, 0.005);
+  assert.match(t(198), /\$7,000/); near((200 * 0.7) / 0.02, 7000, 1e-6);
+});
+
+test('house style: no em dashes in questions or glossary', () => {
+  assert.ok(!JSON.stringify(bank).includes('\u2014') && !JSON.stringify(terms).includes('\u2014'));
+});
+
+test('quotation marks are typeset and typesetting twice changes nothing', () => {
+  assert.equal(curly("An LP's view of 'DPI' ('realized') isn't '$1'"), 'An LP’s view of ‘DPI’ (‘realized’) isn’t ‘$1’');
+  assert.deepEqual(curly(["'a'", true, null]), ['‘a’', true, null]);
+  for (const v of [...bank.map((q) => q.question + q.explanation), ...terms.map((t) => t.definition + t.application)]) {
+    const c = curly(v);
+    assert.equal(curly(c), c);
+    assert.ok(!c.includes("'") && (c.match(/‘/g) ?? []).length <= (c.match(/’/g) ?? []).length, c);
+  }
 });

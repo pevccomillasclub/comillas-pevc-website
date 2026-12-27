@@ -18,6 +18,9 @@ export function shuffle(arr, rand = Math.random) {
 }
 
 /** Per-question presentation order (options or sorting items), fixed for the whole session. */
+// Straight apostrophes and quotation marks as a printer would set them: don’t, ‘DPI’ (same rule as scripts/content.py).
+export const curly = (v) => (Array.isArray(v) ? v.map(curly) : typeof v === 'string' ? v.replace(/(^|[\s([“])'(?=[\w$])/g, '$1‘').replace(/'/g, '’') : v);
+
 export function presentation(q, rand = Math.random) {
   if (q.type === 'multiple_choice') return shuffle(q.options, rand);
   if (q.type === 'true_false') return [true, false];
@@ -25,6 +28,18 @@ export function presentation(q, rand = Math.random) {
   // Never hand out a sorting question already in the right order.
   for (let k = 0; k < 5 && items.every((x, i) => x === q.order[i]); k++) items = shuffle(q.order, rand);
   return items;
+}
+
+// A half-finished game keeps its options as text. If a question has been corrected since then, deal it again.
+export function refreshSaved(game, byId, rand = Math.random) {
+  game.ids.forEach((id, i) => {
+    const q = byId.get(id), was = game.pres[i] ?? [];
+    const now = q.type === 'multiple_choice' ? q.options : q.type === 'sorting' ? q.order : [true, false];
+    if (was.length === now.length && now.every((x) => was.includes(x))) return;
+    game.pres[i] = presentation(q, rand);
+    game.responses[i] = null;
+  });
+  return game;
 }
 
 export function isCorrect(q, response) {

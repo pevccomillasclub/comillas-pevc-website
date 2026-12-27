@@ -1,5 +1,5 @@
 // Purple Institute — UI. Pure logic lives in core.js.
-import * as C from './core.js?v=1';
+import * as C from './core.js?v=2';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -429,7 +429,7 @@ function viewGlossary(arg) {
   main.innerHTML = `
     <section class="intro">
       <h1>Glossary</h1>
-      <p>${terms.length} terms, each with a worked example. Star the ones you want to keep and export your list as Markdown. Terms are also linked from every explanation.</p>
+      <p>${terms.length} terms, each with a worked example. Star the ones you want to keep and export your list as a text file. Terms are also linked from every explanation.</p>
     </section>
     <section class="card">
       <div class="gl-tools">
@@ -451,7 +451,7 @@ function viewGlossary(arg) {
 }
 
 function glossaryMatches() {
-  const q = glFilter.q.trim().toLowerCase();
+  const q = C.curly(glFilter.q.trim().toLowerCase());
   return terms.filter((t) => (!glFilter.topic || t.topics.includes(glFilter.topic)) && (!glFilter.starred || store.starred.includes(t.id)) && (!q || t.term.toLowerCase().includes(q) || t.definition.toLowerCase().includes(q)))
     .sort((a, b) => (q ? (b.term.toLowerCase().includes(q) - a.term.toLowerCase().includes(q)) : 0) || a.term.localeCompare(b.term));
 }
@@ -617,17 +617,18 @@ document.addEventListener('keydown', (ev) => {
   if (name === 'exam' && ev.key === 'ArrowLeft' && ctx.i > 0) { ctx.i--; sortDraft = null; save(); render(); }
 });
 
-window.addEventListener('hashchange', () => { closeDrawer(); render(); main.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); });
+window.addEventListener('hashchange', () => { closeDrawer(); render(); main.focus({ preventScroll: true }); if (!/^#glossary\/\d/.test(location.hash)) window.scrollTo({ top: 0 }); });
 
 /* ---------- Boot ---------- */
 async function boot() {
   main.innerHTML = '<p class="muted">Loading questions…</p>';
   try {
-    const [qd, gd] = await Promise.all([fetch('data/questions.json?v=2').then((r) => r.json()), fetch('data/glossary.json?v=1').then((r) => r.json())]);
-    bank = qd.questions;
+    const [qd, gd] = await Promise.all([fetch('data/questions.json?v=3').then((r) => r.json()), fetch('data/glossary.json?v=2').then((r) => r.json())]);
+    const typeset = (x) => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, C.curly(v)]));
+    bank = qd.questions.map(typeset);
     byId = new Map(bank.map((q) => [q.id, q]));
     TOPICS = qd.metadata.topics;
-    terms = gd.terms;
+    terms = gd.terms.map(typeset);
     termById = new Map(terms.map((t) => [t.id, t]));
     matcher = C.buildMatcher(terms);
   } catch {
@@ -637,6 +638,9 @@ async function boot() {
   // Drop saved state that points at questions no longer in the bank.
   for (const k of ['session', 'exam']) if (store[k] && !store[k].ids.every((id) => byId.has(id))) store[k] = null;
   for (const k of ['lastSession', 'lastExam']) if (store[k] && !store[k].ids.every((id) => byId.has(id))) store[k] = null;
+  // Games saved before the texts were typeset or corrected.
+  for (const k of ['session', 'exam', 'lastSession', 'lastExam']) for (const f of ['pres', 'responses']) if (store[k]?.[f]) store[k][f] = C.curly(store[k][f]);
+  for (const k of ['session', 'exam']) if (store[k]) C.refreshSaved(store[k], byId);
   // One-time import of the old app's "My Glossary" (stored by term name).
   if (!store.migrated) {
     try {
